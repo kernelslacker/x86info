@@ -1,0 +1,56 @@
+Found 4 identical CPUs
+Extended Family: 11 Extended Model: 1 Family: 15 Model: 17 Stepping: 0
+CPU Model (x86info's best guess): AMD Zen5/Zen6 Series Processor (Turin)
+Processor name string (BIOS programmed): AMD EPYC 9D25 126-Core Processor
+The physical package has 4 of 16 possible threads implemented (4 cores).
+
+PowerNOW! Technology information
+Available features:
+	Invariant/nonstop/constant TSC
+
+Monitor/Mwait: min/max line size 0/0
+SVM: revision 1, 8 ASIDs, np, lbrVirt, NRIPSave, TscRateMsr, VmcbClean, FlushByAsid, PauseFilter, PauseFilterThreshold, V_VMSAVE_VMLOAD, vGIF, GMET, VNMI, SvmeAddrChk
+Microcode patch size: 0 bytes, return address predictor size: 8 entries
+PerfMonV2: 6 core, 0 northbridge, 0 UMC counters, LBR stack 0 entries, active UMCs 0
+L1 Data TLB (1G):           Fully associative. 96 entries.
+L1 Instruction TLB (1G):    Fully associative. 64 entries.
+L1 Data TLB (2M/4M):        Fully associative. 96 entries.
+L1 Instruction TLB (2M/4M): Fully associative. 64 entries.
+L1 Data TLB (4K):           Fully associative. 96 entries.
+L1 Instruction TLB (4K):    Fully associative. 64 entries.
+L1 Data cache:
+	Size: 48KB	12-way associative.
+	lines per tag=1	line size=64 bytes.
+L1 Instruction cache:
+	Size: 32KB	8-way associative.
+	lines per tag=1	line size=64 bytes.
+L2 Data TLB (1G):           4-way associative. 32 entries.
+L2 Instruction TLB (1G):    Disabled. 0 entries.
+L2 Data TLB (2M/4M):        4-way associative. 128 entries.
+L2 Instruction TLB (2M/4M): 2-way associative. 64 entries.
+L2 Data TLB (4K):           8-way associative. 128 entries.
+L2 Instruction TLB (4K):    4-way associative. 64 entries.
+L2 cache:
+	Size: 1024KB	16-way associative.
+	lines per tag=1	line size=64 bytes.
+L3 (shared) cache:
+	Size: 262144KB	See CPUID 0x8000001D.
+	lines per tag=1	line size=64 bytes.
+Caches (CPUID 0x8000001D):
+	L1 data: 48KB, 12-way, line size=64 bytes, shared by 2 threads
+	L1 instruction: 32KB, 8-way, line size=64 bytes, shared by 2 threads
+	L2 unified: 1024KB, 16-way, line size=64 bytes, shared by 2 threads
+	L3 unified: 32768KB, 16-way, line size=64 bytes, shared by 4 threads
+
+Feature flags:
+ fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflsh mmx fxsr sse sse2 ht sse3 pclmulqdq ssse3 fma cx16 pcid sse4_1 sse4_2 x2apic movbe popcnt tsc-deadline aes xsave osxsave avx f16c rdrnd [1:ecx:31]
+Extended feature flags:
+ fpu vme de pse tsc msr pae mce cx8 apic syscall mtrr pge mca cmov pat pse36 nx mmxext mmx fxsr ffxsr page1gb rdtscp lm lahf_lm CmpLegacy LockMovCr0 abm sse4a misalignsse 3dnowprefetch osvw TopoExt PerfCtrExtCore
+Additional feature flags:
+ arat fsgsbase tsc_adj bmi1 avx2 smep bmi2 erms invpcid avx512f avx512dq adx smap avx512ifma clflushopt clwb avx512cd sha avx512bw avx512vl avx512vbmi umip pku ospke avx512vbmi2 cet_ss gfni vaes vpclmulqdq avx512vnni avx512bitalg avx512vpopcntdq la57 rdpid movdiri movdir64b fsrm avx512vp2intersect ibrs_ibpb stibp l1d_flush arch_capabilities ssbd avx_vnni avx512_bf16 xsaveopt xsavec xgetbv1 xsaves nonstop_tsc clzero xsaveerptr wbnoinvd ibpb ibrs stibp stibp_always_on ibrs_same_mode no_efer_lmsle amd_ssbd virt_ssbd amd_psfd ibpb_ret no_nested_data_bp fsgs_non_serializing lfence_serializing verw_clear null_sel_clr_base auto_ibrs no_smm_ctl_msr user_cpuid_disable prefetchi eraps sbpb ibpb_brtype srso_user_kernel_no perfmon_v2
+Long NOPs supported: not recorded
+
+Address sizes : 46 bits physical, 57 bits virtual
+unknown TSC frequency.
+
+This system has 1 socket, 4 cores, 4 threads

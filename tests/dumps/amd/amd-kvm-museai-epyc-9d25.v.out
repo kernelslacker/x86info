@@ -1,0 +1,10 @@
+Found 4 identical CPUs
+Extended Family: 11 Extended Model: 1 Family: 15 Model: 17 Stepping: 0
+CPU Model (x86info's best guess): AMD Zen5/Zen6 Series Processor (Turin)
+Processor name string (BIOS programmed): AMD EPYC 9D25 126-Core Processor
+The physical package has 4 of 16 possible threads implemented (4 cores).
+
+This system has 1 socket, 4 cores, 4 threads
+Extended topology (leaf 0xB):
+  Level 0 (SMT): 1 logical CPUs, x2APIC shift=0, x2APIC ID=0
+  Level 0 (Core): 4 logical CPUs, x2APIC shift=2, x2APIC ID=0
