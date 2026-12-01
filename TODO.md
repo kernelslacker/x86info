@@ -14,10 +14,6 @@ Whole-tree review. Baseline: `make check` passes, cppcheck is clean.
 
 ## 🟢 Minor
 
-F2. `commandline.c:78-92` — `usage()` prints to stdout also on the
-    bad-option path (`EXIT_FAILURE`). Send it to stderr when
-    `exit_code != EXIT_SUCCESS`. Model: haiku.
-
 F3. `features.c:631-634` — Centaur prints the CPUID 1 ECX flags under the
     "Extended feature flags:" header. They are basic leaf 1 flags. Print
     them before the header, as the AMD/Intel case does, and regenerate the

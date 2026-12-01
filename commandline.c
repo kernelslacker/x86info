@@ -77,15 +77,17 @@ static const char *const help_text[] = {
 
 static void usage(const char *programname, int exit_code)
 {
-	printf("Usage: %s [<switches>]\n", programname);
+	FILE *stream = exit_code == EXIT_SUCCESS ? stdout : stderr;
+
+	fprintf(stream, "Usage: %s [<switches>]\n", programname);
 	for (int i = 0; long_options[i].name; i++) {
 		int val = long_options[i].val;
 
 		if (val < 128)
-			printf("  -%c, --%-18s  %s\n", val,
-			       long_options[i].name, help_text[val]);
+			fprintf(stream, "  -%c, --%-18s  %s\n", val,
+			        long_options[i].name, help_text[val]);
 		else
-			printf("      --%-18s  %s\n", long_options[i].name,
+			fprintf(stream, "      --%-18s  %s\n", long_options[i].name,
 			       help_text[val]);
 	}
 	exit(exit_code);
