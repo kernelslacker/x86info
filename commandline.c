@@ -166,19 +166,14 @@ void parse_command_line(int argc, char **argv)
 			case OPT_CONNECTOR:  /* --connector */
 				opts.show_connector = 1;
 				break;
-			case OPT_CPU_LIST: {
-				size_t len = strspn(optarg, "0123456789,-");
-
+			case OPT_CPU_LIST:
 				free(opts.cpu_list);
-				opts.cpu_list = NULL;
-				if (len && !optarg[len] && optarg[len - 1] != ',')
-					opts.cpu_list = parse_cpu_list(optarg, &opts.nr_cpu_list);
+				opts.cpu_list = parse_cpu_list(optarg, &opts.nr_cpu_list);
 				if (!opts.cpu_list) {
 					fprintf(stderr, "Invalid CPU list: %s\n", optarg);
 					exit(EXIT_FAILURE);
 				}
 				break;
-			}
 			case OPT_DEBUG:  /* --debug */
 				opts.debug = 1;
 				break;

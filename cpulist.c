@@ -7,9 +7,16 @@
 #include <stdlib.h>
 #include <x86info.h>
 
+/* The end of the list: the terminator, or a single final newline. */
+static int at_end(const char *s)
+{
+	return !*s || (*s == '\n' && !s[1]);
+}
+
 /*
  * Parse a kernel cpu list such as "0-3,8,10-11" into an array of ids.
- * Returns NULL if the list is malformed, empty or names more than MAX_CPUS.
+ * Returns NULL if the list is malformed, has a trailing comma, is empty or
+ * names more than MAX_CPUS.
  */
 unsigned int *parse_cpu_list(const char *s, unsigned int *count)
 {
@@ -17,7 +24,7 @@ unsigned int *parse_cpu_list(const char *s, unsigned int *count)
 	unsigned int n = 0;
 	char *end;
 
-	while (*s && *s != '\n') {
+	while (!at_end(s)) {
 		unsigned long lo, hi;
 
 		if (*s < '0' || *s > '9')
@@ -40,10 +47,13 @@ unsigned int *parse_cpu_list(const char *s, unsigned int *count)
 		for (; lo <= hi; lo++)
 			ids[n++] = lo;
 		s = end;
-		if (*s == ',')
+		if (*s == ',') {
 			s++;
-		else if (*s && *s != '\n')
+			if (at_end(s))
+				goto bad;
+		} else if (!at_end(s)) {
 			goto bad;
+		}
 	}
 	if (n == 0)
 		goto bad;

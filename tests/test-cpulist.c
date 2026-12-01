@@ -50,12 +50,15 @@ int main(void)
 	check("0\n", one, 1);
 	check("0-3", range, 4);
 	check("0-3,8,10-11\n", mixed, 7);
-	check("0-3,8,10-11,", mixed, 7);
 	check("8191", top, 1);
 
 	check("", NULL, 0);
 	check("\n", NULL, 0);
 	check(",", NULL, 0);
+	check("0-3,8,10-11,", NULL, 0);
+	check("0,\n", NULL, 0);
+	check("0\n1", NULL, 0);
+	check("0\n\n", NULL, 0);
 	check("a", NULL, 0);
 	check("3-1", NULL, 0);
 	check("1-", NULL, 0);

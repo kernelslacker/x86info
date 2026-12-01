@@ -16,12 +16,6 @@ Findings come from reading the code.
 
 ## 🟡 Maintainability
 
-- D2. `commandline.c:169-181` and `cpulist.c:14-55` — The check for a
-  trailing comma and for bad characters is split between the option parser
-  and `parse_cpu_list()`. `parse_cpu_list("1,")` succeeds but `--cpu-list
-  1,` fails. Fix: sonnet. Make `parse_cpu_list()` strict (the sysfs caller
-  only needs to allow a final newline) and delete the extra check in
-  `commandline.c`.
 - D3. `cpuid.c:57-86` — The vendor IDs are bare hex words. The Rise case
   `0x52697365` is "esiR" in little-endian order, so it can never match;
   `0x65736952` below it is the real one. Fix: sonnet. Add a macro that builds
