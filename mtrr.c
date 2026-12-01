@@ -48,11 +48,22 @@ static void decode_address(unsigned long long val, unsigned int max_phy_addr)
 	       (val >> 12) & ((1ULL << bits) - 1));
 }
 
-static void dump_mtrr(unsigned int cpu, int msr)
+static bool read_mtrr(unsigned int cpu, unsigned int msr, const char *label,
+		     unsigned long long *val)
 {
-	unsigned long long val = 0;
+	bool readable = read_msr(cpu, msr, val);
 
-	if (read_msr(cpu, msr, &val))
+	printf("%s (0x%x): ", label, msr);
+	if (!readable)
+		puts("unreadable");
+	return readable;
+}
+
+static void dump_mtrr(unsigned int cpu, unsigned int msr, const char *label)
+{
+	unsigned long long val;
+
+	if (read_mtrr(cpu, msr, label, &val))
 		printf("0x%016llx\n", val);
 }
 
@@ -64,12 +75,12 @@ static void decode_mtrrcap(unsigned long long val)
 	printf("vcnt:%u\n", (unsigned int) val & IA32_MTRRCAP_VCNT);
 }
 
-static void decode_mtrr_deftype(unsigned int cpu, int msr)
+static void decode_mtrr_deftype(unsigned int cpu, unsigned int msr, const char *label)
 {
 	unsigned long long val;
 	uint8_t type;
 
-	if (read_msr(cpu, msr, &val)) {
+	if (read_mtrr(cpu, msr, label, &val)) {
 		printf("0x%016llx ", val);
 
 		printf("(fixed-range flag:%d ",
@@ -84,12 +95,13 @@ static void decode_mtrr_deftype(unsigned int cpu, int msr)
 	}
 }
 
-static void decode_mtrr_physbase(unsigned int cpu, int msr, unsigned int max_phy_addr)
+static void decode_mtrr_physbase(unsigned int cpu, unsigned int msr,
+				const char *label, unsigned int max_phy_addr)
 {
 	unsigned long long val;
 	uint8_t type;
 
-	if (read_msr(cpu, msr, &val)) {
+	if (read_mtrr(cpu, msr, label, &val)) {
 		printf("0x%016llx ", val);
 
 		printf("(physbase:");
@@ -101,11 +113,12 @@ static void decode_mtrr_physbase(unsigned int cpu, int msr, unsigned int max_phy
 	}
 }
 
-static void decode_mtrr_physmask(unsigned int cpu, int msr, unsigned int max_phy_addr)
+static void decode_mtrr_physmask(unsigned int cpu, unsigned int msr,
+				const char *label, unsigned int max_phy_addr)
 {
 	unsigned long long val;
 
-	if (read_msr(cpu, msr, &val)) {
+	if (read_mtrr(cpu, msr, label, &val)) {
 		printf("0x%016llx ", val);
 
 		printf("(physmask:");
@@ -161,22 +174,21 @@ void dump_mtrrs(struct cpudata *cpu)
 	/* vcnt is the number of variable MTRR pairs the CPU actually has. */
 	vcnt = (unsigned int)(val & IA32_MTRRCAP_VCNT);
 
-	for (i = 0; i < vcnt * 2; i+=2) {
-		printf("MTRRphysBase%u (0x%x): ", i / 2, (unsigned int) 0x200 + i);
-		decode_mtrr_physbase(cpu->number, 0x200 + i, max_phy_addr);
-		printf("MTRRphysMask%u (0x%x): ", i/2, (unsigned int) 0x201 + i);
-		decode_mtrr_physmask(cpu->number, 0x201 + i, max_phy_addr);
+	for (i = 0; i < vcnt; i++) {
+		char label[32];
+
+		snprintf(label, sizeof(label), "MTRRphysBase%u", i);
+		decode_mtrr_physbase(cpu->number, 0x200 + 2 * i, label, max_phy_addr);
+		snprintf(label, sizeof(label), "MTRRphysMask%u", i);
+		decode_mtrr_physmask(cpu->number, 0x201 + 2 * i, label, max_phy_addr);
 	}
 
 	if (val & IA32_MTRRCAP_FIX) {
-		for (i = 0; i < ARRAY_SIZE(mtrr_fixed); i++) {
-			printf("%s (0x%x): ", mtrr_fixed[i].label, mtrr_fixed[i].msr);
-			dump_mtrr(cpu->number, mtrr_fixed[i].msr);
-		}
+		for (i = 0; i < ARRAY_SIZE(mtrr_fixed); i++)
+			dump_mtrr(cpu->number, mtrr_fixed[i].msr, mtrr_fixed[i].label);
 	}
 
-	printf("MTRRdefType (0x%x): ", MSR_IA32_MTRR_DEFTYPE);
-	decode_mtrr_deftype(cpu->number, MSR_IA32_MTRR_DEFTYPE);
+	decode_mtrr_deftype(cpu->number, MSR_IA32_MTRR_DEFTYPE, "MTRRdefType");
 
 	printf("\n");
 }
