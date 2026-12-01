@@ -8,14 +8,6 @@ Whole-tree review. Baseline: `make check` passes, cppcheck is clean.
 
 ## 🟡 Maintainability
 
-C2. `identify.c:124-144` — `show_header()` hard-codes
-    `display_basic_intel_info()` for Intel and `display_amd_package()` for
-    AMD, next to the `vendor_ops` table that exists for this kind of
-    dispatch.
-    - Add a `.show_header` hook to `struct vendor_ops` and remove the
-      vendor checks from `show_header()`.
-    - Model: haiku.
-
 ## 🟡 Clean-ups / Style
 
 D1. `//` comments in kernel-style C (CLAUDE.md asks for `/* */`):

@@ -65,9 +65,33 @@ void cpu_name_append(struct cpudata *cpu, const char *str)
 		snprintf(cpu->name + len, CPU_NAME_LEN - len, "%s", str);
 }
 
+static void show_model(struct cpudata *cpu)
+{
+	size_t len = strlen(cpu->name);
+
+	while (len > 0 && cpu->name[len - 1] == ' ')
+		len--;
+	if (len)
+		printf("CPU Model (x86info's best guess): %.*s\n", (int)len, cpu->name);
+	display_model_name(cpu);
+}
+
+static void show_intel_header(struct cpudata *cpu)
+{
+	display_basic_intel_info(cpu);
+	show_model(cpu);
+}
+
+static void show_amd_header(struct cpudata *cpu)
+{
+	show_model(cpu);
+	display_amd_package(cpu);
+}
+
 /* What each vendor provides; vendors without an entry have nothing to run. */
 struct vendor_ops {
 	void (*identify)(struct cpudata *cpu);
+	void (*show_header)(struct cpudata *cpu);
 	void (*show_info)(struct cpudata *cpu);
 	void (*show_cache)(struct cpudata *cpu);
 };
@@ -75,6 +99,7 @@ struct vendor_ops {
 static const struct vendor_ops vendor_ops[] = {
 	[VENDOR_AMD] = {
 		.identify = identify_amd,
+		.show_header = show_amd_header,
 		.show_info = display_amd_info,
 		.show_cache = decode_amd_cacheinfo,
 	},
@@ -89,6 +114,7 @@ static const struct vendor_ops vendor_ops[] = {
 	},
 	[VENDOR_INTEL] = {
 		.identify = identify_intel,
+		.show_header = show_intel_header,
 		.show_info = display_extended_intel_info,
 		.show_cache = show_intel_caches,
 	},
@@ -123,23 +149,17 @@ void show_cache_info(struct cpudata *cpu)
 /* What identifies the CPU model, shared by every core type. */
 void show_header(struct cpudata *cpu)
 {
-	size_t len;
+	const struct vendor_ops *ops = ops_for(cpu);
 
 	if ((cpu->efamily != 0) || (cpu->emodel != 0))
 		printf("Extended Family: %u Extended Model: %u ",
 			cpu->efamily, cpu->emodel);
 	printf("Family: %u Model: %u Stepping: %u\n",
 	       cpu->family, model(cpu), cpu->stepping);
-	if (cpu->vendor == VENDOR_INTEL)
-		display_basic_intel_info(cpu);
-	len = strlen(cpu->name);
-	while (len > 0 && cpu->name[len - 1] == ' ')
-		len--;
-	if (len)
-		printf("CPU Model (x86info's best guess): %.*s\n", (int)len, cpu->name);
-	display_model_name(cpu);
-	if (cpu->vendor == VENDOR_AMD)
-		display_amd_package(cpu);
+	if (ops && ops->show_header)
+		ops->show_header(cpu);
+	else
+		show_model(cpu);
 	printf("\n");
 }
 
