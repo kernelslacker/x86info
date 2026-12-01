@@ -78,7 +78,7 @@ static struct {
 "                             V=3 like V=1 but each field on separate line\n"\
 "                             V=4 dito and show reserved fields\n"\
 "\n"\
-" Display model specific registers on AMD64 processors.\n"\
+" Display model-specific registers on AMD and Intel x86 processors.\n"\
 " If <MSR> is given information for all MSRs for which <MSR> matches the\n"\
 " beginning of its name are displayed. Precedence of MSR selection is:\n"\
 " \" -r <name|addr>\" overrules \"<MSR>\" overrules \"-a\".\n"\
