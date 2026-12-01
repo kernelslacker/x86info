@@ -17,18 +17,34 @@ check_raw() {
 check_raw "$fixture"
 grep -qx 'Hypervisor vendor: TCGTCGTCGTCG' "$tmp/out"
 
-# On old KVM the base leaf maximum is zero, but leaf 1 is still present.
-sed 's/eax = 40000001 ebx = 54474354 ecx = 43544743 edx = 47435447/eax = 00000000 ebx = 4b4d564b ecx = 564b4d56 edx = 0000004d/' \
+# KVM publishes features in EAX and hints in EDX. Include an unknown hint
+# bit to check it is shown numerically.
+sed -e 's/eax = 40000001 ebx = 54474354 ecx = 43544743 edx = 47435447/eax = 40000001 ebx = 4b4d564b ecx = 564b4d56 edx = 0000004d/' \
+    -e '/^eax in: 0x40000001,/s/eax = 00000000 ebx = 00000000 ecx = 00000000 edx = 00000000/eax = 01007efb ebx = 00000000 ecx = 00000000 edx = 80000001/' \
 	"$fixture" > "$tmp/kvm.dump"
 check_raw "$tmp/kvm.dump"
 grep -qx 'Hypervisor vendor: KVMKVMKVM' "$tmp/out"
+
+X86INFO_CPUID_DUMP=$tmp/kvm.dump "$bin" -f > "$tmp/out"
+grep -qx 'KVM features:' "$tmp/out"
+grep -qw 'kvm_pv_tlb_flush' "$tmp/out"
+grep -qw 'kvmclock_stable' "$tmp/out"
+grep -qx 'KVM performance hints:' "$tmp/out"
+grep -Fqx ' kvm_realtime [40000001:edx:31]' "$tmp/out"
+
+# The old KVM signature maximum of zero still advertises the feature leaf.
+sed '/^eax in: 0x40000000,/s/eax = 40000001/eax = 00000000/' \
+	"$tmp/kvm.dump" > "$tmp/old-kvm.dump"
+check_raw "$tmp/old-kvm.dump"
+X86INFO_CPUID_DUMP=$tmp/old-kvm.dump "$bin" -v -f > "$tmp/out"
+grep -q 'kvm_pv_tlb_flush.*Paravirtualized remote TLB flush' "$tmp/out"
 
 # Without the presence bit, leave the hypervisor range alone even if the
 # input contains records for it.
 sed '/^eax in: 0x00000001,/s/ecx = 80982201/ecx = 00982201/' \
 	"$fixture" > "$tmp/bare.dump"
-X86INFO_CPUID_DUMP=$tmp/bare.dump "$bin" -r --all-cpus > "$tmp/out"
-if grep -Eq '^(Hypervisor vendor:|eax in: 0x400)' "$tmp/out"; then
+X86INFO_CPUID_DUMP=$tmp/bare.dump "$bin" -f -r --all-cpus > "$tmp/out"
+if grep -Eq '^(Hypervisor vendor:|KVM features:|eax in: 0x400)' "$tmp/out"; then
 	echo "Hypervisor output present with the CPUID presence bit clear" >&2
 	exit 1
 fi

@@ -68,6 +68,7 @@ enum connector {
 
 #define CPU_NAME_LEN 80
 #define CPUID_HYPERVISOR_BASE 0x40000000u
+#define CPUID_KVM_SIGNATURE "KVMKVMKVM"
 #define TOPOLOGY_NONE	0
 #define TOPOLOGY_LEGACY	1	/* CPUID 1 / 4 derived */
 #define TOPOLOGY_X2APIC	2	/* CPUID 0x1F / 0xB */

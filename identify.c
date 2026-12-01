@@ -24,7 +24,7 @@ static void get_hypervisor_info(struct cpudata *cpu, unsigned int ecx)
 
 	memcpy(vendor, regs, sizeof(regs));
 	/* Older KVM reports zero here but still implements the feature leaf. */
-	if (!max && !memcmp(vendor, "KVMKVMKVM\0\0", sizeof(regs)))
+	if (!max && !memcmp(vendor, CPUID_KVM_SIGNATURE "\0\0", sizeof(regs)))
 		max = CPUID_HYPERVISOR_BASE + 1;
 	max = sane_max_leaf(max, CPUID_HYPERVISOR_BASE);
 	if (!max)

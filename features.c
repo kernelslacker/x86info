@@ -5,6 +5,7 @@
  */
 
 #include <stdio.h>
+#include <string.h>
 #include <x86info.h>
 
 static void flag_decode(FILE *out, uint32_t reg, const char *reg_desc,
@@ -671,9 +672,60 @@ static void decode_feature_flags(const struct cpudata *cpu, FILE *out)
 	fprintf(out, "\n");
 }
 
+/* CPUID 0x40000001 under KVM (Linux KVM CPUID ABI). */
+static const struct flag_info kvm_features[32] = {
+	[0] = { "kvmclock", "Legacy KVM clock MSRs" },
+	[1] = { "kvm_nopiodelay", "I/O delay port writes can be skipped" },
+	[2] = { "kvm_mmu_op", "Legacy paravirtualized MMU operations" },
+	[3] = { "kvmclock2", "KVM clock MSRs in the KVM-specific address range" },
+	[4] = { "kvm_async_pf", "Asynchronous page faults" },
+	[5] = { "kvm_steal_time", "Steal-time accounting" },
+	[6] = { "kvm_pv_eoi", "Paravirtualized end of interrupt" },
+	[7] = { "kvm_pv_unhalt", "Paravirtualized spinlock wakeups" },
+	[9] = { "kvm_pv_tlb_flush", "Paravirtualized remote TLB flush" },
+	[10] = { "kvm_async_pf_vmexit", "Asynchronous page faults can cause a nested VM exit" },
+	[11] = { "kvm_pv_send_ipi", "Paravirtualized interprocessor interrupts" },
+	[12] = { "kvm_poll_control", "Guest control of host halt polling" },
+	[13] = { "kvm_pv_sched_yield", "Paravirtualized scheduler yield" },
+	[14] = { "kvm_async_pf_int", "Interrupt delivery of asynchronous page fault completions" },
+	[15] = { "kvm_msi_ext_dest_id", "Extended MSI destination IDs" },
+	[16] = { "kvm_hc_map_gpa_range", "Hypercall to notify the host of guest page state changes" },
+	[17] = { "kvm_migration_control", "Guest migration readiness control" },
+	[24] = { "kvmclock_stable", "KVM clock supports the stable-clock flag" },
+};
+
+static const struct flag_info kvm_hints[32] = {
+	[0] = { "kvm_realtime", "Bounded virtual CPU preemption" },
+};
+
+static void show_kvm_flags(const struct cpudata *cpu, FILE *out)
+{
+	const unsigned int leaf = CPUID_HYPERVISOR_BASE + 1;
+	unsigned int eax, edx;
+
+	if (cpu->hypervisor_max_leaf < leaf ||
+	    strcmp(cpu->hypervisor_vendor, CPUID_KVM_SIGNATURE) ||
+	    cpuid(cpu->number, leaf, &eax, NULL, NULL, &edx))
+		return;
+
+	if (eax) {
+		fputs("KVM features:\n", out);
+		flag_decode(out, eax, "40000001:eax", kvm_features);
+		if (!opts.verbose)
+			fputc('\n', out);
+	}
+	if (edx) {
+		fputs("KVM performance hints:\n", out);
+		flag_decode(out, edx, "40000001:edx", kvm_hints);
+		if (!opts.verbose)
+			fputc('\n', out);
+	}
+}
+
 void display_feature_flags(const struct cpudata *cpu, FILE *out)
 {
 	decode_feature_flags(cpu, out);
+	show_kvm_flags(cpu, out);
 	if (!bind_cpu(cpu->number)) {
 		int longnop = host_longnop();
 
