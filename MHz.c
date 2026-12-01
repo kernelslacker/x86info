@@ -2,6 +2,7 @@
  *  Licensed under the terms of the GNU GPL License version 2.
  */
 
+#include <errno.h>
 #include <stdio.h>
 #include <unistd.h>
 #include <stdlib.h>
@@ -19,6 +20,11 @@
 
 #define MSR_MPERF	0xe7
 #define MSR_APERF	0xe8
+
+static int has_tsc(const struct cpudata *cpu)
+{
+	return cpu->flags_edx & X86_FEATURE_TSC;
+}
 
 /* CPUID 6 ECX[0]: the CPU has the APERF/MPERF counters. */
 static int has_perf_counters(const struct cpudata *cpu)
@@ -50,6 +56,11 @@ static void print_MHz(unsigned int mhz)
  */
 void display_MHz_line(const struct cpudata *cpu)
 {
+	if (!has_tsc(cpu)) {
+		printf("No TSC, MHz calculation cannot be performed.\n\n");
+		return;
+	}
+
 	if (cpu->core_MHz) {
 		print_MHz(cpu->core_MHz);
 		printf(" processor (measured), TSC ");
@@ -269,14 +280,6 @@ static unsigned int core_clock(const struct cpudata *cpu, double tsc_mhz,
 			      (double)(mperf1 - mperf0) + 0.5);
 }
 
-static int has_tsc(const struct cpudata *cpu)
-{
-	if (cpu->flags_edx & X86_FEATURE_TSC)
-		return 1;
-	printf("No TSC, MHz calculation cannot be performed.\n");
-	return 0;
-}
-
 /* Measure the TSC rate and, if available, the core clock. */
 static void measure_MHz(struct cpudata *cpu)
 {
@@ -312,13 +315,22 @@ static void measure_MHz(struct cpudata *cpu)
 	cpu->MHz = (unsigned int)(tsc_mhz + 0.5);
 }
 
+struct worker {
+	pthread_t tid;
+	struct cpudata *cpu;
+	int bind_errno;
+	unsigned char started;
+};
+
 static void *measure_thread(void *arg)
 {
-	struct cpudata *cpu = arg;
+	struct worker *w = arg;
 
-	if (bind_cpu(cpu->number))
+	if (bind_cpu(w->cpu->number)) {
+		w->bind_errno = errno;
 		return NULL;
-	measure_MHz(cpu);
+	}
+	measure_MHz(w->cpu);
 	perf_msr_close();
 	return NULL;
 }
@@ -331,10 +343,7 @@ static void *measure_thread(void *arg)
 void estimate_MHz_cpus(struct cpudata *cpus, unsigned int n,
 		       const unsigned int *leader)
 {
-	struct worker {
-		pthread_t tid;
-		unsigned char started;
-	} *workers = calloc(n, sizeof(*workers));
+	struct worker *workers = calloc(n, sizeof(*workers));
 	unsigned int i;
 
 	if (!workers) {
@@ -349,7 +358,8 @@ void estimate_MHz_cpus(struct cpudata *cpus, unsigned int n,
 	for (i = 0; i < n; i++) {
 		if (!opts.all_cpus && leader[i] != i)
 			continue;
-		if (pthread_create(&workers[i].tid, NULL, measure_thread, &cpus[i]) == 0)
+		workers[i].cpu = &cpus[i];
+		if (pthread_create(&workers[i].tid, NULL, measure_thread, &workers[i]) == 0)
 			workers[i].started = 1;
 		else
 			fprintf(stderr, "CPU #%u: unable to start MHz measurement.\n",
@@ -357,8 +367,12 @@ void estimate_MHz_cpus(struct cpudata *cpus, unsigned int n,
 	}
 
 	for (i = 0; i < n; i++) {
-		if (workers[i].started)
-			pthread_join(workers[i].tid, NULL);
+		if (!workers[i].started)
+			continue;
+		pthread_join(workers[i].tid, NULL);
+		if (workers[i].bind_errno)
+			fprintf(stderr, "CPU #%u: cannot bind to CPU for MHz measurement: %s\n",
+				cpus[i].number, strerror(workers[i].bind_errno));
 	}
 
 	if (!opts.all_cpus) {

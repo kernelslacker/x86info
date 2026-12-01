@@ -5,12 +5,6 @@ Findings come from reading the code.
 
 ## 🔴 Correctness
 
-- A4. `MHz.c:319-320` — `measure_thread()` returns silently when `bind_cpu()`
-  fails, so `cpu->MHz` stays 0 and the output says "unknown" with no reason.
-  `has_tsc()` (`MHz.c:272`) also prints to stdout from the worker threads.
-  Fix: haiku. Print a per-CPU message to stderr from the main thread after
-  `pthread_join`, and move the "No TSC" text out of `has_tsc()`.
-
 ## 🟡 Features
 
 - B1. Report last-level cache sharing groups in `--cache`. List which logical
