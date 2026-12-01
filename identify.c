@@ -10,13 +10,46 @@
 #include <centaur.h>
 #include <cyrix.h>
 
+/* CPUID.1:ECX[31] says the hypervisor range is available. */
+static void get_hypervisor_info(struct cpudata *cpu, unsigned int ecx)
+{
+	unsigned int max, regs[3];
+	char vendor[sizeof(cpu->hypervisor_vendor)] = { 0 };
+	size_t i, len;
+
+	if (!(ecx & (1u << 31)))
+		return;
+	if (cpuid(cpu->number, CPUID_HYPERVISOR_BASE, &max, &regs[0], &regs[1], &regs[2]))
+		return;
+
+	memcpy(vendor, regs, sizeof(regs));
+	/* Older KVM reports zero here but still implements the feature leaf. */
+	if (!max && !memcmp(vendor, "KVMKVMKVM\0\0", sizeof(regs)))
+		max = CPUID_HYPERVISOR_BASE + 1;
+	max = sane_max_leaf(max, CPUID_HYPERVISOR_BASE);
+	if (!max)
+		return;
+	cpu->hypervisor_max_leaf = max;
+
+	len = strlen(vendor);
+	while (len && vendor[len - 1] == ' ')
+		vendor[--len] = '\0';
+	if (!len)
+		return;
+	for (i = 0; i < len; i++)
+		if (vendor[i] < ' ' || vendor[i] > '~')
+			return;
+
+	memcpy(cpu->hypervisor_vendor, vendor, len + 1);
+}
+
 int get_cpu_info_basics(struct cpudata *cpu)
 {
 	static int unknown_vendor_reported;
 
 	unsigned int maxi, maxei, vendor, vendor_ecx, vendor_edx, address_bits;
 	struct cpu_signature sig;
-	unsigned int eax;
+	unsigned int eax, ecx;
 	int status;
 
 	status = cpuid(cpu->number, 0, &maxi, &vendor, &vendor_ecx, &vendor_edx);
@@ -36,7 +69,7 @@ int get_cpu_info_basics(struct cpudata *cpu)
 		return 0;
 
 	/* Everything that supports cpuid supports these. */
-	status = cpuid(cpu->number, 1, &eax, NULL, NULL, NULL);
+	status = cpuid(cpu->number, 1, &eax, NULL, &ecx, NULL);
 	if (status)
 		return status;
 	decode_cpu_signature(eax, cpu->vendor == VENDOR_AMD, &sig);
@@ -45,6 +78,7 @@ int get_cpu_info_basics(struct cpudata *cpu)
 	cpu->family = sig.family;
 	cpu->efamily = sig.efamily;
 	cpu->emodel = sig.emodel;
+	get_hypervisor_info(cpu, ecx);
 
 	cpuid(cpu->number, 0x80000000, &maxei, NULL, NULL, NULL);
 	cpu->maxei = sane_max_leaf(maxei, 0x80000000);
@@ -163,6 +197,8 @@ void show_header(struct cpudata *cpu)
 		ops->show_header(cpu);
 	else
 		show_model(cpu);
+	if (cpu->hypervisor_vendor[0])
+		printf("Hypervisor vendor: %s\n", cpu->hypervisor_vendor);
 	printf("\n");
 }
 

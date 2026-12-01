@@ -76,6 +76,7 @@ check: $(CHECK_BIN) $(UNIT_TESTS:%=tests/build/test-%)
 	@for t in $(UNIT_TESTS); do tests/build/test-$$t > /dev/null || exit 1; done
 	@tests/test-runner.sh
 	@sh tests/test-grouping.sh $(CHECK_BIN)
+	@sh tests/test-hypervisor.sh $(CHECK_BIN)
 	@tests/run-tests.sh $(CHECK_BIN)
 
 # Record this machine's CPUID leaves, one section per CPU, as
@@ -133,6 +134,7 @@ tests/build/qemu-rom.bin: tests/build/qemu-rom.elf
 check-asan: $(ASAN_BIN) $(UNIT_TESTS:%=tests/build-asan/test-%)
 	@for t in $(UNIT_TESTS); do tests/build-asan/test-$$t > /dev/null || exit 1; done
 	@sh tests/test-grouping.sh $(ASAN_BIN)
+	@sh tests/test-hypervisor.sh $(ASAN_BIN)
 	@tests/run-tests.sh $(ASAN_BIN)
 
 lsmsr:

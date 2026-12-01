@@ -2,6 +2,7 @@ Extended Family: 0 Extended Model: 1 Family: 6 Model: 26 Stepping: 3
 Type: 0 (Original OEM)
 CPU Model (x86info's best guess): Core i7 (Nehalem)
 Processor name string (BIOS programmed): Intel Core i7 9xx (Nehalem Class Core i7)
+Hypervisor vendor: TCGTCGTCGTCG
 
 Cache info
  L1 Instruction cache: 32KB, 8-way associative. 64 byte line size.

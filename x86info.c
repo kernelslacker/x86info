@@ -107,6 +107,9 @@ static void display_detailed_info(struct cpudata *cpu, int header,
 
 	if (opts.show_cpuid) {
 		dump_raw_cpuid(cpu->number, 0, cpu->cpuid_level);
+		if (cpu->hypervisor_max_leaf)
+			dump_raw_cpuid(cpu->number, CPUID_HYPERVISOR_BASE,
+				       cpu->hypervisor_max_leaf);
 		if (cpu->maxei >=0x80000000)
 			dump_raw_cpuid(cpu->number, 0x80000000, cpu->maxei);
 
@@ -140,13 +143,15 @@ static void display_detailed_info(struct cpudata *cpu, int header,
 		display_MHz_line(cpu);
 }
 
-/* Compare identification and requested per-CPU microcode. */
+/* Compare identification and requested per-CPU data. */
 static int same_cpu(const struct cpudata *a, const struct cpudata *b)
 {
 	return a->vendor == b->vendor && a->microcode == b->microcode &&
 	       a->efamily == b->efamily && a->family == b->family &&
 	       model(a) == model(b) && a->stepping == b->stepping &&
-	       a->core_type == b->core_type;
+	       a->core_type == b->core_type &&
+	       !strcmp(a->hypervisor_vendor, b->hypervisor_vendor) &&
+	       (!opts.show_cpuid || a->hypervisor_max_leaf == b->hypervisor_max_leaf);
 }
 
 /*
@@ -192,7 +197,8 @@ static int groups_share_header(const struct cpudata *cpus, unsigned int n)
 
 		if (a->vendor != b->vendor || a->efamily != b->efamily ||
 		    model(a) != model(b) || a->family != b->family ||
-		    a->stepping != b->stepping || strcmp(a->name, b->name))
+		    a->stepping != b->stepping || strcmp(a->name, b->name) ||
+		    strcmp(a->hypervisor_vendor, b->hypervisor_vendor))
 			return 0;
 	}
 	return 1;

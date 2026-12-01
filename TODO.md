@@ -6,10 +6,6 @@ Whole-tree review. Baseline: `make check` passes, cppcheck is clean.
 
 ## 🟡 Features
 
-- Identify the guest-visible hypervisor. Show its vendor and include its CPUID
-  range in `--raw-cpuid`. Use the hypervisor leaves already captured by the
-  QEMU collector for regression coverage. Start here for a small user-visible
-  enhancement.
 - Add `--cpu-list 0,4-7` using the existing CPU-list parser. Allow targeted
   inspection of core types and MSRs, and label topology totals as covering
   the selected CPUs.

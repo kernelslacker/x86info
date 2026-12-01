@@ -7,6 +7,7 @@ x86info \- display x86 CPU diagnostics
 .SH DESCRIPTION
 .B x86info
 displays a range of information about the CPUs present in an x86 system.
+It shows the guest-visible hypervisor vendor when advertised by CPUID.
 .PP
 To make full use of it the CPUID and MSR device drivers need to be available,
 with accessible device files
@@ -84,7 +85,7 @@ Dump the memory type range registers.
 Show power management information.
 .TP
 .BR \-r ", " \-\-raw\-cpuid
-Show register values from all possible CPUID calls.
+Show raw CPUID register values, including the advertised hypervisor range.
 .TP
 .B \-\-show\-machine\-check
 Show machine check exception information.
