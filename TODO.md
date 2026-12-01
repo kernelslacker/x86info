@@ -10,16 +10,6 @@ Whole-tree review. Baseline: `make check` passes, cppcheck is clean.
 
 ## 🟡 Clean-ups / Style
 
-D1. `//` comments in kernel-style C (CLAUDE.md asks for `/* */`):
-    `features.c` (6), `vendors/centaur/identify.c` (4),
-    `vendors/intel/identify-family6.c` (3), `vendors/amd/identify.c` (2),
-    `vendors/intel/identify-family6-extended.c:128`,
-    `vendors/intel/msr-thermal.c:18`, `include/powernow.h` (2),
-    `include/powersaver.h` (1).
-    - Convert them. Drop the ones that only restate the code (the
-      `// CPUID 0x07 subleaf 0` labels in `show_extra_flags()`).
-    - Model: haiku.
-
 D2. Small type/idiom fixes:
     - `vendors/intel/identify.c:31` — open-coded `sizeof/sizeof`, use
       `ARRAY_SIZE`.

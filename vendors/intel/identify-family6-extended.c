@@ -125,7 +125,7 @@ static const struct cpu_name_def intel_fam6e_names[] = {
 		{ .mhz = 3300, .str = "Core i3-3220 [IvyBridge]" },
 	) },
 	{ .model = 0x3a, .flags = ONLYMODEL, .str = "Core i7 [IvyBridge]" },
-	// 8M cache
+	/* 8M cache */
 	{ .model = 0x3c, .stepping = 3, .str = "Xeon E3 [Haswell]", .skus = SKUS(
 		{ .mhz = 3200, .str = "Xeon E3-1225 v3 [Haswell]" },
 		{ .mhz = 3000, .str = "Pentium G3220 [Haswell]" },

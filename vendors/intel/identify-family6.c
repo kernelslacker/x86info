@@ -53,7 +53,7 @@ void identify_intel_family6pentium(struct cpudata *cpu)
 		}
 		break;
 	case 0x4:
-		//Does this exist? Its not in Intels spec update.
+		/* This model is absent from Intel's specification update. */
 		cpu->connector = CONN_SLOT_1;
 		add_to_cpuname("Pentium II (Deschutes?)");
 		break;
@@ -159,7 +159,7 @@ void identify_intel_family6pentium(struct cpudata *cpu)
 			break;
 
 		case 8:
-			// cpu->connector = CONN_BGA2; - Could also be Micro-PGA2
+			/* This part may also use BGA2 or Micro-PGA2. */
 			add_to_cpuname("Mobile Pentium III");
 			break;
 
@@ -208,7 +208,7 @@ void identify_intel_family6pentium(struct cpudata *cpu)
 			decode_serial_number(cpu);
 			break;
 		case 3:
-			// FSB=100
+			/* FSB=100 */
 			add_to_cpuname("Pentium III Xeon");
 			decode_serial_number(cpu);
 			switch (cpu->stepping) {

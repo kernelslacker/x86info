@@ -15,7 +15,7 @@ void dump_thermal_msrs(struct cpudata *cpu)
 	if (!read_msr(cpu->number, MSR_IA32_MISC_ENABLE, &val))
 		return;
 
-	// tcc enabled ?
+	/* Thermal Control Circuit enabled */
 	if (!(val & (1<<3)))
 		return;
 

@@ -86,10 +86,7 @@ void identify_centaur(struct cpudata *cpu)
 					}
 					break;
 
-	// C5P introduced the HW AES
-	// C5YL
-	// C5X
-	// CZA
+	/* Other models include C5P (introduced hardware AES), C5YL, C5X and CZA. */
 
 		default:
 			add_to_cpuname("Unknown VIA CPU");

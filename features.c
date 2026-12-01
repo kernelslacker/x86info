@@ -394,12 +394,11 @@ static void show_extra_flags(const struct cpudata *cpu)
 		return;
 	printf("\nAdditional feature flags:\n");
 
-	// CPUID 0x06
 	if (cpu->cpuid_level >= 0x06) {
 		cpuid(cpu->number, 0x06, &eax, &ebx, &ecx, &edx);
 		flag_decode(eax, "6:eax", cpuid_06_eax_flags);
 	}
-	// CPUID 0x07 subleaf 0
+
 	if (cpu->cpuid_level >= 0x07) {
 		unsigned int max_subleaf;
 		cpuid_count(cpu->number, 0x07, 0, &eax, &ebx, &ecx, &edx);
@@ -407,25 +406,25 @@ static void show_extra_flags(const struct cpudata *cpu)
 		flag_decode(ebx, "7:ebx", cpuid_07_ebx_flags);
 		flag_decode(ecx, "7:ecx", cpuid_07_ecx_flags);
 		flag_decode(edx, "7:edx", cpuid_07_edx_flags);
-		// CPUID 0x07 subleaf 1
+
 		if (max_subleaf >= 1) {
 			cpuid_count(cpu->number, 0x07, 1, &eax, &ebx, &ecx, &edx);
 			flag_decode(eax, "7.1:eax", cpuid_07_1_eax_flags);
 			flag_decode(ebx, "7.1:ebx", cpuid_07_1_ebx_flags);
 			flag_decode(edx, "7.1:edx", cpuid_07_1_edx_flags);
 		}
-		// CPUID 0x07 subleaf 2
+
 		if (max_subleaf >= 2) {
 			cpuid_count(cpu->number, 0x07, 2, &eax, &ebx, &ecx, &edx);
 			flag_decode(edx, "7.2:edx", cpuid_07_2_edx_flags);
 		}
 	}
-	// CPUID 0x0d subleaf 1
+
 	if (cpu->cpuid_level >= 0x0d) {
 		cpuid_count(cpu->number, 0x0d, 1, &eax, &ebx, &ecx, &edx);
 		flag_decode(eax, "d.1:eax", cpuid_0d_1_eax_flags);
 	}
-	// CPUID 0x80000007
+
 	if (cpu->maxei >= 0x80000007)
 		flag_decode(cpu->apm_edx, "80000007:edx", cpuid_80000007_edx_flags);
 
