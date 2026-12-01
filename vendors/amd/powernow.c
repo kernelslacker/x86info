@@ -316,7 +316,7 @@ static void decode_pstates(struct cpudata *cpu, int has_cpb)
 	}
 
 	if (!read_msr(cpu->number, MSR_PSTATE_LIMIT, &val)) {
-		printf("Something went wrong reading MSR_PSTATE_CUR_LIMIT\n");
+		printf("Something went wrong reading MSR_PSTATE_LIMIT\n");
 		return;
 	}
 	psmax = (val >> 4) & 0x7;

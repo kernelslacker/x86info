@@ -14,10 +14,6 @@ Whole-tree review. Baseline: `make check` passes, cppcheck is clean.
 
 ## 🟢 Minor
 
-F1. `vendors/amd/powernow.c:319` — the error message names
-    `MSR_PSTATE_CUR_LIMIT`, but the register macro is `MSR_PSTATE_LIMIT`.
-    Make the message match. Model: haiku.
-
 F2. `commandline.c:78-92` — `usage()` prints to stdout also on the
     bad-option path (`EXIT_FAILURE`). Send it to stderr when
     `exit_code != EXIT_SUCCESS`. Model: haiku.
