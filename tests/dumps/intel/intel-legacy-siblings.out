@@ -16,4 +16,4 @@ Long NOPs supported: not recorded
 Address sizes : 0 bits physical, 0 bits virtual
 unknown processor (estimate).
 
-This system has 2 sockets, 2 cores, 3 threads (hybrid: 1-2 threads per core)
+This system has 2 sockets, 2 cores, 3 threads (1-2 threads per core)

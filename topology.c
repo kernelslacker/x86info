@@ -411,15 +411,6 @@ void display_topology(struct cpudata *cpus, unsigned int n, bool partial)
 	       cores, cores == 1 ? "" : "s",
 	       total_threads, total_threads == 1 ? "" : "s");
 
-	if (max_siblings > 1) {
-		if (min_siblings == max_siblings)
-			printf(" (%u threads per core)", max_siblings);
-		else
-			printf(" (hybrid: %u-%u threads per core)",
-			       min_siblings, max_siblings);
-	}
-	printf("\n");
-
 	for (i = 0; i < n; i++) {
 		if (cpus[i].core_type == CORE_TYPE_PERFORMANCE)
 			p_threads++;
@@ -428,6 +419,18 @@ void display_topology(struct cpudata *cpus, unsigned int n, bool partial)
 		else if (cpus[i].core_type == CORE_TYPE_LOW_POWER)
 			l_threads++;
 	}
+
+	/* A subset of the CPUs says nothing about how many threads a core has. */
+	if (max_siblings > 1 && !opts.nr_cpu_list && !partial) {
+		if (min_siblings == max_siblings)
+			printf(" (%u threads per core)", max_siblings);
+		else
+			printf(" (%s%u-%u threads per core)",
+			       p_threads || e_threads || l_threads ? "hybrid: " : "",
+			       min_siblings, max_siblings);
+	}
+	printf("\n");
+
 	if (p_threads || e_threads || l_threads) {
 		printf("Hybrid: %u Performance threads, %u Efficiency threads",
 		       p_threads, e_threads);

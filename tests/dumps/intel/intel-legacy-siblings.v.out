@@ -3,4 +3,4 @@ Family: 15 Model: 4 Stepping: 3
 Type: 0 (Original OEM)
 CPU Model (x86info's best guess): Pentium 4 (Prescott) [N0]
 
-This system has 2 sockets, 2 cores, 3 threads (hybrid: 1-2 threads per core)
+This system has 2 sockets, 2 cores, 3 threads (1-2 threads per core)

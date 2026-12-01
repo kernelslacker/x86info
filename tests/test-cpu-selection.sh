@@ -37,6 +37,13 @@ grep -qx 'CPU #3: not online or not present; skipping\.' "$tmp/err"
 grep -qx 'Successfully queried 2 of 4 requested CPUs\.' "$tmp/err"
 grep -qx 'Queried selected CPUs span 1 socket, 2 cores, 2 threads' "$tmp/out"
 
+# A subset of an SMT part is not "hybrid" and has no threads-per-core figure.
+smt=$dir/dumps/amd/zen2-lucienne-5700u.dump
+X86INFO_CPUID_DUMP=$smt "$bin" --cpu-list 0,1,2 > "$tmp/out"
+grep -qx 'Selected CPUs span 1 socket, 2 cores, 3 threads' "$tmp/out"
+X86INFO_CPUID_DUMP=$smt "$bin" > "$tmp/out"
+grep -qx 'This system has 1 socket, 8 cores, 16 threads (2 threads per core)' "$tmp/out"
+
 if run --cpu-list 3; then
 	echo 'CPU selection succeeded with no matching CPUs' >&2
 	exit 1
