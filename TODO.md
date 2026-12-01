@@ -5,10 +5,6 @@ Findings come from reading the code.
 
 ## 🔴 Correctness
 
-- A3. `cpuid.c:183-186` — `dump_raw_cpuid()` ignores the `cpuid()` status. A
-  failed read prints all-zero leaves as if they were real, and `-r` output
-  can then be saved as a bad replay dump. Fix: haiku. Stop and print the
-  error on a non-zero status.
 - A4. `MHz.c:319-320` — `measure_thread()` returns silently when `bind_cpu()`
   fails, so `cpu->MHz` stays 0 and the output says "unknown" with no reason.
   `has_tsc()` (`MHz.c:272`) also prints to stdout from the worker threads.

@@ -4,7 +4,9 @@
  *  Generic routines for retrieving cpuid registers.
  */
 
+#include <errno.h>
 #include <stdio.h>
+#include <string.h>
 #include <x86info.h>
 
 /* Store regs[0..3] into the registers the caller wants, skipping NULLs. */
@@ -149,18 +151,27 @@ static enum subleaf_state subleaf_state(unsigned int leaf, unsigned int sub,
 	}
 }
 
-/* Dump subleaves 1 and up of the leaves that have them. */
-static void dump_subleaves(unsigned int cpunum, unsigned int leaf,
+static void report_cpuid_failure(unsigned int cpunum, unsigned int leaf)
+{
+	fprintf(stderr, "CPU #%u: CPUID leaf 0x%08x read failed: %s; raw dump stopped.\n",
+		cpunum, leaf, strerror(errno));
+}
+
+/* Dump subleaves 1 and up of the leaves that have them; -1 if a read fails. */
+static int dump_subleaves(unsigned int cpunum, unsigned int leaf,
 			   const unsigned int r0[4])
 {
 	unsigned int sub;
 	unsigned int r[4];
 
 	for (sub = 1; sub < 64; sub++) {
-		cpuid_count(cpunum, leaf, sub, &r[0], &r[1], &r[2], &r[3]);
+		if (cpuid_count(cpunum, leaf, sub, &r[0], &r[1], &r[2], &r[3])) {
+			report_cpuid_failure(cpunum, leaf);
+			return -1;
+		}
 		switch (subleaf_state(leaf, sub, r, r0)) {
 		case SUBLEAF_END:
-			return;
+			return 0;
 		case SUBLEAF_SKIP:
 			continue;
 		case SUBLEAF_SHOW:
@@ -169,6 +180,7 @@ static void dump_subleaves(unsigned int cpunum, unsigned int leaf,
 		printf("eax in: 0x%08x, ecx in: 0x%x, eax = %08x ebx = %08x ecx = %08x edx = %08x\n",
 		       leaf, sub, r[0], r[1], r[2], r[3]);
 	}
+	return 0;
 }
 
 void dump_raw_cpuid(unsigned int cpunum, unsigned int begin, unsigned int end)
@@ -182,13 +194,17 @@ void dump_raw_cpuid(unsigned int cpunum, unsigned int begin, unsigned int end)
 		return;
 
 	for (i = begin; ; i++) {
-		cpuid(cpunum, i, &eax, &ebx, &ecx, &edx);
+		if (cpuid(cpunum, i, &eax, &ebx, &ecx, &edx)) {
+			report_cpuid_failure(cpunum, i);
+			return;
+		}
 		printf("eax in: 0x%08x, eax = %08x ebx = %08x ecx = %08x edx = %08x\n", i, eax, ebx, ecx, edx);
 		r0[0] = eax;
 		r0[1] = ebx;
 		r0[2] = ecx;
 		r0[3] = edx;
-		dump_subleaves(cpunum, i, r0);
+		if (dump_subleaves(cpunum, i, r0))
+			return;
 		if (i == end)
 			break;
 	}
