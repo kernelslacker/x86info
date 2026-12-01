@@ -252,10 +252,10 @@ static void set_zen_revinfo(const char *series, const struct zen_die *dies,
 }
 
 /*
- * Returns size of L2 cache for Duron/Athlon descrimination
+ * Returns the L2 cache size in KiB to distinguish Duron from Athlon.
  * Assumes 0x80000006 is valid.
  */
-static int getL2size(int cpunum)
+static unsigned int getL2size(unsigned int cpunum)
 {
 	unsigned int eax, ebx, ecx, edx;
 	cpuid(cpunum, 0x80000006, &eax, &ebx, &ecx, &edx);

@@ -7,7 +7,7 @@
 #include <stdio.h>
 #include <x86info.h>
 
-static void flag_decode(unsigned long reg, const char * reg_desc, const struct flag_info flags[])
+static void flag_decode(uint32_t reg, const char * reg_desc, const struct flag_info flags[])
 {
 	unsigned int i;
 
@@ -15,7 +15,7 @@ static void flag_decode(unsigned long reg, const char * reg_desc, const struct f
 		const char *name = flags[i].name;
 		const char *desc = flags[i].desc;
 
-		if (!(reg & (1UL << i)))
+		if (!(reg & (UINT32_C(1) << i)))
 			continue;
 
 		if (!opts.verbose) {

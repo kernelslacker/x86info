@@ -10,16 +10,6 @@ Whole-tree review. Baseline: `make check` passes, cppcheck is clean.
 
 ## 🟡 Clean-ups / Style
 
-D2. Small type/idiom fixes:
-    - `vendors/intel/identify.c:31` — open-coded `sizeof/sizeof`, use
-      `ARRAY_SIZE`.
-    - `features.c:10` — `flag_decode()` takes `unsigned long reg` for a
-      32-bit register; use `uint32_t`.
-    - `vendors/amd/identify.c:258` — `getL2size(int cpunum)` returns `int`
-      and takes `int`; every other CPU number in the tree is
-      `unsigned int`.
-    - Model: haiku.
-
 ## 🟡 Tests & docs
 
 E1. The MSR and root-only paths have no test coverage. In the replay

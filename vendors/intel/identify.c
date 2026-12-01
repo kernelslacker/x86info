@@ -28,7 +28,7 @@ static const char *extended_family_name(const struct cpudata *cpu)
 {
 	unsigned int i;
 
-	for (i = 0; i < sizeof(intel_efamily_names) / sizeof(intel_efamily_names[0]); i++) {
+	for (i = 0; i < ARRAY_SIZE(intel_efamily_names); i++) {
 		if (intel_efamily_names[i].efamily == cpu->efamily &&
 		    intel_efamily_names[i].model == model(cpu))
 			return intel_efamily_names[i].str;
