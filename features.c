@@ -628,9 +628,9 @@ static void decode_feature_flags(const struct cpudata *cpu)
 			break;
 
 		case VENDOR_CENTAUR:
+			flag_decode(cpu->flags_ecx, "1:ecx", cap_generic_ecx_flags);
 			printf("\n");
 			printf("Extended feature flags:\n");
-			flag_decode(cpu->flags_ecx, "1:ecx", cap_generic_ecx_flags);
 			if (cpu->maxei >= 0x80000001)
 				flag_decode(cpu->eflags_edx, "80000001:edx", cap_extended_edx_flags);
 			if (cpu->maxei2 >= 0xc0000001) {

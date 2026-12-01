@@ -11,9 +11,9 @@ TLB info
  Instruction TLB: 1-way associative. 255 entries.
  Data TLB: 1-way associative. 255 entries.
 Feature flags:
- fpu de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflsh acpi mmx fxsr sse sse2 ss
+ fpu de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflsh acpi mmx fxsr sse sse2 ss sse3 pclmulqdq monitor ssse3 fma cx16 sse4_1 sse4_2 x2apic movbe popcnt aes xsave avx f16c rdrnd [1:ecx:31]
 Extended feature flags:
- sse3 pclmulqdq monitor ssse3 fma cx16 sse4_1 sse4_2 x2apic movbe popcnt aes xsave avx f16c rdrnd [1:ecx:31] syscall nx page1gb rdtscp lm
+ syscall nx page1gb rdtscp lm
 Additional feature flags:
  fsgsbase bmi1 avx2 smep bmi2 rdseed adx smap sha umip pku rdpid xsaveopt
 Long NOPs supported: not recorded
