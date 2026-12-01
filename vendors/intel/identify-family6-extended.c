@@ -236,7 +236,7 @@ static const char * get_namestring(struct cpudata *cpu)
 			continue;
 
 		for (sku = def->skus; sku && sku->str; sku++) {
-			if (sku->cores && sku->cores != cpu->x86_max_cores)
+			if (sku->cores && sku->cores != cpu->intel_cpuid4_cores)
 				continue;
 
 			ensure_MHz(cpu);
@@ -247,7 +247,7 @@ static const char * get_namestring(struct cpudata *cpu)
 		if (!def->str)
 			continue;
 
-		if (def->cores && def->cores != cpu->x86_max_cores)
+		if (def->cores && def->cores != cpu->intel_cpuid4_cores)
 			continue;
 
 		return def->str;

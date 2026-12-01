@@ -96,12 +96,20 @@ struct cpudata {
 	unsigned int core_MHz;		/* from APERF/MPERF, 0 if unknown */
 	/* Intel specific bits */
 	unsigned int brand;
+	unsigned int intel_cpuid4_cores; /* CPUID 4 package core count for SKU matching */
 	char serialno[30];
 
 	unsigned int phys_proc_id;
 	unsigned int topology;		/* TOPOLOGY_* */
 	unsigned int x2apic_leaf;	/* leaf the x2APIC topology came from */
 	unsigned int core_type;		/* CORE_TYPE_*, 0 if not hybrid */
+	/*
+	 * Legacy Intel: CPUID 4 core count (defaults to 1).
+	 * Legacy AMD: CPUID 0x80000008 threads / threads per core from
+	 * CPUID 0x8000001e, or the thread count if that leaf is unavailable.
+	 * Extended topology: package logical count / SMT count from the
+	 * reported topology leaf. Zero if unknown, including hybrid CPUs.
+	 */
 	unsigned int x86_max_cores;
 	unsigned int cpu_core_id;
 	unsigned int num_siblings;

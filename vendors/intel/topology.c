@@ -36,6 +36,7 @@ void get_intel_topology(struct cpudata *cpu)
 	if (cpu->flags_edx & X86_FEATURE_HT)
 		logical = (ebx & 0xff0000) >> 16;
 
+	cpu->x86_max_cores = cpu->intel_cpuid4_cores;
 	if (logical < cpu->x86_max_cores)
 		logical = cpu->x86_max_cores;
 

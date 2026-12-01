@@ -8,20 +8,6 @@ Whole-tree review. Baseline: `make check` passes, cppcheck is clean.
 
 ## 🟡 Maintainability
 
-C1. `x86_max_cores` has two meanings. `identify_intel()`
-    (`vendors/intel/identify.c:48`) sets it from CPUID 4 EAX[31:26] for
-    the SKU tables. Then `get_topology()` overwrites it with
-    `logical / smt_count` (`topology.c:54`) or the AMD thread count
-    (`topology.c:220`). On hybrid Intel parts the x2APIC value is not a
-    core count (E-cores have no SMT), so `--debug` prints a wrong
-    "x86_max_cores".
-    - Keep the CPUID 4 value for Intel identification in its own field
-      (or pass it to `get_namestring()`), and use `x86_max_cores` only for
-      topology.
-    - Give the topology field a comment that says what it holds for each
-      source leaf.
-    - Model: sonnet.
-
 C2. `identify.c:124-144` — `show_header()` hard-codes
     `display_basic_intel_info()` for Intel and `display_amd_package()` for
     AMD, next to the `vendor_ops` table that exists for this kind of

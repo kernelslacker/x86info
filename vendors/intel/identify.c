@@ -45,7 +45,7 @@ void identify_intel(struct cpudata *cpu)
 
 	cpu->brand = ebx & 0xff;
 
-	cpu->x86_max_cores = intel_num_cpu_cores(cpu);
+	cpu->intel_cpuid4_cores = intel_num_cpu_cores(cpu);
 
 	size_intel_caches(cpu);
 

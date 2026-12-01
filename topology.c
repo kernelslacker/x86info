@@ -51,7 +51,7 @@ static int decode_x2apic_leaf(struct cpudata *cpu, unsigned int leaf)
 		return 0;
 
 	cpu->num_siblings = smt_count;
-	cpu->x86_max_cores = logical / smt_count;
+	cpu->x86_max_cores = cpu->core_type ? 0 : logical / smt_count;
 	cpu->phys_proc_id = id >> pkg_shift;
 	cpu->cpu_core_id = (id >> smt_shift) & low_mask(pkg_shift - smt_shift);
 	cpu->topology = TOPOLOGY_X2APIC;
@@ -382,8 +382,12 @@ void display_topology(struct cpudata *cpus, unsigned int n)
 			printf("%u, ", cpus[i].phys_proc_id);
 		printf("\n");
 		printf("cpu->x86_max_cores: ");
-		for (i = 0; i < n; i++)
-			printf("%u, ", cpus[i].x86_max_cores);
+		for (i = 0; i < n; i++) {
+			if (cpus[i].x86_max_cores)
+				printf("%u, ", cpus[i].x86_max_cores);
+			else
+				printf("unknown, ");
+		}
 		printf("\n");
 		printf("cpu->cpu_core_id: ");
 		for (i = 0; i < n; i++)
