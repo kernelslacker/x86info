@@ -6,16 +6,6 @@ Whole-tree review. Baseline: `make check` passes, cppcheck is clean.
 
 ## 🟡 Performance
 
-B1. `MHz.c:374-392` — `ensure_MHz()` caches per `cpu->number`, but
-    `measure_MHz()` runs `rdtsc` on the calling (main) thread. As root
-    (`/dev/cpu/N/cpuid` in use) that thread is not bound to the CPU, so
-    every CPU that hits a MHz-keyed SKU row (Core 2, Atom Z5xx, Nehalem-EP,
-    Haswell E3) does a serial 100 ms measurement of the same TSC. With `--mhz`
-    the threaded pass then measures again.
-    - Measure once per run (one static result), as the per-CPU key adds
-      nothing. Or bind to `cpu->number` first if per-CPU rates matter.
-    - Model: sonnet.
-
 ## 🟡 Maintainability
 
 C1. `x86_max_cores` has two meanings. `identify_intel()`

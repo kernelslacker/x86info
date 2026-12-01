@@ -269,23 +269,28 @@ static unsigned int core_clock(const struct cpudata *cpu, double tsc_mhz,
 			      (double)(mperf1 - mperf0) + 0.5);
 }
 
-/* Measure the TSC rate and, if want_core, the core clock as well. */
-static void measure_MHz(struct cpudata *cpu, int want_core)
+static int has_tsc(const struct cpudata *cpu)
+{
+	if (cpu->flags_edx & X86_FEATURE_TSC)
+		return 1;
+	printf("No TSC, MHz calculation cannot be performed.\n");
+	return 0;
+}
+
+/* Measure the TSC rate and, if available, the core clock. */
+static void measure_MHz(struct cpudata *cpu)
 {
 	unsigned long long aperf0, mperf0;
 	int have_perf;
-	unsigned int eax, ebx, ecx, edx, known_MHz;
+	unsigned int known_MHz;
 	double tsc_mhz;
 
-	/* Make sure we have a TSC (and hence RDTSC) */
-	cpuid(cpu->number, 1, &eax, &ebx, &ecx, &edx);
-	if (!(edx & X86_FEATURE_TSC)) {
-		printf("No TSC, MHz calculation cannot be performed.\n");
+	if (!has_tsc(cpu)) {
 		cpu->MHz = 0;
 		return;
 	}
 
-	have_perf = want_core && host_can_measure() &&
+	have_perf = host_can_measure() &&
 		    read_perf_counters(cpu, &aperf0, &mperf0);
 
 	/* Nothing left to measure if CPUID gives the TSC rate */
@@ -313,7 +318,7 @@ static void *measure_thread(void *arg)
 
 	if (bind_cpu(cpu->number))
 		return NULL;
-	measure_MHz(cpu, 1);
+	measure_MHz(cpu);
 	perf_msr_close();
 	return NULL;
 }
@@ -370,24 +375,25 @@ void estimate_MHz_cpus(struct cpudata *cpus, unsigned int n,
 	free(workers);
 }
 
-/* Fill cpu->MHz, measuring each CPU's TSC rate only once per run. */
+/* SKU matching runs on the main thread, so share its TSC measurement. */
 void ensure_MHz(struct cpudata *cpu)
 {
-	static unsigned char measured[MAX_CPUS];
-	static unsigned int tsc_MHz[MAX_CPUS];
+	static unsigned int measured_MHz;
 
+	if (cpu->MHz || !has_tsc(cpu))
+		return;
+
+	cpu->MHz = cpuid_tsc_MHz(cpu);
 	if (cpu->MHz)
 		return;
-	if (cpu->number >= MAX_CPUS) {
-		measure_MHz(cpu, 0);
+	if (!host_can_measure()) {
+		cpu->MHz = host_recorded_MHz(cpu->number);
 		return;
 	}
-	if (!measured[cpu->number]) {
-		measure_MHz(cpu, 0);
-		tsc_MHz[cpu->number] = cpu->MHz;
-		measured[cpu->number] = 1;
-	}
-	cpu->MHz = tsc_MHz[cpu->number];
+
+	if (!measured_MHz)
+		measured_MHz = (unsigned int)(read_tsc_rate(0) + 0.5);
+	cpu->MHz = measured_MHz;
 }
 
 /* True if a measured MHz is within 1% of a nominal SKU frequency. */
