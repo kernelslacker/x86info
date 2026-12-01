@@ -4,14 +4,6 @@ Whole-tree review. Baseline: `make check` passes, cppcheck is clean.
 
 ## 🔴 Correctness
 
-A2. `apic.c:104-131` — `dump_apics()` returns silently when the
-    APIC_BASE MSR read fails or `/dev/mem` cannot be opened or mapped
-    (lockdown, STRICT_DEVMEM). An explicit `--apic` then prints nothing,
-    and the user cannot tell that the dump was skipped or why.
-    - Print one line with the reason (strerror for open/mmap, "can't read
-      APIC_BASE" for the MSR), the same way the x2APIC branch does.
-    - Model: haiku.
-
 ## 🟡 Performance
 
 B1. `MHz.c:374-392` — `ensure_MHz()` caches per `cpu->number`, but

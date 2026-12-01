@@ -6,7 +6,9 @@
  *  APIC register dumping.
  */
 
+#include <errno.h>
 #include <stdio.h>
+#include <string.h>
 #include <unistd.h>
 #include <apic.h>
 #include <fcntl.h>
@@ -27,15 +29,20 @@ static int map_apic_registers(struct apic_map *map, unsigned long long addr)
 	int fd;
 
 	fd = open("/dev/mem", O_RDONLY);
-	if (fd == -1)
+	if (fd == -1) {
+		printf("APIC registers: cannot open /dev/mem: %s\n", strerror(errno));
 		return -1;
+	}
 
 	map->size = APIC_REGISTER_SPACE;
 	map->base = mmap(NULL, map->size, PROT_READ, MAP_SHARED, fd,
 			 (off_t)addr);
-	close(fd);
-	if (map->base == MAP_FAILED)
+	if (map->base == MAP_FAILED) {
+		printf("APIC registers: cannot map /dev/mem: %s\n", strerror(errno));
+		close(fd);
 		return -1;
+	}
+	close(fd);
 
 	map->regs = map->base;
 	return 0;
@@ -114,8 +121,10 @@ void dump_apics(const struct cpudata *cpu)
 	if (bind_cpu(cpu->number))
 		return;
 
-	if (!read_msr(cpu->number, IA32_APIC_BASE_MSR, &base))
+	if (!read_msr(cpu->number, IA32_APIC_BASE_MSR, &base)) {
+		printf("APIC registers: can't read APIC_BASE\n");
 		return;
+	}
 
 	/* APIC_BASE bit 11: enabled */
 	if (!(base & (1ULL << 11)))
