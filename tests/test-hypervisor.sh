@@ -48,3 +48,18 @@ if grep -Eq '^(Hypervisor vendor:|KVM features:|eax in: 0x400)' "$tmp/out"; then
 	echo "Hypervisor output present with the CPUID presence bit clear" >&2
 	exit 1
 fi
+
+# ACRN and VMware publish the TSC rate in kHz in EAX of leaf 0x40000010
+# (here 0x24e100 kHz, 2416 MHz). Other hypervisors are not asked.
+mk_timing() {
+	sed -e "/^eax in: 0x40000000,/s/eax = 40000001 ebx = 54474354 ecx = 43544743 edx = 47435447/eax = 40000010 ebx = $1 ecx = $2 edx = $3/" \
+	    -e '/^eax in: 0x40000001,/a eax in: 0x40000010, eax = 0024e100 ebx = 00000000 ecx = 00000000 edx = 00000000' \
+	    "$fixture"
+}
+mk_timing 4e524341 4e524341 4e524341 > "$tmp/acrn.dump"
+X86INFO_CPUID_DUMP=$tmp/acrn.dump "$bin" --mhz > "$tmp/out"
+grep -qx '2.42GHz processor (estimate).' "$tmp/out"
+
+mk_timing 4b4d564b 564b4d56 0000004d > "$tmp/kvm-timing.dump"
+X86INFO_CPUID_DUMP=$tmp/kvm-timing.dump "$bin" --mhz > "$tmp/out"
+grep -qx 'unknown processor (estimate).' "$tmp/out"

@@ -12,11 +12,6 @@ Findings come from reading the code.
 - B2. Add versioned JSON output, starting with CPU identity, topology,
   features, and caches. Give scripts a stable format for comparing hosts and
   firmware revisions.
-- B3. `MHz.c:211-228` — In a guest, `cpuid_tsc_MHz()` finds nothing and the
-  TSC rate comes from a 100 ms timing run. Some hypervisors publish it in
-  CPUID 0x40000010 (EAX = TSC kHz). Use it when
-  `cpu->hypervisor_max_leaf` covers it. Fix: sonnet.
-
 ## 🟡 Performance
 
 ## 🟡 Maintainability

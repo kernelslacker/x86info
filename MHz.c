@@ -214,14 +214,37 @@ static void spin(double us)
 	} while (elapsed_us(&t0, &t1) < us);
 }
 
+/* Hypervisors that publish the TSC rate in kHz in EAX of leaf 0x40000010. */
+#define HYPERVISOR_TIMING_LEAF	0x40000010u
+
+static const char *const timing_hypervisors[] = {
+	"VMwareVMware",
+	"ACRNACRNACRN",
+};
+
+static unsigned int hypervisor_tsc_MHz(const struct cpudata *cpu)
+{
+	unsigned int eax, i;
+
+	if (cpu->hypervisor_max_leaf < HYPERVISOR_TIMING_LEAF)
+		return 0;
+	for (i = 0; i < ARRAY_SIZE(timing_hypervisors); i++) {
+		if (strcmp(cpu->hypervisor_vendor, timing_hypervisors[i]))
+			continue;
+		cpuid(cpu->number, HYPERVISOR_TIMING_LEAF, &eax, NULL, NULL, NULL);
+		return eax / 1000;
+	}
+	return 0;
+}
+
 /*
- * TSC rate in MHz from CPUID 0x15 (crystal clock ratio), or failing that
- * the base frequency from CPUID 0x16 on Intel parts with an invariant TSC.
- * Returns 0 if CPUID doesn't say.
+ * TSC rate in MHz from CPUID 0x15 (crystal clock ratio), then a hypervisor's
+ * timing leaf, or failing that the base frequency from CPUID 0x16 on Intel
+ * parts with an invariant TSC. Returns 0 if CPUID doesn't say.
  */
 static unsigned int cpuid_tsc_MHz(const struct cpudata *cpu)
 {
-	unsigned int eax, ebx, ecx;
+	unsigned int eax, ebx, ecx, mhz;
 
 	if (cpu->cpuid_level >= 0x15) {
 		cpuid(cpu->number, 0x15, &eax, &ebx, &ecx, NULL);
@@ -229,6 +252,10 @@ static unsigned int cpuid_tsc_MHz(const struct cpudata *cpu)
 			return (unsigned int)((unsigned long long)ecx * ebx /
 					      eax / 1000000);
 	}
+
+	mhz = hypervisor_tsc_MHz(cpu);
+	if (mhz)
+		return mhz;
 
 	if (cpu->vendor != VENDOR_INTEL || cpu->cpuid_level < 0x16)
 		return 0;
