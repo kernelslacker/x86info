@@ -18,6 +18,7 @@ enum {
 	OPT_BIOS,
 	OPT_BUGS,
 	OPT_CONNECTOR,
+	OPT_CPU_LIST,
 	OPT_DEBUG,
 	OPT_SHOW_MACHINE_CHECK,
 	OPT_MHZ,
@@ -36,6 +37,7 @@ static struct option long_options[] = {
 	{ "bugs",               no_argument, NULL, OPT_BUGS },
 	{ "cache",              no_argument, NULL, 'c' },
 	{ "connector",          no_argument, NULL, OPT_CONNECTOR },
+	{ "cpu-list",           required_argument, NULL, OPT_CPU_LIST },
 	{ "debug",              no_argument, NULL, OPT_DEBUG },
 	{ "flags",              no_argument, NULL, 'f' },
 	{ "help",               no_argument, NULL, 'h' },
@@ -66,6 +68,7 @@ static const char *const help_text[] = {
 	[OPT_BIOS] = "Show BIOS information (root)",
 	[OPT_BUGS] = "Show known CPU bugs",
 	[OPT_CONNECTOR] = "Show the CPU socket or slot type",
+	[OPT_CPU_LIST] = "Query only the specified CPU IDs or ranges (e.g. 0,4-7)",
 	[OPT_DEBUG] = "Show extra debugging output",
 	[OPT_SHOW_MACHINE_CHECK] = "Show machine check exception information (root)",
 	[OPT_MHZ] = "Measure the TSC rate and, with readable APERF/MPERF, the core clock after a 6-second warm-up",
@@ -82,13 +85,16 @@ static void usage(const char *programname, int exit_code)
 	fprintf(stream, "Usage: %s [<switches>]\n", programname);
 	for (int i = 0; long_options[i].name; i++) {
 		int val = long_options[i].val;
+		const char *name = long_options[i].name;
+
+		if (val == OPT_CPU_LIST)
+			name = "cpu-list <list>";
 
 		if (val < 128)
 			fprintf(stream, "  -%c, --%-18s  %s\n", val,
-			        long_options[i].name, help_text[val]);
+			        name, help_text[val]);
 		else
-			fprintf(stream, "      --%-18s  %s\n", long_options[i].name,
-			       help_text[val]);
+			fprintf(stream, "      --%-18s  %s\n", name, help_text[val]);
 	}
 	exit(exit_code);
 }
@@ -160,6 +166,19 @@ void parse_command_line(int argc, char **argv)
 			case OPT_CONNECTOR:  /* --connector */
 				opts.show_connector = 1;
 				break;
+			case OPT_CPU_LIST: {
+				size_t len = strspn(optarg, "0123456789,-");
+
+				free(opts.cpu_list);
+				opts.cpu_list = NULL;
+				if (len && !optarg[len] && optarg[len - 1] != ',')
+					opts.cpu_list = parse_cpu_list(optarg, &opts.nr_cpu_list);
+				if (!opts.cpu_list) {
+					fprintf(stderr, "Invalid CPU list: %s\n", optarg);
+					exit(EXIT_FAILURE);
+				}
+				break;
+			}
 			case OPT_DEBUG:  /* --debug */
 				opts.debug = 1;
 				break;

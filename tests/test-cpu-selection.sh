@@ -1,0 +1,52 @@
+#!/bin/sh
+# Check that selection applies before CPUID and per-CPU MSR output.
+set -eu
+
+bin=$1
+dir=$(dirname "$0")
+fixture=$dir/dumps/amd/zen5-hybrid-pair.dump
+tmp=$(mktemp -d)
+trap 'rm -rf "$tmp"' EXIT
+
+{
+	printf 'root\nMSR 0x8b: 0x1234\n'
+	sed '/^CPU #4:$/a MSR 0x8b: 0x5678' "$fixture"
+} > "$tmp/hybrid.dump"
+
+run() {
+	X86INFO_CPUID_DUMP=$tmp/hybrid.dump "$bin" "$@" > "$tmp/out" 2> "$tmp/err"
+}
+
+run --cpu-list 4 --microcode
+grep -qx 'CPU #4:' "$tmp/out"
+grep -qx 'Core type: Efficiency (compact)' "$tmp/out"
+grep -qx 'Microcode version: 0x5678' "$tmp/out"
+grep -qx 'Selected CPUs span 1 socket, 1 core, 1 thread' "$tmp/out"
+test ! -s "$tmp/err"
+if grep -Eq 'CPU #0:|Microcode version: 0x1234' "$tmp/out"; then
+	echo 'Output includes an unselected CPU' >&2
+	exit 1
+fi
+
+run --cpu-list=4,0,2-4,2 --all-cpus
+printf 'CPU #0:\nCPU #4:\n' > "$tmp/expected"
+grep '^CPU #' "$tmp/out" | diff -u "$tmp/expected" -
+test "$(grep -c '^CPU #' "$tmp/err")" -eq 2
+grep -qx 'CPU #2: not online or not present; skipping\.' "$tmp/err"
+grep -qx 'CPU #3: not online or not present; skipping\.' "$tmp/err"
+grep -qx 'Successfully queried 2 of 4 requested CPUs\.' "$tmp/err"
+grep -qx 'Queried selected CPUs span 1 socket, 2 cores, 2 threads' "$tmp/out"
+
+if run --cpu-list 3; then
+	echo 'CPU selection succeeded with no matching CPUs' >&2
+	exit 1
+fi
+grep -qx 'Successfully queried 0 of 1 requested CPUs\.' "$tmp/err"
+
+for invalid in '' '4-0' '0,' '-0' '0--0' '0, 4'; do
+	if run --cpu-list="$invalid"; then
+		echo "Accepted invalid CPU list: $invalid" >&2
+		exit 1
+	fi
+	grep -q '^Invalid CPU list:' "$tmp/err"
+done

@@ -367,6 +367,7 @@ static void show_topology_levels(const struct cpudata *cpu)
 void display_topology(struct cpudata *cpus, unsigned int n, bool partial)
 {
 	unsigned int i;
+	const char *scope;
 	unsigned int num_sockets;
 	unsigned int total_threads = n;
 	unsigned int cores;
@@ -401,9 +402,12 @@ void display_topology(struct cpudata *cpus, unsigned int n, bool partial)
 
 	cores = count_groups(cpus, n, 1, &min_siblings, &max_siblings);
 
-	/* Print a topology summary */
+	if (opts.nr_cpu_list)
+		scope = partial ? "Queried selected CPUs span" : "Selected CPUs span";
+	else
+		scope = partial ? "Queried CPUs span" : "This system has";
 	printf("%s %u socket%s, %u core%s, %u thread%s",
-	       partial ? "Queried CPUs span" : "This system has", num_sockets, num_sockets == 1 ? "" : "s",
+	       scope, num_sockets, num_sockets == 1 ? "" : "s",
 	       cores, cores == 1 ? "" : "s",
 	       total_threads, total_threads == 1 ? "" : "s");
 

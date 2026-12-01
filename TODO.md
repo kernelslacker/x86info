@@ -6,9 +6,6 @@ Whole-tree review. Baseline: `make check` passes, cppcheck is clean.
 
 ## 🟡 Features
 
-- Add `--cpu-list 0,4-7` using the existing CPU-list parser. Allow targeted
-  inspection of core types and MSRs, and label topology totals as covering
-  the selected CPUs.
 - Report last-level cache sharing groups in `--cache`. List which logical
   CPUs share each cache and count the observed cache instances.
 - Add versioned JSON output, starting with CPU identity, topology, features,

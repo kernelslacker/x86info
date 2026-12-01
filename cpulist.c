@@ -18,15 +18,17 @@ unsigned int *parse_cpu_list(const char *s, unsigned int *count)
 	char *end;
 
 	while (*s && *s != '\n') {
-		unsigned long lo = strtoul(s, &end, 10);
-		unsigned long hi = lo;
+		unsigned long lo, hi;
 
-		if (end == s)
+		if (*s < '0' || *s > '9')
 			goto bad;
+		hi = lo = strtoul(s, &end, 10);
 		if (*end == '-') {
 			s = end + 1;
+			if (*s < '0' || *s > '9')
+				goto bad;
 			hi = strtoul(s, &end, 10);
-			if (end == s || hi < lo)
+			if (hi < lo)
 				goto bad;
 		}
 		if (hi >= MAX_CPUS || n + (hi - lo + 1) > MAX_CPUS)

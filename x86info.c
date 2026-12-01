@@ -222,12 +222,48 @@ static int fill_in_cpu_info(struct cpudata *cpu)
 }
 
 
-/* Query every online CPU; *count is the number that could be read. */
+/* Filter in discovery order and report each unavailable requested ID once. */
+static unsigned int select_online_cpus(unsigned int *online, unsigned int n,
+				       unsigned int *nr_requested)
+{
+	bool requested[MAX_CPUS] = { false };
+	unsigned int i, found = 0;
+
+	*nr_requested = 0;
+	for (i = 0; i < opts.nr_cpu_list; i++) {
+		unsigned int cpu = opts.cpu_list[i];
+
+		if (!requested[cpu])
+			(*nr_requested)++;
+		requested[cpu] = true;
+	}
+
+	for (i = 0; i < n; i++) {
+		unsigned int cpu = online[i];
+
+		if (cpu < MAX_CPUS && requested[cpu]) {
+			online[found++] = cpu;
+			requested[cpu] = false;
+		}
+	}
+
+	for (i = 0; i < opts.nr_cpu_list; i++) {
+		unsigned int cpu = opts.cpu_list[i];
+
+		if (requested[cpu]) {
+			fprintf(stderr, "CPU #%u: not online or not present; skipping.\n", cpu);
+			requested[cpu] = false;
+		}
+	}
+	return found;
+}
+
+/* Query the selected online CPUs; *count is the number that could be read. */
 static struct cpudata *collect_cpus(unsigned int *count, bool *partial)
 {
 	struct cpudata *cpus;
 	unsigned int *online;
-	unsigned int i, n, nr_online;
+	unsigned int i, n, nr_online, nr_requested;
 
 	online = get_online_cpus(&nr_online);
 	if (!online) {
@@ -235,9 +271,12 @@ static struct cpudata *collect_cpus(unsigned int *count, bool *partial)
 		exit(EXIT_FAILURE);
 	}
 
-	/* Allocate a flat array of CPUs */
-	cpus = calloc(nr_online, sizeof(struct cpudata));
-	if (!cpus) {
+	nr_requested = nr_online;
+	if (opts.nr_cpu_list)
+		nr_online = select_online_cpus(online, nr_online, &nr_requested);
+
+	cpus = nr_online ? calloc(nr_online, sizeof(*cpus)) : NULL;
+	if (nr_online && !cpus) {
 		perror("calloc");
 		exit(EXIT_FAILURE);
 	}
@@ -259,17 +298,19 @@ static struct cpudata *collect_cpus(unsigned int *count, bool *partial)
 		n++;
 	}
 	free(online);
-	*partial = n < nr_online;
+	*partial = n < nr_requested;
 	if (*partial)
-		fprintf(stderr, "Successfully queried %u of %u online CPUs.\n",
-			n, nr_online);
+		fprintf(stderr, "Successfully queried %u of %u %s CPUs.\n",
+			n, nr_requested, opts.nr_cpu_list ? "requested" : "online");
 	if (n == 0) {
+		free(cpus);
 		fprintf(stderr, "No usable CPUs found.\n");
 		exit(EXIT_FAILURE);
 	}
 	*count = n;
 
-	clear_uniform_core_types(cpus, n);
+	if (!opts.nr_cpu_list)
+		clear_uniform_core_types(cpus, n);
 	return cpus;
 }
 
@@ -306,12 +347,14 @@ static void display_cpus(struct cpudata *cpus, unsigned int n, bool partial)
 	if (display_one_cpu) {
 		if (n >= 2)
 			printf("Found %u identical CPUs\n", n);
+		else if (opts.nr_cpu_list)
+			printf("CPU #%u:\n", cpus[0].number);
 
 		/* Check mptable if present. This way we get number of CPUs
 		   on SMP systems that have booted UP kernels. Only a
 		   single visible CPU can hide others; a failed open of
 		   /dev/mem (lockdown) makes enumerate_cpus() return -1. */
-		if (n == 1 && !partial && is_root()) {
+		if (n == 1 && !partial && !opts.nr_cpu_list && is_root()) {
 			nrSMPCPUs = enumerate_cpus();
 			if (nrSMPCPUs > 0 && (unsigned int)nrSMPCPUs > n)
 				printf("Found %d CPUs in MPTable!\n", nrSMPCPUs);
@@ -396,6 +439,7 @@ int main(int argc, char **argv)
 	cpus = collect_cpus(&nr_cpus, &partial);
 	display_cpus(cpus, nr_cpus, partial);
 	free(cpus);
+	free(opts.cpu_list);
 
 	exit(EXIT_SUCCESS);
 }

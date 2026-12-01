@@ -49,6 +49,15 @@ Show TLB, cache sizes and cache associativity.
 .B \-\-connector
 Show the CPU socket or slot type.
 .TP
+.BI \-\-cpu\-list " list"
+Query only the specified logical CPU IDs. Use commas and inclusive ranges,
+for example
+.BR 0,4\-7 .
+Unavailable CPUs are reported and skipped. The topology summary covers
+the selected CPUs that were successfully queried. Use
+.B \-\-all\-cpus
+to display each selected CPU separately.
+.TP
 .B \-\-debug
 Show extra debugging output.
 .TP

@@ -274,6 +274,8 @@ int host_can_measure(void);		/* may time or read counters */
 
 /* command line args */
 struct options {
+	unsigned int *cpu_list;
+	unsigned int nr_cpu_list;
 	unsigned int show_apic;
 	unsigned int show_bios;
 	unsigned int show_machine_check;

@@ -51,7 +51,7 @@ SAN_FLAGS = -fsanitize=address,undefined -fno-sanitize-recover=undefined \
 # Unit tests, each built from its test source plus the code it covers.
 UNIT_TESTS = psb opts mptable cpulist lsmsr cpudev
 UNIT_SRC_psb = tests/test-psb.c vendors/amd/dumppsb.c
-UNIT_SRC_opts = tests/test-opts.c
+UNIT_SRC_opts = tests/test-opts.c cpulist.c
 UNIT_SRC_mptable = tests/test-mptable.c mptable.c signature.c
 UNIT_SRC_cpulist = tests/test-cpulist.c cpulist.c
 UNIT_SRC_lsmsr = tests/test-lsmsr.c lsmsr/lsmsr-opts.c
@@ -77,6 +77,7 @@ check: $(CHECK_BIN) $(UNIT_TESTS:%=tests/build/test-%)
 	@tests/test-runner.sh
 	@sh tests/test-grouping.sh $(CHECK_BIN)
 	@sh tests/test-hypervisor.sh $(CHECK_BIN)
+	@sh tests/test-cpu-selection.sh $(CHECK_BIN)
 	@tests/run-tests.sh $(CHECK_BIN)
 
 # Record this machine's CPUID leaves, one section per CPU, as
@@ -135,6 +136,7 @@ check-asan: $(ASAN_BIN) $(UNIT_TESTS:%=tests/build-asan/test-%)
 	@for t in $(UNIT_TESTS); do tests/build-asan/test-$$t > /dev/null || exit 1; done
 	@sh tests/test-grouping.sh $(ASAN_BIN)
 	@sh tests/test-hypervisor.sh $(ASAN_BIN)
+	@sh tests/test-cpu-selection.sh $(ASAN_BIN)
 	@tests/run-tests.sh $(ASAN_BIN)
 
 lsmsr:
