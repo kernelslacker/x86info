@@ -1,0 +1,16 @@
+Extended Family: 1 Extended Model: 0 Family: 15 Model: 2 Stepping: 3
+CPU Model (x86info's best guess): Phenom/Athlon/Sempron/Turion (II)/Opteron (DR-B3)
+Processor name string (BIOS programmed): AMD Phenom(tm) 9550 Quad-Core Processor
+
+MSR dump not supported for this family.
+Microcode version: 0x10000c8
+
+PowerNOW! Technology information
+Available features:
+	Hardware P-state control
+	Invariant/nonstop/constant TSC
+
+Pstate-P0:  2600MHz
+Pstate-P1:  1200MHz (current)
+
+This system has 1 socket, 1 core, 1 thread

@@ -1,8 +1,8 @@
 #!/bin/sh
 # Run the replay build of x86info against each dump and diff the output with
-# the matching .out (default options) and .v.out (-v) files, and check that
-# the raw CPUID dump it prints replays to the same dump. Regenerate the
-# goldens with UPDATE=1.
+# the matching .out (default options), .v.out (-v) and .msr.out (root) files,
+# and check that the raw CPUID dump replays to the same dump. Regenerate
+# the goldens with UPDATE=1.
 #
 # usage: run-tests.sh <x86info-replay-binary>
 
@@ -83,6 +83,9 @@ for dump in "$dir"/*/*.dump; do
 	fi
 	golden "$dump" out -c -f --addr --bugs --connector --mhz --pm
 	golden "$dump" v.out -v
+	if grep -Eq '^root[[:space:]]*$' "$dump"; then
+		golden "$dump" msr.out --mtrr --pm -m --show-machine-check --microcode
+	fi
 	roundtrip "$dump"
 	tidy "$dump"
 done

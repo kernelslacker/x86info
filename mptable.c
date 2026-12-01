@@ -393,6 +393,11 @@ int mptable_scan_fd(int fd, int quiet, int *ncpu)
  */
 static int read_mptable(int quiet, int *ncpu)
 {
+#ifdef CPUID_REPLAY
+	(void)quiet;
+	(void)ncpu;
+	return -1;
+#else
 	int fd, ret;
 
 	/* open physical memory for access to MP structures */
@@ -405,6 +410,7 @@ static int read_mptable(int quiet, int *ncpu)
 	ret = mptable_scan_fd(fd, quiet, ncpu);
 	close(fd);
 	return ret;
+#endif
 }
 
 /* Result of the scan done by display_mptable(), if any. */

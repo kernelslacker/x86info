@@ -7,6 +7,8 @@
  *  A dump from 'x86info -r --all-cpus' has a "CPU #N:" line before each
  *  CPU's leaves. Leaves before the first such line apply to every CPU.
  *  An optional "MHz: N" line gives the TSC rate a live run would measure.
+ *  "MSR 0xADDR: 0xVALUE" records a register and follows the same CPU scope.
+ *  A "root" line enables root-only output for the entire dump.
  */
 
 #ifdef CPUID_REPLAY
@@ -35,6 +37,16 @@ struct replay_mhz {
 
 static struct replay_mhz *rates;
 static unsigned int nr_rates;
+
+struct replay_msr {
+	int cpu;
+	unsigned int idx;
+	unsigned long long val;
+};
+
+static struct replay_msr *msrs;
+static unsigned int nr_msrs;
+static bool replay_root;
 
 static unsigned int *cpu_ids;
 static unsigned int nr_cpu_ids;
@@ -115,12 +127,32 @@ static void replay_load(void)
 	while (fgets(line, sizeof(line), f)) {
 		struct replay_entry e = { .cpu = current };
 		struct replay_entry *tmp;
+		struct replay_msr msr = { .cpu = current };
 		unsigned int cpu, mhz;
 		int len = 0;
 
 		if (sscanf(line, "CPU #%u:%n", &cpu, &len) >= 1 && len) {
 			current = cpu;
 			replay_add_cpu(cpu);
+			continue;
+		}
+
+		if (!strncmp(line, "root", 4) &&
+		    line[4 + strspn(line + 4, " \t\r\n\v\f")] == '\0') {
+			replay_root = true;
+			continue;
+		}
+
+		if (sscanf(line, "MSR 0x%x: 0x%llx", &msr.idx, &msr.val) == 2) {
+			struct replay_msr *m;
+
+			m = realloc(msrs, (nr_msrs + 1) * sizeof(*msrs));
+			if (!m) {
+				perror("realloc");
+				exit(EXIT_FAILURE);
+			}
+			msrs = m;
+			msrs[nr_msrs++] = msr;
 			continue;
 		}
 
@@ -167,10 +199,24 @@ int bind_cpu(unsigned int cpunr)
 
 bool read_msr(unsigned int cpu, unsigned int idx, unsigned long long *val)
 {
-	(void)cpu;
-	(void)idx;
-	(void)val;
-	return false;
+	const struct replay_msr *shared = NULL;
+	unsigned int i;
+
+	replay_load();
+	for (i = 0; i < nr_msrs; i++) {
+		if (msrs[i].idx != idx)
+			continue;
+		if (msrs[i].cpu == (int)cpu) {
+			*val = msrs[i].val;
+			return true;
+		}
+		if (msrs[i].cpu == ALL_CPUS)
+			shared = &msrs[i];
+	}
+	if (!shared)
+		return false;
+	*val = shared->val;
+	return true;
 }
 
 /* The CPUs the dump describes: those it has sections for, else CPU 0. */
@@ -222,13 +268,10 @@ int cpuid(unsigned int CPU_number, unsigned long long idx,
 	return 0;
 }
 
-/*
- * Nothing about the machine running the replay may reach the output: it
- * is never root, and what a dump doesn't record is reported as unavailable.
- */
 bool is_root(void)
 {
-	return false;
+	replay_load();
+	return replay_root;
 }
 
 int host_longnop(void)

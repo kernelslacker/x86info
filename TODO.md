@@ -12,23 +12,6 @@ Whole-tree review. Baseline: `make check` passes, cppcheck is clean.
 
 ## 🟡 Tests & docs
 
-E1. The MSR and root-only paths have no test coverage. In the replay
-    backend `read_msr()` always fails and `is_root()` is always false
-    (`cpuid-replay.c:168,229`). Thus `make check` never runs the MTRR
-    dump, AMD P-state/FID-VID decoding, machine check, Intel
-    thermal/perf MSRs, K6/Athlon/C3 dumps or the microcode MSR fallback.
-    A1 is a bug that such a test would have found.
-    - Let a dump carry `MSR 0x<addr>: 0x<val>` lines (per CPU section or
-      shared, like `MHz:`), and make replay `read_msr()` answer from them.
-    - Add a replay "root" switch (a `root` line in the dump) so that
-      `is_root()` can be true. First stub the `/dev/mem` users
-      (`display_mptable()`, `dump_apics()`, `dump_PSB()`) in replay builds
-      so that they do not touch the host.
-    - Add one or two fixtures (Intel with MTRRs and MCA banks, AMD fam
-      10h+ with P-states), with goldens for
-      `--mtrr --pm -m --show-machine-check --microcode`.
-    - Model: sonnet.
-
 E2. `commandline.c:71` — the `--mhz` help text says "Measure the TSC rate
     over a tenth of a second". When APERF/MPERF can be read, the run first
     spins for 6 s (`MHz.c:184`). The man page describes this, `--help`

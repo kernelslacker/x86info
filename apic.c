@@ -15,6 +15,8 @@
 #include <sys/mman.h>
 #include <x86info.h>
 
+#ifndef CPUID_REPLAY
+
 /* The mapped local APIC register page. */
 struct apic_map {
 	void *base;
@@ -160,3 +162,12 @@ void dump_apics(const struct cpudata *cpu)
 
 	printf("\n");
 }
+
+#else
+
+void dump_apics(const struct cpudata *cpu)
+{
+	(void)cpu;
+}
+
+#endif /* CPUID_REPLAY */

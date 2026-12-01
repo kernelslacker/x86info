@@ -129,6 +129,11 @@ int decode_psb(struct cpudata *cpu, unsigned int maxfid, unsigned int startvid,
 
 void dump_PSB(struct cpudata *cpu, unsigned int maxfid, unsigned int startvid)
 {
+#ifdef CPUID_REPLAY
+	(void)cpu;
+	(void)maxfid;
+	(void)startvid;
+#else
 	int fd;
 	char *map;
 
@@ -153,4 +158,5 @@ void dump_PSB(struct cpudata *cpu, unsigned int maxfid, unsigned int startvid)
 
 	if (close(fd) == -1)
 		perror("close");
+#endif
 }

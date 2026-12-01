@@ -8,7 +8,7 @@
 #include <stdlib.h>
 #include <unistd.h>
 #include <sys/types.h>
-#ifdef HAVE_LIBPCI
+#if defined(HAVE_LIBPCI) && !defined(CPUID_REPLAY)
 #include <pci/pci.h>
 #endif
 #include <x86info.h>
@@ -142,7 +142,7 @@ static int get_did(int family, union msr_pstate pstate)
  * Read a config space byte from the first AMD device whose ID is in ids.
  * Returns 1 and sets *val if found; always 0 without libpci.
  */
-#ifdef HAVE_LIBPCI
+#if defined(HAVE_LIBPCI) && !defined(CPUID_REPLAY)
 static struct pci_access *pacc;
 
 static void free_pci_access(void)
