@@ -128,6 +128,5 @@ void display_extended_intel_info(struct cpudata *cpu)
 	if (opts.show_machine_check)
 		decode_intel_machine_check(cpu->number, cpu->family);
 
-	if (opts.show_microcode && cpu->family >= 6)
-		decode_microcode(cpu);
+	display_microcode(cpu);
 }

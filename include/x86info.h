@@ -2,6 +2,7 @@
 
 #include <stdbool.h>
 #include <stdint.h>
+#include <stdio.h>
 #include <sys/types.h>
 
 enum vendor {
@@ -94,6 +95,7 @@ struct cpudata {
 	unsigned int apm_edx;		/* CPUID 0x80000007 EDX */
 	unsigned int MHz;		/* TSC rate */
 	unsigned int core_MHz;		/* from APERF/MPERF, 0 if unknown */
+	unsigned long long microcode;	/* 0 if unavailable */
 	/* Intel specific bits */
 	unsigned int brand;
 	unsigned int intel_cpuid4_cores; /* CPUID 4 package core count for SKU matching */
@@ -168,7 +170,7 @@ struct flag_info {
 
 extern const struct flag_info cpuid_80000007_edx_flags[32];
 void get_feature_flags(struct cpudata *cpu);
-void display_feature_flags(const struct cpudata *cpu);
+void display_feature_flags(const struct cpudata *cpu, FILE *out);
 
 int bind_cpu(unsigned int cpunr);
 
@@ -232,7 +234,8 @@ int HaveCPUID(void);
 unsigned int *replay_cpu_ids(unsigned int *count);
 #endif
 int enumerate_cpus(void);
-void decode_microcode(struct cpudata *cpu);
+void get_microcode(struct cpudata *cpu);
+void display_microcode(const struct cpudata *cpu);
 void display_model_name(struct cpudata *cpu);
 void decode_connector(enum connector type);
 

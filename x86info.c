@@ -60,9 +60,50 @@ static void separator(void)
 }
 
 
-static void display_detailed_info(struct cpudata *cpu, int header)
+struct feature_output {
+	char *text;
+	size_t details_len;
+};
+
+static void display_feature_details(const struct cpudata *cpu, FILE *out)
+{
+	if (cpu->vendor == VENDOR_AMD)
+		display_amd_cpuid_extras(cpu, out);
+}
+
+/* Keep the vendor details and feature flags in their usual output sections. */
+static struct feature_output capture_features(const struct cpudata *cpu)
+{
+	struct feature_output output = { 0 };
+	size_t len;
+	long details_len;
+	int failed;
+	FILE *out = open_memstream(&output.text, &len);
+
+	if (!out) {
+		perror("open_memstream");
+		exit(EXIT_FAILURE);
+	}
+	display_feature_details(cpu, out);
+	details_len = ftell(out);
+	display_feature_flags(cpu, out);
+	failed = ferror(out);
+	if (fclose(out) || details_len < 0 || failed) {
+		fprintf(stderr, "CPU #%u: cannot collect feature output.\n", cpu->number);
+		exit(EXIT_FAILURE);
+	}
+	output.details_len = details_len;
+	return output;
+}
+
+static void display_detailed_info(struct cpudata *cpu, int header,
+				  const struct feature_output *features)
 {
 	show_info(cpu, header);
+	if (features)
+		fwrite(features->text, 1, features->details_len, stdout);
+	else if (opts.show_feature_flags)
+		display_feature_details(cpu, stdout);
 
 	if (opts.show_cpuid) {
 		dump_raw_cpuid(cpu->number, 0, cpu->cpuid_level);
@@ -76,8 +117,10 @@ static void display_detailed_info(struct cpudata *cpu, int header)
 	if (opts.show_cacheinfo)
 		show_cache_info(cpu);
 
-	if (opts.show_feature_flags)
-		display_feature_flags(cpu);
+	if (features)
+		fputs(features->text + features->details_len, stdout);
+	else if (opts.show_feature_flags)
+		display_feature_flags(cpu, stdout);
 
 	if (opts.show_connector)
 		decode_connector(cpu->connector);
@@ -97,10 +140,11 @@ static void display_detailed_info(struct cpudata *cpu, int header)
 		display_MHz_line(cpu);
 }
 
-/* True if two CPUs are the same model, stepping and core type. */
+/* Compare identification and requested per-CPU microcode. */
 static int same_cpu(const struct cpudata *a, const struct cpudata *b)
 {
-	return a->efamily == b->efamily && a->family == b->family &&
+	return a->vendor == b->vendor && a->microcode == b->microcode &&
+	       a->efamily == b->efamily && a->family == b->family &&
 	       model(a) == model(b) && a->stepping == b->stepping &&
 	       a->core_type == b->core_type;
 }
@@ -110,24 +154,35 @@ static int same_cpu(const struct cpudata *a, const struct cpudata *b)
  * count[] to the size of each group, and return the number of groups.
  */
 static unsigned int find_groups(const struct cpudata *cpus, unsigned int n,
-				unsigned int *leader, unsigned int *count)
+				unsigned int *leader, unsigned int *count,
+				struct feature_output *features)
 {
 	unsigned int i, j, groups = 0;
 
 	for (i = 0; i < n; i++) {
-		for (j = 0; j < i; j++)
-			if (leader[j] == j && same_cpu(&cpus[j], &cpus[i]))
+		if (features)
+			features[i] = capture_features(&cpus[i]);
+		for (j = 0; j < i; j++) {
+			if (leader[j] != j || !same_cpu(&cpus[j], &cpus[i]))
+				continue;
+			if (!features || (features[j].details_len == features[i].details_len &&
+			    !strcmp(features[j].text, features[i].text)))
 				break;
+		}
 		leader[i] = j;
 		count[i] = 0;
 		count[j]++;
-		if (j == i)
+		if (j == i) {
 			groups++;
+		} else if (features) {
+			free(features[i].text);
+			features[i].text = NULL;
+		}
 	}
 	return groups;
 }
 
-/* True if the groups differ only in core type, so one header serves all. */
+/* True if all groups can share one identification header. */
 static int groups_share_header(const struct cpudata *cpus, unsigned int n)
 {
 	unsigned int i;
@@ -154,6 +209,8 @@ static int fill_in_cpu_info(struct cpudata *cpu)
 	cpu->MHz = 0;
 	get_feature_flags(cpu);
 	identify(cpu);
+	if (opts.show_microcode)
+		get_microcode(cpu);
 	get_topology(cpu);
 	return 0;
 }
@@ -213,6 +270,7 @@ static struct cpudata *collect_cpus(unsigned int *count, bool *partial)
 static void display_cpus(struct cpudata *cpus, unsigned int n, bool partial)
 {
 	unsigned int *leader, *group_size;
+	struct feature_output *features = NULL;
 	unsigned int i, nr_groups;
 	int display_one_cpu;
 	int nrSMPCPUs;
@@ -223,7 +281,14 @@ static void display_cpus(struct cpudata *cpus, unsigned int n, bool partial)
 		perror("malloc");
 		exit(EXIT_FAILURE);
 	}
-	nr_groups = find_groups(cpus, n, leader, group_size);
+	if (opts.show_feature_flags && !opts.all_cpus) {
+		features = calloc(n, sizeof(*features));
+		if (!features) {
+			perror("calloc");
+			exit(EXIT_FAILURE);
+		}
+	}
+	nr_groups = find_groups(cpus, n, leader, group_size, features);
 	if (opts.show_MHz)
 		estimate_MHz_cpus(cpus, n, leader);
 	display_one_cpu = nr_groups == 1 && !opts.all_cpus;
@@ -246,7 +311,7 @@ static void display_cpus(struct cpudata *cpus, unsigned int n, bool partial)
 				printf("Found %d CPUs in MPTable!\n", nrSMPCPUs);
 		}
 
-		display_detailed_info(&cpus[0], 1);
+		display_detailed_info(&cpus[0], 1, features);
 	} else if (!opts.all_cpus) {
 		int common = groups_share_header(cpus, n);
 
@@ -261,14 +326,14 @@ static void display_cpus(struct cpudata *cpus, unsigned int n, bool partial)
 			printf("CPU #%u (%u in this group):\n", cpus[i].number,
 			       group_size[i]);
 
-			display_detailed_info(&cpus[i], !common);
+			display_detailed_info(&cpus[i], !common, features ? &features[i] : NULL);
 		}
 	} else {
 		printf("Found %u CPUs.\n", n);
 		for (i = 0; i < n; i++) {
 			printf("CPU #%u:\n", cpus[i].number);
 
-			display_detailed_info(&cpus[i], 1);
+			display_detailed_info(&cpus[i], 1, NULL);
 
 			if (n > 1)
 				separator();
@@ -277,6 +342,11 @@ static void display_cpus(struct cpudata *cpus, unsigned int n, bool partial)
 
 	display_topology(&cpus[0], n, partial);
 
+	if (features) {
+		for (i = 0; i < n; i++)
+			free(features[i].text);
+		free(features);
+	}
 	free(leader);
 	free(group_size);
 }

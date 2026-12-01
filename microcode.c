@@ -8,17 +8,24 @@
 #include <x86info.h>
 #include <intel.h>
 
-void decode_microcode(struct cpudata *cpu)
+void get_microcode(struct cpudata *cpu)
 {
-	unsigned long long ver = 0;
+	unsigned long long ver;
 
-	if (!host_microcode_version(cpu->number, &ver)) {
-		/* The MSR fallback is AMD only */
-		if (cpu->vendor == VENDOR_INTEL || !is_root() ||
-		    !read_msr(cpu->number, MSR_IA32_UCODE_REV, &ver))
-			return;
-	}
+	if (cpu->vendor != VENDOR_INTEL && cpu->vendor != VENDOR_AMD)
+		return;
+	if ((cpu->vendor == VENDOR_INTEL && cpu->family < 6) ||
+	    (cpu->vendor == VENDOR_AMD && family(cpu) < 0xf))
+		return;
 
-	if (ver > 0)
-		printf("Microcode version: 0x%llx\n\n", ver);
+	if (host_microcode_version(cpu->number, &ver) ||
+	    (cpu->vendor == VENDOR_AMD && is_root() &&
+	     read_msr(cpu->number, MSR_IA32_UCODE_REV, &ver)))
+		cpu->microcode = ver;
+}
+
+void display_microcode(const struct cpudata *cpu)
+{
+	if (cpu->microcode)
+		printf("Microcode version: 0x%llx\n\n", cpu->microcode);
 }

@@ -4,11 +4,6 @@ Whole-tree review. Baseline: `make check` passes, cppcheck is clean.
 
 ## 🔴 Correctness
 
-- Make CPU grouping respect the requested output. CPUs with the same model
-  and stepping can report different feature masks or microcode revisions.
-  Keep CPUs with differing values in separate groups when those fields are
-  requested.
-
 ## 🟡 Features
 
 - Identify the guest-visible hypervisor. Show its vendor and include its CPUID

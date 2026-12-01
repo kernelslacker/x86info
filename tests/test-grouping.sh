@@ -1,0 +1,39 @@
+#!/bin/sh
+# Exercise differences in requested output between otherwise identical CPUs.
+set -eu
+
+bin=$1
+dir=$(dirname "$0")
+tmp=$(mktemp -d)
+trap 'rm -rf "$tmp"' EXIT
+fixture=$dir/dumps/amd/zen5-identical-pair.dump
+
+run() {
+	X86INFO_CPUID_DUMP=$tmp/pair.dump "$bin" "$@" > "$tmp/out"
+}
+
+# CPU #2 omits AVX2 from CPUID leaf 7 and overrides the shared microcode MSR.
+{
+	printf 'root\nMSR 0x8b: 0x1234\n'
+	sed -e '/^CPU #2:$/a MSR 0x8b: 0x5678' \
+	    -e '/^CPU #2:$/,$s/ebx = f1bf97ab/ebx = f1bf978b/' "$fixture"
+} > "$tmp/pair.dump"
+
+run
+grep -qx 'Found 2 identical CPUs' "$tmp/out"
+run -f
+grep -qx 'Found 2 CPUs of 2 kinds\.' "$tmp/out"
+test "$(grep -cw avx2 "$tmp/out")" -eq 1
+run --microcode
+grep -qx 'Found 2 CPUs of 2 kinds\.' "$tmp/out"
+grep -qx 'Microcode version: 0x1234' "$tmp/out"
+grep -qx 'Microcode version: 0x5678' "$tmp/out"
+
+# AMD's feature details use a separate output section. A difference there
+# must also split the groups when all bitmask-based flag output is equal.
+sed '/^CPU #2:$/,$s/eax = 00000040 ebx = 00000040/eax = 00000080 ebx = 00000040/' \
+	"$fixture" > "$tmp/pair.dump"
+run -f
+grep -qx 'Found 2 CPUs of 2 kinds\.' "$tmp/out"
+grep -q '^Monitor/Mwait: min/max line size 64/64' "$tmp/out"
+grep -q '^Monitor/Mwait: min/max line size 128/64' "$tmp/out"

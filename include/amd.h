@@ -19,6 +19,7 @@ int decode_psb(struct cpudata *cpu, unsigned int maxfid, unsigned int startvid,
 
 void identify_amd(struct cpudata *cpu);
 void display_amd_info(struct cpudata *cpu);
+void display_amd_cpuid_extras(const struct cpudata *cpu, FILE *out);
 void display_amd_package(struct cpudata *cpu);
 void decode_amd_cacheinfo(struct cpudata *cpu);
 
