@@ -19,11 +19,6 @@ Findings come from reading the code.
 
 ## 🟡 Performance
 
-- C1. `MHz.c:349-357` — One thread per CPU with the default 8 MiB stack. With
-  `--mhz --all-cpus` on 8192 CPUs this reserves 64 GiB of address space and
-  `pthread_create()` can fail. Fix: haiku. Set a small stack with
-  `pthread_attr_setstacksize()`.
-
 ## 🟡 Maintainability
 
 - D1. `topology.c:254-330` — `print_socket_threads()` and `count_groups()`

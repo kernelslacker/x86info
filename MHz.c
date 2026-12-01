@@ -315,6 +315,8 @@ static void measure_MHz(struct cpudata *cpu)
 	cpu->MHz = (unsigned int)(tsc_mhz + 0.5);
 }
 
+#define WORKER_STACK_SIZE	(256 * 1024)
+
 struct worker {
 	pthread_t tid;
 	struct cpudata *cpu;
@@ -344,12 +346,17 @@ void estimate_MHz_cpus(struct cpudata *cpus, unsigned int n,
 		       const unsigned int *leader)
 {
 	struct worker *workers = calloc(n, sizeof(*workers));
+	pthread_attr_t attr;
 	unsigned int i;
 
 	if (!workers) {
 		perror("calloc");
 		return;
 	}
+
+	/* The workers need little stack; 8 MiB each adds up across thousands. */
+	pthread_attr_init(&attr);
+	pthread_attr_setstacksize(&attr, WORKER_STACK_SIZE);
 
 	for (i = 0; i < n; i++)
 		if (opts.all_cpus || leader[i] == i)
@@ -359,7 +366,7 @@ void estimate_MHz_cpus(struct cpudata *cpus, unsigned int n,
 		if (!opts.all_cpus && leader[i] != i)
 			continue;
 		workers[i].cpu = &cpus[i];
-		if (pthread_create(&workers[i].tid, NULL, measure_thread, &workers[i]) == 0)
+		if (pthread_create(&workers[i].tid, &attr, measure_thread, &workers[i]) == 0)
 			workers[i].started = 1;
 		else
 			fprintf(stderr, "CPU #%u: unable to start MHz measurement.\n",
@@ -386,6 +393,7 @@ void estimate_MHz_cpus(struct cpudata *cpus, unsigned int n,
 		}
 	}
 
+	pthread_attr_destroy(&attr);
 	free(workers);
 }
 
