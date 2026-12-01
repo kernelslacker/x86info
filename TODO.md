@@ -16,12 +16,6 @@ Findings come from reading the code.
 
 ## 🟡 Maintainability
 
-- D1. `topology.c:254-330` — `print_socket_threads()` and `count_groups()`
-  each sort the keys and walk the runs. `display_topology()` sorts three
-  times. `count_groups()` also returns 0 on out-of-memory, which prints "0
-  sockets, 0 cores". Fix: sonnet. Build one sorted run list (key, size) once,
-  and derive the socket count, core count, min and max from it. Report
-  out-of-memory.
 - D2. `commandline.c:169-181` and `cpulist.c:14-55` — The check for a
   trailing comma and for bad characters is split between the option parser
   and `parse_cpu_list()`. `parse_cpu_list("1,")` succeeds but `--cpu-list

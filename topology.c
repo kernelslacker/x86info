@@ -247,86 +247,58 @@ static int cmp_u64(const void *a, const void *b)
 	return (x > y) - (x < y);
 }
 
+/* One package, or with by_core one (package, core) pair, and its CPU count. */
+struct group {
+	unsigned long long key;
+	unsigned int threads;
+};
+
 /*
- * Each CPU's package ID, or with by_core its (package, core) pair, sorted
- * so that CPUs in the same group are adjacent. NULL if out of memory.
+ * The groups the CPUs fall into, in key order; *nr_groups is how many.
+ * The caller frees the array.
  */
-static unsigned long long *sorted_group_keys(const struct cpudata *cpus,
-					     unsigned int n, int by_core)
+static struct group *group_cpus(const struct cpudata *cpus, unsigned int n,
+				int by_core, unsigned int *nr_groups)
 {
 	unsigned long long *keys = malloc(n * sizeof(*keys));
-	unsigned int i;
+	struct group *groups = malloc(n * sizeof(*groups));
+	unsigned int i, nr = 0;
 
-	if (keys == NULL)
-		return NULL;
+	if (!keys || !groups) {
+		perror("malloc");
+		exit(EXIT_FAILURE);
+	}
 
 	for (i = 0; i < n; i++)
 		keys[i] = by_core ? ((unsigned long long)cpus[i].phys_proc_id << 32) |
 				    cpus[i].cpu_core_id : cpus[i].phys_proc_id;
 	qsort(keys, n, sizeof(*keys), cmp_u64);
-	return keys;
-}
-
-/* Print how many CPUs each package has, in package ID order. */
-static void print_socket_threads(const struct cpudata *cpus, unsigned int n)
-{
-	unsigned long long *keys = sorted_group_keys(cpus, n, 0);
-	unsigned int i, run = 0;
-
-	if (keys == NULL)
-		return;
-
-	for (i = 0; i < n; i++) {
-		run++;
-		if (i + 1 == n || keys[i + 1] != keys[i]) {
-			printf("Socket %llu: %u threads\n", keys[i], run);
-			run = 0;
-		}
-	}
-	free(keys);
-}
-
-/*
- * Number of distinct packages, or with by_core distinct (package, core)
- * pairs, among the CPUs; *min_threads and *max_threads (optional) get the
- * smallest and largest number of CPUs sharing one.
- */
-static unsigned int count_groups(const struct cpudata *cpus, unsigned int n,
-				 int by_core, unsigned int *min_threads,
-				 unsigned int *max_threads)
-{
-	unsigned long long *keys;
-	unsigned int i, run = 0, groups = 0, min = ~0u, max = 0;
-
-	if (min_threads)
-		*min_threads = 1;
-	if (max_threads)
-		*max_threads = 1;
-
-	keys = sorted_group_keys(cpus, n, by_core);
-	if (keys == NULL)
-		return 0;
 
 	for (i = 0; i < n; i++) {
 		if (i == 0 || keys[i] != keys[i - 1]) {
-			groups++;
-			run = 0;
+			groups[nr].key = keys[i];
+			groups[nr++].threads = 0;
 		}
-		run++;
-		if (i + 1 == n || keys[i + 1] != keys[i]) {
-			if (run < min)
-				min = run;
-			if (run > max)
-				max = run;
-		}
+		groups[nr - 1].threads++;
 	}
-
 	free(keys);
-	if (min_threads)
-		*min_threads = min;
-	if (max_threads)
-		*max_threads = max;
+	*nr_groups = nr;
 	return groups;
+}
+
+/* The smallest and largest CPU count of any group; there is at least one. */
+static void group_thread_range(const struct group *groups, unsigned int nr,
+			       unsigned int *min, unsigned int *max)
+{
+	unsigned int i;
+
+	*min = *max = groups[0].threads;
+	for (i = 1; i < nr; i++) {
+		if (groups[i].threads < *min)
+			*min = groups[i].threads;
+		if (groups[i].threads > *max)
+			*max = groups[i].threads;
+	}
 }
 
 /* Print the levels of the extended topology leaf the CPU decodes from. */
@@ -369,6 +341,7 @@ void display_topology(struct cpudata *cpus, unsigned int n, bool partial)
 	unsigned int i;
 	const char *scope;
 	unsigned int num_sockets;
+	struct group *sockets, *core_groups;
 	unsigned int total_threads = n;
 	unsigned int cores;
 	unsigned int min_siblings, max_siblings;
@@ -376,6 +349,10 @@ void display_topology(struct cpudata *cpus, unsigned int n, bool partial)
 
 	if (cpus[0].topology == TOPOLOGY_NONE)
 		return;
+
+	sockets = group_cpus(cpus, n, 0, &num_sockets);
+	core_groups = group_cpus(cpus, n, 1, &cores);
+	group_thread_range(core_groups, cores, &min_siblings, &max_siblings);
 
 	if (opts.debug) {
 		printf("cpu->phys_proc_id: ");
@@ -395,12 +372,13 @@ void display_topology(struct cpudata *cpus, unsigned int n, bool partial)
 			printf("%u, ", cpus[i].cpu_core_id);
 		printf("\n");
 
-		print_socket_threads(cpus, n);
+		for (i = 0; i < num_sockets; i++)
+			printf("Socket %llu: %u threads\n", sockets[i].key,
+			       sockets[i].threads);
 	}
 
-	num_sockets = count_groups(cpus, n, 0, NULL, NULL);
-
-	cores = count_groups(cpus, n, 1, &min_siblings, &max_siblings);
+	free(sockets);
+	free(core_groups);
 
 	if (opts.nr_cpu_list)
 		scope = partial ? "Queried selected CPUs span" : "Selected CPUs span";
