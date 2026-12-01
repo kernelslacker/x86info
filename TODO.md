@@ -12,14 +12,6 @@ Whole-tree review. Baseline: `make check` passes, cppcheck is clean.
 
 ## 🟡 Tests & docs
 
-E2. `commandline.c:71` — the `--mhz` help text says "Measure the TSC rate
-    over a tenth of a second". When APERF/MPERF can be read, the run first
-    spins for 6 s (`MHz.c:184`). The man page describes this, `--help`
-    does not.
-    - Reword, e.g. "Measure the TSC rate (and core clock, after a 6s
-      warm-up, where APERF/MPERF are readable)".
-    - Model: haiku.
-
 ## 🟢 Minor
 
 F1. `vendors/amd/powernow.c:319` — the error message names
