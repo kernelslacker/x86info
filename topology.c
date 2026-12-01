@@ -364,7 +364,7 @@ static void show_topology_levels(const struct cpudata *cpu)
 	}
 }
 
-void display_topology(struct cpudata *cpus, unsigned int n)
+void display_topology(struct cpudata *cpus, unsigned int n, bool partial)
 {
 	unsigned int i;
 	unsigned int num_sockets;
@@ -402,8 +402,8 @@ void display_topology(struct cpudata *cpus, unsigned int n)
 	cores = count_groups(cpus, n, 1, &min_siblings, &max_siblings);
 
 	/* Print a topology summary */
-	printf("This system has %u socket%s, %u core%s, %u thread%s",
-	       num_sockets, num_sockets == 1 ? "" : "s",
+	printf("%s %u socket%s, %u core%s, %u thread%s",
+	       partial ? "Queried CPUs span" : "This system has", num_sockets, num_sockets == 1 ? "" : "s",
 	       cores, cores == 1 ? "" : "s",
 	       total_threads, total_threads == 1 ? "" : "s");
 

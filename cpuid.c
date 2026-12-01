@@ -21,7 +21,6 @@ void cpuid_store(unsigned int *eax, unsigned int *ebx, unsigned int *ecx,
 		*edx = regs[3];
 }
 
-/* returns zero on success */
 int native_cpuid(unsigned int cpunr, unsigned long long idx,
 	unsigned int *eax, unsigned int *ebx,
 	unsigned int *ecx, unsigned int *edx)
@@ -31,7 +30,7 @@ int native_cpuid(unsigned int cpunr, unsigned long long idx,
 	if (bind_cpu(cpunr)) {
 		regs[2] = 0;
 		cpuid_store(eax, ebx, ecx, edx, regs);
-		return -1;
+		return CPUID_AFFINITY_ERROR;
 	}
 
 	asm("cpuid"

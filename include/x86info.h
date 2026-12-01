@@ -115,7 +115,13 @@ struct cpudata {
 	unsigned int num_siblings;
 };
 
-/* Both return zero on success; on failure the outputs are zeroed. */
+enum cpuid_status {
+	CPUID_OK = 0,
+	CPUID_DEVICE_ERROR = -1,
+	CPUID_AFFINITY_ERROR = -2,
+};
+
+/* Both return a cpuid_status; on failure they set errno and zero outputs. */
 int cpuid(unsigned int cpu, unsigned long long idx,
 	unsigned int *eax, unsigned int *ebx, unsigned int *ecx, unsigned int *edx);
 int cpuid_count(unsigned int CPU_number, unsigned int op, int count,
@@ -246,7 +252,7 @@ int amd_thread_info(const struct cpudata *cpu, struct amd_threads *t);
 void get_core_type(struct cpudata *cpu);
 const char *core_type_name(const struct cpudata *cpu);
 void clear_uniform_core_types(struct cpudata *cpus, unsigned int n);
-void display_topology(struct cpudata *cpus, unsigned int n);
+void display_topology(struct cpudata *cpus, unsigned int n, bool partial);
 
 /* Upper bound for per-CPU descriptor tables. */
 #define MAX_CPUS 8192

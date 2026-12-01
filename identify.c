@@ -17,9 +17,11 @@ int get_cpu_info_basics(struct cpudata *cpu)
 	unsigned int maxi, maxei, vendor, vendor_ecx, vendor_edx, address_bits;
 	struct cpu_signature sig;
 	unsigned int eax;
+	int status;
 
-	if (cpuid(cpu->number, 0, &maxi, &vendor, &vendor_ecx, &vendor_edx))
-		return -1;
+	status = cpuid(cpu->number, 0, &maxi, &vendor, &vendor_ecx, &vendor_edx);
+	if (status)
+		return status;
 	maxi &= 0xffff;		/* The high-order word is non-zero on some Cyrix CPUs */
 	cpu->cpuid_level = sane_max_leaf(maxi, 0);
 
@@ -34,8 +36,9 @@ int get_cpu_info_basics(struct cpudata *cpu)
 		return 0;
 
 	/* Everything that supports cpuid supports these. */
-	if (cpuid(cpu->number, 1, &eax, NULL, NULL, NULL))
-		return -1;
+	status = cpuid(cpu->number, 1, &eax, NULL, NULL, NULL);
+	if (status)
+		return status;
 	decode_cpu_signature(eax, cpu->vendor == VENDOR_AMD, &sig);
 	cpu->stepping = sig.stepping;
 	cpu->model = sig.model;

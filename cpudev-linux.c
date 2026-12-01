@@ -64,7 +64,7 @@ ssize_t cpudev_pread(int *fds, unsigned int cpu, const char *node,
 {
 	char path[CPUDEV_PATH_MAX];
 	ssize_t ret;
-	int fh;
+	int fh, err;
 
 	fh = cpudev_fd(fds, cpu, node);
 	if (fh >= 0)
@@ -81,7 +81,9 @@ ssize_t cpudev_pread(int *fds, unsigned int cpu, const char *node,
 	if (fh == -1)
 		return -1;
 	ret = pread(fh, buf, len, off);
+	err = errno;
 	close(fh);
+	errno = err;
 	return ret;
 }
 

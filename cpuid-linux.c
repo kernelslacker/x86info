@@ -23,7 +23,7 @@ int bind_cpu(unsigned int cpunr)
 {
 	cpu_set_t *set;
 	size_t size = CPU_ALLOC_SIZE(cpunr + 1);
-	int ret;
+	int ret, err;
 
 	if (bound_cpu == (int)cpunr)
 		return 0;
@@ -35,7 +35,9 @@ int bind_cpu(unsigned int cpunr)
 	CPU_ZERO_S(size, set);
 	CPU_SET_S(cpunr, size, set);
 	ret = sched_setaffinity(0, size, set);
+	err = errno;
 	CPU_FREE(set);
+	errno = err;
 	if (ret == 0)
 		bound_cpu = cpunr;
 	return ret;
@@ -69,7 +71,9 @@ int cpuid(unsigned int CPU_number, unsigned long long idx,
 	if (n != CPUID_CHUNK_SIZE) {
 		memset(regs, 0, sizeof(regs));
 		cpuid_store(eax, ebx, ecx, edx, regs);
-		return -1;
+		if (n >= 0)
+			errno = EIO;
+		return CPUID_DEVICE_ERROR;
 	}
 	cpuid_store(eax, ebx, ecx, edx, regs);
 	return 0;

@@ -3,6 +3,7 @@
  *  Licensed under the terms of the GNU GPL License version 2.
  */
 
+#include <errno.h>
 #include <stdio.h>
 #include <string.h>
 #include <stdlib.h>
@@ -142,11 +143,13 @@ static int groups_share_header(const struct cpudata *cpus, unsigned int n)
 	return 1;
 }
 
-/* Returns zero on success, -1 if the CPU can't be queried. */
+/* Return the CPUID status if basic identification fails. */
 static int fill_in_cpu_info(struct cpudata *cpu)
 {
-	if (get_cpu_info_basics(cpu))	/* get vendor,family,model,stepping */
-		return -1;
+	int status = get_cpu_info_basics(cpu);
+
+	if (status)
+		return status;
 	get_core_type(cpu);
 	cpu->MHz = 0;
 	get_feature_flags(cpu);
@@ -157,7 +160,7 @@ static int fill_in_cpu_info(struct cpudata *cpu)
 
 
 /* Query every online CPU; *count is the number that could be read. */
-static struct cpudata *collect_cpus(unsigned int *count)
+static struct cpudata *collect_cpus(unsigned int *count, bool *partial)
 {
 	struct cpudata *cpus;
 	unsigned int *online;
@@ -177,16 +180,26 @@ static struct cpudata *collect_cpus(unsigned int *count)
 	}
 
 	for (i = 0, n = 0; i < nr_online; i++) {
+		int status;
+
 		cpus[n].number = online[i];
-		if (fill_in_cpu_info(&cpus[n])) {
-			fprintf(stderr, "CPU #%u: unable to read CPUID, skipping.\n",
-				online[i]);
+		status = fill_in_cpu_info(&cpus[n]);
+		if (status) {
+			const char *reason = status == CPUID_AFFINITY_ERROR ?
+				"cannot set CPU affinity for CPUID" : "CPUID device read failed";
+
+			fprintf(stderr, "CPU #%u: %s: %s; skipping.\n",
+				online[i], reason, strerror(errno));
 			memset(&cpus[n], 0, sizeof(cpus[n]));
 			continue;
 		}
 		n++;
 	}
 	free(online);
+	*partial = n < nr_online;
+	if (*partial)
+		fprintf(stderr, "Successfully queried %u of %u online CPUs.\n",
+			n, nr_online);
 	if (n == 0) {
 		fprintf(stderr, "No usable CPUs found.\n");
 		exit(EXIT_FAILURE);
@@ -197,7 +210,7 @@ static struct cpudata *collect_cpus(unsigned int *count)
 	return cpus;
 }
 
-static void display_cpus(struct cpudata *cpus, unsigned int n)
+static void display_cpus(struct cpudata *cpus, unsigned int n, bool partial)
 {
 	unsigned int *leader, *group_size;
 	unsigned int i, nr_groups;
@@ -227,7 +240,7 @@ static void display_cpus(struct cpudata *cpus, unsigned int n)
 		   on SMP systems that have booted UP kernels. Only a
 		   single visible CPU can hide others; a failed open of
 		   /dev/mem (lockdown) makes enumerate_cpus() return -1. */
-		if (n == 1 && is_root()) {
+		if (n == 1 && !partial && is_root()) {
 			nrSMPCPUs = enumerate_cpus();
 			if (nrSMPCPUs > 0 && (unsigned int)nrSMPCPUs > n)
 				printf("Found %d CPUs in MPTable!\n", nrSMPCPUs);
@@ -262,7 +275,7 @@ static void display_cpus(struct cpudata *cpus, unsigned int n)
 		}
 	}
 
-	display_topology(&cpus[0], n);
+	display_topology(&cpus[0], n, partial);
 
 	free(leader);
 	free(group_size);
@@ -286,6 +299,7 @@ int main(int argc, char **argv)
 {
 	struct cpudata *cpus;
 	unsigned int nr_cpus;
+	bool partial;
 
 	raise_nofile_limit();
 	parse_command_line(argc, argv);
@@ -303,8 +317,8 @@ int main(int argc, char **argv)
 		exit(EXIT_FAILURE);
 	}
 
-	cpus = collect_cpus(&nr_cpus);
-	display_cpus(cpus, nr_cpus);
+	cpus = collect_cpus(&nr_cpus, &partial);
+	display_cpus(cpus, nr_cpus, partial);
 	free(cpus);
 
 	exit(EXIT_SUCCESS);
