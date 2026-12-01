@@ -5,11 +5,6 @@ Findings come from reading the code.
 
 ## 🔴 Correctness
 
-- A2. `x86info.c:25-32` — `/sys/devices/system/cpu/online` is read with one
-  4096-byte `fgets`. A long sparse list is cut off and the last number can be
-  cut mid-digit, so a wrong CPU is queried. Fix: sonnet. Read the whole file
-  (or fail if no newline was seen) and fall back to `sysconf()` on a short
-  read.
 - A3. `cpuid.c:183-186` — `dump_raw_cpuid()` ignores the `cpuid()` status. A
   failed read prints all-zero leaves as if they were real, and `-r` output
   can then be saved as a bad replay dump. Fix: haiku. Stop and print the
