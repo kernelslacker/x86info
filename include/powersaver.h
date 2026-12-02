@@ -8,7 +8,9 @@
 
 #define MSR_POWERSAVER	0x110a
 
-/* Shared by the Longhaul (Samuel/Ezra/Nehemiah) and Powersaver (C7) CPUs. */
+/* Longhaul v2 (Ezra) and PowerSaver (Ezra-T/Nehemiah) use this layout.
+ * Longhaul v1 (Samuel and Samuel 2 stepping 0) uses BCR2 at 0x1147.
+ */
 union msr_powersaver {
 	struct {
 		unsigned RevisionID:4,	/* 3:0 */

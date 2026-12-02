@@ -1,11 +1,11 @@
 /*
  *  Licensed under the terms of the GNU GPL License version 2.
  *
- *  CPUID replay backend for tests: answers cpuid() from a dump in the
- *  format printed by 'x86info -r', named by $X86INFO_CPUID_DUMP.
+ *  Replay backend for dumps named by $X86INFO_CPUID_DUMP. The capture
+ *  format includes raw CPUID lines and optional per-CPU metadata.
  *
- *  A dump from 'x86info -r --all-cpus' has a "CPU #N:" line before each
- *  CPU's leaves. Leaves before the first such line apply to every CPU.
+ *  A "CPU #N:" line starts each CPU's section. Records before the first
+ *  such line apply to every CPU.
  *  An optional "MHz: N" line gives the TSC rate a live run would measure.
  *  "Microcode: 0xVERSION" follows the same CPU scope as "MHz: N".
  *  "MSR 0xADDR: 0xVALUE" records a register and follows the same CPU scope.

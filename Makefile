@@ -98,7 +98,7 @@ check: $(CHECK_BIN) $(UNIT_TESTS:%=tests/build/test-%)
 	@sh tests/test-replay.sh $(CHECK_BIN)
 	@tests/run-tests.sh $(CHECK_BIN)
 
-# Record this machine's CPUID leaves, one section per CPU, as
+# Record this machine's CPUID leaves, TSC rates, microcode, and selected MSRs as
 # tests/dumps/$(VENDOR)/$(NAME).dump. Check the replay build's output, then
 # create the golden with UPDATE=1 tests/run-tests.sh $(CHECK_BIN).
 RECORD_DUMP = tests/dumps/$(VENDOR)/$(NAME)

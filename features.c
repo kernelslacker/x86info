@@ -214,12 +214,12 @@ static const struct flag_info cpuid_07_1_eax_flags[32] = {
 	[31] = { "movrs", "MOVRS instructions" },
 };
 
-/* CPUID 0x00000007 EDX flags (subleaf 1) */
 /* CPUID 0x00000007 subleaf 1 EBX flags */
 static const struct flag_info cpuid_07_1_ebx_flags[32] = {
 	[0] = { "intel_ppin", "Protected Processor Inventory Number" },
 };
 
+/* CPUID 0x00000007 subleaf 1 EDX flags */
 static const struct flag_info cpuid_07_1_edx_flags[32] = {
 	[4] = { "avx_vnni_int8", "AVX-VNNI-INT8 instructions" },
 	[5] = { "avx_ne_convert", "AVX-NE-CONVERT instructions" },

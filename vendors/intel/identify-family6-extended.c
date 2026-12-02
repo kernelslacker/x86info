@@ -2,7 +2,7 @@
  *  Licensed under the terms of the GNU GPL License version 2.
  *
  *  Intel family 6 specific decoding (Core family).
- *  All the CPUs described in this file have cpu->emodel set to 1
+ *  Uses the full model number, including Yonah with extended model zero.
  */
 
 #include <stdio.h>

@@ -297,10 +297,7 @@ void identify_intel_family6pentium(struct cpudata *cpu)
 				break;
 		}
 		break;
-	/*
-	 * ARGH. Intel made some Core CPUs without setting the efamily or emodel to 1.
-	 */
-	case 0xf:
+	case 0xf:	/* Core 2 model 0x0f. */
 		add_to_cpuname("Core 2 ");
 		switch (cpu->stepping) {
 		case 2:
