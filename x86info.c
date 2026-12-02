@@ -479,7 +479,11 @@ int main(int argc, char **argv)
 	if (!opts.json && !opts.capture)
 		printf("x86info " __stringify(VERSION) "\n");
 
-	if ((HaveCPUID()) == 0) {
+	if (!HaveCPUID()) {
+		if (opts.json || opts.capture) {
+			fprintf(stderr, "No CPUID instruction available.\n");
+			return EXIT_FAILURE;
+		}
 		printf("No CPUID instruction available.\n");
 		printf("No further information available for this CPU.\n");
 		exit(EXIT_SUCCESS);
