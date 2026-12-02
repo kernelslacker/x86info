@@ -83,7 +83,7 @@ static const struct cpu_name_def intel_fam6e_names[] = {
 
 	{ .model = 0x1c, .stepping = 10, .str = "Atom [Pineview]" },
 	{ .model = 0x1c, .flags = ONLYMODEL, .str = "Atom [Bonnell]" },
-	{ .model = 0x1d, .flags = ONLYMODEL, .str = "Core i7 [Dunnington (MP)]" },
+	{ .model = 0x1d, .flags = ONLYMODEL, .str = "Xeon 7400 [Dunnington]" },
 	{ .model = 0x1e, .flags = ONLYMODEL, .str = "Core i7 (Nehalem)" },
 	{ .model = 0x1f, .flags = ONLYMODEL, .str = "Core i7 (Nehalem)" },
 
@@ -117,7 +117,7 @@ static const struct cpu_name_def intel_fam6e_names[] = {
 	{ .model = 0x55, .flags = ONLYMODEL, .str = "Core i7 (Skylake-X)" },
 	{ .model = 0x56, .flags = ONLYMODEL, .str = "Core i7 (Broadwell Xeon-D)" },
 	{ .model = 0x57, .flags = ONLYMODEL, .str = "Xeon Phi [Knights Landing]" },
-	{ .model = 0x5a, .flags = ONLYMODEL, .str = "Atom E3500" },
+	{ .model = 0x5a, .flags = ONLYMODEL, .str = "Atom Z3500 [Moorefield]" },
 	{ .model = 0x5c, .flags = ONLYMODEL, .str = "Atom [Goldmont/Apollo Lake]" },
 	{ .model = 0x5d, .flags = ONLYMODEL, .str = "Atom X3-C3000 [Silvermont]" },
 	{ .model = 0x5e, .flags = ONLYMODEL, .str = "Core-i7 [Skylake desktop]" },

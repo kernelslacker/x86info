@@ -66,14 +66,14 @@ static void decode_brand(struct cpudata *cpu)
 	case 9:		printf("Intel® Pentium® 4 processor");
 			break;
 
-	case 0xb:	if (tuple(cpu) <0xf13)
+	case 0xb:	if (tuple(cpu) == 0xf13)
 				printf("Intel® Xeon processor MP");
 			else
 				printf("Intel® Xeon processor");
 			break;
 	case 0xc:	printf("Intel® Xeon processor");
 			break;
-	case 0xe:	if (tuple(cpu) <0xf13)
+	case 0xe:	if (tuple(cpu) == 0xf13)
 				printf("Intel® Xeon processor");
 			else
 				printf("Mobile Intel® Pentium® 4 processor-M");

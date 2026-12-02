@@ -11,7 +11,7 @@
       "family": 6,
       "model": 5,
       "stepping": 2,
-      "name": "",
+      "name": "Pentium II Xeon (Deschutes)",
       "topology": { "package": 0, "core": 0 },
       "features": ["fpu", "de", "pse", "tsc", "msr", "pae", "mce", "cx8", "apic", "sep", "mtrr", "pge", "mca", "cmov", "pat", "pse36", "mmx", "fxsr", "1:ecx:31"],
       "caches": []

@@ -103,7 +103,7 @@ struct cpudata {
 	unsigned long long microcode;	/* 0 if unavailable */
 	/* Intel specific bits */
 	unsigned int brand;
-	unsigned int intel_cpuid4_cores; /* CPUID 4 package core count for SKU matching */
+	unsigned int intel_cpuid4_cores; /* CPUID 4 package core count */
 	char serialno[30];
 
 	unsigned int phys_proc_id;

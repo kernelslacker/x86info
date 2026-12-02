@@ -1,5 +1,6 @@
 Family: 6 Model: 5 Stepping: 2
 Type: 0 (Original OEM)
+CPU Model (x86info's best guess): Pentium II Xeon (Deschutes)
 
 Cache info
  L1 Instruction cache: 32KB, 8-way associative. 64 byte line size.
@@ -13,7 +14,7 @@ Feature flags:
 
 Long NOPs supported: not recorded
 
-Connector type: Slot 1 (242 Contact Cartridge)
+Connector type: Slot 2 (SEC Cartridge)
 
 unknown processor (estimate).
 

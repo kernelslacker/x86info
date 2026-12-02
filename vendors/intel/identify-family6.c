@@ -86,6 +86,15 @@ void identify_intel_family6pentium(struct cpudata *cpu)
 					add_to_cpuname("Pentium II");
 					break;
 				}
+				break;
+			case 1024:
+			case 2048:
+				cpu->connector = CONN_SLOT_2;
+				add_to_cpuname("Pentium II Xeon (Deschutes)");
+				break;
+			default:
+				add_to_cpuname("Pentium II (Deschutes)");
+				break;
 		}
 		break;
 	case 0x6:
@@ -238,7 +247,15 @@ void identify_intel_family6pentium(struct cpudata *cpu)
 			case 1:
 			case 3:
 				cpu->connector = CONN_SLOT_1;
-				add_to_cpuname("Celeron (Tualatin) [tA1/cA2]");
+				add_to_cpuname("Celeron (Tualatin)");
+				if (cpu->stepping == 1)
+					add_to_cpuname(" [tA1/cA2]");
+				break;
+			case 7:
+				cpu->connector = CONN_MICROFCBGA;
+				add_to_cpuname("Mobile Celeron (Tualatin)");
+				if (cpu->stepping == 1)
+					add_to_cpuname(" [tA1/cA2]");
 				break;
 			case 6:
 				cpu->connector = CONN_MICROFCBGA;
@@ -320,10 +337,10 @@ void identify_intel_family6pentium(struct cpudata *cpu)
 			break;
 
 		case 0xb:
-			if (cpu->cachesize_L2 == 2048) {
+			if (cpu->intel_cpuid4_cores > 2)
+				add_to_cpuname("Quad [G0]");
+			else
 				add_to_cpuname("Duo [G0]");
-			} else
-				add_to_cpuname("Quad ");
 			break;
 
 		case 0xd:

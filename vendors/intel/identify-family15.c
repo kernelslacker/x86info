@@ -77,37 +77,39 @@ void identify_intel_family15(struct cpudata *cpu)
 		}
 		break;
 	case 0x3:
+		add_to_cpuname("Pentium 4 (Prescott)");
 		switch (cpu->stepping) {
 		case 3:
-			add_to_cpuname("Pentium 4 (Prescott) [C0]");
+			add_to_cpuname(" [C0]");
 			break;
 		case 4:
-			add_to_cpuname("Pentium 4 (Prescott) [D0]");
+			add_to_cpuname(" [D0]");
 			break;
 		}
 		break;
 
 	case 0x4:
-		add_to_cpuname("Pentium 4 ");
 		switch (cpu->stepping) {
 		case 1:
-			add_to_cpuname("(Prescott) [E0]");
+			add_to_cpuname("Pentium 4 (Prescott) [E0]");
 			break;
 		case 3:
-			add_to_cpuname("(Prescott) [N0]");
+			add_to_cpuname("Pentium 4 (Prescott) [N0]");
 			break;
 		case 4:
-			add_to_cpuname("Extreme Edition [A0]");
+			add_to_cpuname("Pentium D / Pentium Extreme Edition (Smithfield) [A0]");
 			break;
 		default:
-			add_to_cpuname("D (Foster)");
+			add_to_cpuname("[Prescott/Smithfield]");
 			break;
 		}
 		break;
 
 	case 0x5:
-		cpu->connector = CONN_SOCKET_603;
-		add_to_cpuname("Pentium 4 Xeon (Foster)");
+		add_to_cpuname("Intel NetBurst");
+		break;
+	case 0x6:
+		add_to_cpuname("[Cedar Mill/Presler]");
 		break;
 	default:
 		add_to_cpuname("Unknown CPU");
