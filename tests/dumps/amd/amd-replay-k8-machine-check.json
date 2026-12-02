@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "partial": false,
+  "threads": 1,
+  "cpus": [
+    {
+      "cpu": 0,
+      "vendor_id": "AuthenticAMD",
+      "family": 15,
+      "model": 75,
+      "stepping": 2,
+      "name": "Athlon 64 X2 Dual-Core (BH-F2)",
+      "features": ["msr", "mce", "mca"],
+      "caches": []
+    }
+  ]
+}

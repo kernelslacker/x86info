@@ -1,0 +1,53 @@
+Family: 15 Model: 3 Stepping: 3
+Type: 0 (Original OEM)
+	Brand: 9 (Intel® Pentium® 4 processor)
+CPU Model (x86info's best guess): Pentium 4 (Prescott) [C0]
+
+Pentium 4 specific msrs:
+IA32_PLATFORM_ID=0080000000000000
+System bus in order queue depth=1
+MSR_EBC_FREQUENCY_ID=0000000000000811
+IA32_BIOS_SIGN_ID=0000005100000000
+Processor serial number is disabled
+Fast string enable is set
+x87 FPU Fopcode compatibility mode is unset
+Thermal monitor enable is set
+Split lock disable is unset
+L3 cache disable is unset
+Performance monitoring is available
+Suppress lock enable is unset
+Prefetch queue disable is unset
+FERR# Interrupt reporting enable is unset
+Branch trace storage unavailable is unset
+Precise Event Based Sampling Unavailable is unset
+Thermal Monitor 2 enable is set
+Enhanced SpeedStep enable is set
+MONITOR/MWAIT enable is set
+Adjacent cache line prefetch disable is set
+Limit CPUID maximum value is set
+xTPR message disable is set
+XD disable is set
+DCU prefetch disable is set
+Turbo mode disable is set
+Instruction pointer prefetch disable is set
+
+Performance msrs:
+  MSR_IA32_MISC_ENABLE: 0xe400cd2089 [Enabled: TCC PerfMon EnhancedSpeedStep Limit-CPUID XD-disable ]
+
+Thermal msrs:
+
+Machine check MSRs:
+Number of reporting banks : 1
+Number of extended MC registers : 4
+
+Bank: 0 (0x400)
+MC0CTL:    00000000 00000000 00000000 00000000
+           00000000 00000000 00000000 00000001
+MC0STATUS: 00000000 00000000 00000000 00000000
+           00000000 00000000 00000000 00000000
+MC0ADDR:   00000000 00000000 00000000 00000000
+           00000000 00000000 00000000 00000000
+MC0MISC:   00000000 00000000 00000000 00000000
+           00000000 00000000 00000000 00000000
+
+This system has 1 socket, 1 core, 1 thread

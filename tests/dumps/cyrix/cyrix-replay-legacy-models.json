@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "partial": false,
+  "threads": 6,
+  "cpus": [
+    {
+      "cpu": 0,
+      "vendor_id": "CyrixInstead",
+      "family": 4,
+      "model": 5,
+      "stepping": 4,
+      "name": "MediaGX",
+      "features": [],
+      "caches": []
+    },
+    {
+      "cpu": 1,
+      "vendor_id": "CyrixInstead",
+      "family": 5,
+      "model": 2,
+      "stepping": 4,
+      "name": "GXm",
+      "features": [],
+      "caches": []
+    },
+    {
+      "cpu": 2,
+      "vendor_id": "CyrixInstead",
+      "family": 5,
+      "model": 3,
+      "stepping": 0,
+      "name": "MediaGX",
+      "features": [],
+      "caches": []
+    },
+    {
+      "cpu": 3,
+      "vendor_id": "CyrixInstead",
+      "family": 5,
+      "model": 3,
+      "stepping": 1,
+      "name": "6x86/GXm",
+      "features": [],
+      "caches": []
+    },
+    {
+      "cpu": 4,
+      "vendor_id": "CyrixInstead",
+      "family": 5,
+      "model": 3,
+      "stepping": 2,
+      "name": "6x86/MX",
+      "features": [],
+      "caches": []
+    },
+    {
+      "cpu": 5,
+      "vendor_id": "CyrixInstead",
+      "family": 5,
+      "model": 3,
+      "stepping": 3,
+      "name": "Unknown CPU",
+      "features": [],
+      "caches": []
+    }
+  ]
+}

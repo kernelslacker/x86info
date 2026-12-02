@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "partial": false,
+  "threads": 2,
+  "cpus": [
+    {
+      "cpu": 0,
+      "vendor_id": "AuthenticAMD",
+      "family": 25,
+      "model": 97,
+      "stepping": 2,
+      "name": "AMD Zen3/Zen3+/Zen4 Series Processor (Raphael)",
+      "microcode": "0x2",
+      "features": ["msr"],
+      "caches": []
+    },
+    {
+      "cpu": 4,
+      "vendor_id": "AuthenticAMD",
+      "family": 25,
+      "model": 97,
+      "stepping": 2,
+      "name": "AMD Zen3/Zen3+/Zen4 Series Processor (Raphael)",
+      "microcode": "0x3",
+      "features": ["msr"],
+      "caches": []
+    }
+  ]
+}

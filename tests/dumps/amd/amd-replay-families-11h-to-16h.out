@@ -1,0 +1,144 @@
+Found 11 CPUs of 11 kinds.
+CPU #0 (1 in this group):
+Extended Family: 2 Extended Model: 0 Family: 15 Model: 3 Stepping: 1
+CPU Model (x86info's best guess): AMD Turion X2 Ultra Dual-Core (LG-B1)
+
+
+Feature flags:
+
+
+Long NOPs supported: not recorded
+
+Connector type: Socket S1g2
+
+No TSC, MHz calculation cannot be performed.
+
+CPU #1 (1 in this group):
+Extended Family: 3 Extended Model: 0 Family: 15 Model: 1 Stepping: 0
+CPU Model (x86info's best guess): AMD A/E2-Series Processor (LN1-B0)
+
+
+Feature flags:
+
+
+Long NOPs supported: not recorded
+
+Connector type: Socket FP1
+
+No TSC, MHz calculation cannot be performed.
+
+CPU #2 (1 in this group):
+Extended Family: 5 Extended Model: 0 Family: 15 Model: 1 Stepping: 0
+CPU Model (x86info's best guess): AMD C/E/G-Series Processor (ON-B0)
+
+
+Feature flags:
+
+
+Long NOPs supported: not recorded
+
+Connector type: Socket FT1
+
+No TSC, MHz calculation cannot be performed.
+
+CPU #3 (1 in this group):
+Extended Family: 6 Extended Model: 0 Family: 15 Model: 1 Stepping: 2
+CPU Model (x86info's best guess): AMD FX Series Processor (OR-B2)
+
+
+Feature flags:
+
+
+Long NOPs supported: not recorded
+
+Connector type: Socket Fr2 (1207)
+
+No TSC, MHz calculation cannot be performed.
+
+CPU #4 (1 in this group):
+Extended Family: 6 Extended Model: 1 Family: 15 Model: 16 Stepping: 1
+CPU Model (x86info's best guess): AMD APU (Trinity/Richland)
+
+
+Feature flags:
+
+
+Long NOPs supported: not recorded
+
+Connector type: Socket FP2
+
+No TSC, MHz calculation cannot be performed.
+
+CPU #5 (1 in this group):
+Extended Family: 6 Extended Model: 1 Family: 15 Model: 19 Stepping: 1
+CPU Model (x86info's best guess): AMD APU (Trinity/Richland)
+
+
+Feature flags:
+
+
+Long NOPs supported: not recorded
+
+Connector type: Socket FP2
+
+No TSC, MHz calculation cannot be performed.
+
+CPU #6 (1 in this group):
+Extended Family: 6 Extended Model: 3 Family: 15 Model: 48 Stepping: 1
+CPU Model (x86info's best guess): AMD APU (Kaveri/Godavari)
+
+
+Feature flags:
+
+
+Long NOPs supported: not recorded
+
+No TSC, MHz calculation cannot be performed.
+
+CPU #7 (1 in this group):
+Extended Family: 6 Extended Model: 6 Family: 15 Model: 96 Stepping: 1
+CPU Model (x86info's best guess): AMD APU (Carrizo/Bristol Ridge)
+
+
+Feature flags:
+
+
+Long NOPs supported: not recorded
+
+No TSC, MHz calculation cannot be performed.
+
+CPU #8 (1 in this group):
+Extended Family: 6 Extended Model: 7 Family: 15 Model: 112 Stepping: 1
+CPU Model (x86info's best guess): AMD APU (Stoney Ridge)
+
+
+Feature flags:
+
+
+Long NOPs supported: not recorded
+
+No TSC, MHz calculation cannot be performed.
+
+CPU #9 (1 in this group):
+Extended Family: 7 Extended Model: 0 Family: 15 Model: 0 Stepping: 1
+CPU Model (x86info's best guess): AMD Jaguar APU (Kabini/Temash)
+
+
+Feature flags:
+
+
+Long NOPs supported: not recorded
+
+No TSC, MHz calculation cannot be performed.
+
+CPU #10 (1 in this group):
+Extended Family: 7 Extended Model: 3 Family: 15 Model: 48 Stepping: 1
+CPU Model (x86info's best guess): AMD Puma APU (Beema/Mullins)
+
+
+Feature flags:
+
+
+Long NOPs supported: not recorded
+
+No TSC, MHz calculation cannot be performed.

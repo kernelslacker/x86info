@@ -1,0 +1,24 @@
+Found 6 CPUs of 6 kinds.
+CPU #0 (1 in this group):
+Family: 5 Model: 4 Stepping: 0
+CPU Model (x86info's best guess): Geode GX1
+
+CPU #1 (1 in this group):
+Family: 5 Model: 0 Stepping: 0
+CPU Model (x86info's best guess): iDragon (0.25um)
+
+CPU #2 (1 in this group):
+Family: 5 Model: 2 Stepping: 0
+CPU Model (x86info's best guess): iDragon (0.18um)
+
+CPU #3 (1 in this group):
+Family: 5 Model: 8 Stepping: 0
+CPU Model (x86info's best guess): iDragon II (0.25um)
+
+CPU #4 (1 in this group):
+Family: 5 Model: 9 Stepping: 0
+CPU Model (x86info's best guess): iDragon II (0.18um)
+
+CPU #5 (1 in this group):
+Family: 5 Model: 0 Stepping: 5
+CPU Model (x86info's best guess): SiS55x

@@ -1,0 +1,66 @@
+Found 6 CPUs of 6 kinds.
+CPU #0 (1 in this group):
+Family: 4 Model: 5 Stepping: 4
+CPU Model (x86info's best guess): MediaGX
+
+Feature flags:
+
+
+Long NOPs supported: not recorded
+
+No TSC, MHz calculation cannot be performed.
+
+CPU #1 (1 in this group):
+Family: 5 Model: 2 Stepping: 4
+CPU Model (x86info's best guess): GXm
+
+Feature flags:
+
+
+Long NOPs supported: not recorded
+
+No TSC, MHz calculation cannot be performed.
+
+CPU #2 (1 in this group):
+Family: 5 Model: 3 Stepping: 0
+CPU Model (x86info's best guess): MediaGX
+
+Feature flags:
+
+
+Long NOPs supported: not recorded
+
+No TSC, MHz calculation cannot be performed.
+
+CPU #3 (1 in this group):
+Family: 5 Model: 3 Stepping: 1
+CPU Model (x86info's best guess): 6x86/GXm
+
+Feature flags:
+
+
+Long NOPs supported: not recorded
+
+No TSC, MHz calculation cannot be performed.
+
+CPU #4 (1 in this group):
+Family: 5 Model: 3 Stepping: 2
+CPU Model (x86info's best guess): 6x86/MX
+
+Feature flags:
+
+
+Long NOPs supported: not recorded
+
+No TSC, MHz calculation cannot be performed.
+
+CPU #5 (1 in this group):
+Family: 5 Model: 3 Stepping: 3
+CPU Model (x86info's best guess): Unknown CPU
+
+Feature flags:
+
+
+Long NOPs supported: not recorded
+
+No TSC, MHz calculation cannot be performed.

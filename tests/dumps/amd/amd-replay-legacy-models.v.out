@@ -1,0 +1,60 @@
+Found 15 CPUs of 15 kinds.
+CPU #0 (1 in this group):
+Family: 5 Model: 0 Stepping: 0
+CPU Model (x86info's best guess): SSA5 (PR75/PR90/PR100)
+
+CPU #1 (1 in this group):
+Family: 5 Model: 3 Stepping: 3
+CPU Model (x86info's best guess): K5 (PR200)
+
+CPU #2 (1 in this group):
+Family: 5 Model: 6 Stepping: 0
+CPU Model (x86info's best guess): K6 (0.30 um)
+
+CPU #3 (1 in this group):
+Family: 5 Model: 8 Stepping: 8
+CPU Model (x86info's best guess): K6-2 (CXT core)
+
+CPU #4 (1 in this group):
+Family: 5 Model: 9 Stepping: 0
+CPU Model (x86info's best guess): K6-III
+
+CPU #5 (1 in this group):
+Family: 5 Model: 10 Stepping: 0
+CPU Model (x86info's best guess): AMD Geode LX
+
+CPU #6 (1 in this group):
+Family: 5 Model: 12 Stepping: 0
+CPU Model (x86info's best guess): K6-2+ (0.18um)
+
+CPU #7 (1 in this group):
+Family: 5 Model: 13 Stepping: 0
+CPU Model (x86info's best guess): K6-3+ (0.18um)
+
+CPU #8 (1 in this group):
+Family: 6 Model: 1 Stepping: 1
+CPU Model (x86info's best guess): Athlon (0.25um) [C1]
+
+CPU #9 (1 in this group):
+Family: 6 Model: 3 Stepping: 1
+CPU Model (x86info's best guess): Duron (spitfire) [A2]
+
+CPU #10 (1 in this group):
+Family: 6 Model: 4 Stepping: 2
+CPU Model (x86info's best guess): Athlon (Thunderbird) [A4-A8]
+
+CPU #11 (1 in this group):
+Family: 6 Model: 6 Stepping: 0
+CPU Model (x86info's best guess): Athlon MP (Palomino) [A0-A1]
+
+CPU #12 (1 in this group):
+Family: 6 Model: 7 Stepping: 1
+CPU Model (x86info's best guess): Mobile Duron (Morgan core) [A1]
+
+CPU #13 (1 in this group):
+Family: 6 Model: 8 Stepping: 1
+CPU Model (x86info's best guess): Duron (Thoroughbred) [B0]
+
+CPU #14 (1 in this group):
+Family: 6 Model: 10 Stepping: 0
+CPU Model (x86info's best guess): Athlon XP (Barton)

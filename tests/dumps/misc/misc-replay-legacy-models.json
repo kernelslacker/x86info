@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "partial": false,
+  "threads": 6,
+  "cpus": [
+    {
+      "cpu": 0,
+      "vendor_id": "Geode by NSC",
+      "family": 5,
+      "model": 4,
+      "stepping": 0,
+      "name": "Geode GX1",
+      "features": [],
+      "caches": []
+    },
+    {
+      "cpu": 1,
+      "vendor_id": "RiseRiseRise",
+      "family": 5,
+      "model": 0,
+      "stepping": 0,
+      "name": "iDragon (0.25um)",
+      "features": [],
+      "caches": []
+    },
+    {
+      "cpu": 2,
+      "vendor_id": "RiseRiseRise",
+      "family": 5,
+      "model": 2,
+      "stepping": 0,
+      "name": "iDragon (0.18um)",
+      "features": [],
+      "caches": []
+    },
+    {
+      "cpu": 3,
+      "vendor_id": "RiseRiseRise",
+      "family": 5,
+      "model": 8,
+      "stepping": 0,
+      "name": "iDragon II (0.25um)",
+      "features": [],
+      "caches": []
+    },
+    {
+      "cpu": 4,
+      "vendor_id": "RiseRiseRise",
+      "family": 5,
+      "model": 9,
+      "stepping": 0,
+      "name": "iDragon II (0.18um)",
+      "features": [],
+      "caches": []
+    },
+    {
+      "cpu": 5,
+      "vendor_id": "SiS SiS SiS ",
+      "family": 5,
+      "model": 0,
+      "stepping": 5,
+      "name": "SiS55x",
+      "features": [],
+      "caches": []
+    }
+  ]
+}

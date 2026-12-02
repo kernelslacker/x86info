@@ -1,0 +1,157 @@
+{
+  "schema_version": 1,
+  "partial": false,
+  "threads": 15,
+  "cpus": [
+    {
+      "cpu": 0,
+      "vendor_id": "AuthenticAMD",
+      "family": 5,
+      "model": 0,
+      "stepping": 0,
+      "name": "SSA5 (PR75/PR90/PR100)",
+      "features": [],
+      "caches": []
+    },
+    {
+      "cpu": 1,
+      "vendor_id": "AuthenticAMD",
+      "family": 5,
+      "model": 3,
+      "stepping": 3,
+      "name": "K5 (PR200)",
+      "features": [],
+      "caches": []
+    },
+    {
+      "cpu": 2,
+      "vendor_id": "AuthenticAMD",
+      "family": 5,
+      "model": 6,
+      "stepping": 0,
+      "name": "K6 (0.30 um)",
+      "features": [],
+      "caches": []
+    },
+    {
+      "cpu": 3,
+      "vendor_id": "AuthenticAMD",
+      "family": 5,
+      "model": 8,
+      "stepping": 8,
+      "name": "K6-2 (CXT core)",
+      "features": [],
+      "caches": []
+    },
+    {
+      "cpu": 4,
+      "vendor_id": "AuthenticAMD",
+      "family": 5,
+      "model": 9,
+      "stepping": 0,
+      "name": "K6-III",
+      "features": [],
+      "caches": []
+    },
+    {
+      "cpu": 5,
+      "vendor_id": "AuthenticAMD",
+      "family": 5,
+      "model": 10,
+      "stepping": 0,
+      "name": "AMD Geode LX",
+      "features": [],
+      "caches": []
+    },
+    {
+      "cpu": 6,
+      "vendor_id": "AuthenticAMD",
+      "family": 5,
+      "model": 12,
+      "stepping": 0,
+      "name": "K6-2+ (0.18um)",
+      "features": [],
+      "caches": []
+    },
+    {
+      "cpu": 7,
+      "vendor_id": "AuthenticAMD",
+      "family": 5,
+      "model": 13,
+      "stepping": 0,
+      "name": "K6-3+ (0.18um)",
+      "features": [],
+      "caches": []
+    },
+    {
+      "cpu": 8,
+      "vendor_id": "AuthenticAMD",
+      "family": 6,
+      "model": 1,
+      "stepping": 1,
+      "name": "Athlon (0.25um) [C1]",
+      "features": [],
+      "caches": []
+    },
+    {
+      "cpu": 9,
+      "vendor_id": "AuthenticAMD",
+      "family": 6,
+      "model": 3,
+      "stepping": 1,
+      "name": "Duron (spitfire) [A2]",
+      "features": [],
+      "caches": []
+    },
+    {
+      "cpu": 10,
+      "vendor_id": "AuthenticAMD",
+      "family": 6,
+      "model": 4,
+      "stepping": 2,
+      "name": "Athlon (Thunderbird) [A4-A8]",
+      "features": [],
+      "caches": []
+    },
+    {
+      "cpu": 11,
+      "vendor_id": "AuthenticAMD",
+      "family": 6,
+      "model": 6,
+      "stepping": 0,
+      "name": "Athlon MP (Palomino) [A0-A1]",
+      "features": ["mp"],
+      "caches": []
+    },
+    {
+      "cpu": 12,
+      "vendor_id": "AuthenticAMD",
+      "family": 6,
+      "model": 7,
+      "stepping": 1,
+      "name": "Mobile Duron (Morgan core) [A1]",
+      "features": ["fid", "vid"],
+      "caches": []
+    },
+    {
+      "cpu": 13,
+      "vendor_id": "AuthenticAMD",
+      "family": 6,
+      "model": 8,
+      "stepping": 1,
+      "name": "Duron (Thoroughbred) [B0]",
+      "features": [],
+      "caches": []
+    },
+    {
+      "cpu": 14,
+      "vendor_id": "AuthenticAMD",
+      "family": 6,
+      "model": 10,
+      "stepping": 0,
+      "name": "Athlon XP (Barton)",
+      "features": [],
+      "caches": []
+    }
+  ]
+}

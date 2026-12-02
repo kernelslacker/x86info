@@ -1,0 +1,555 @@
+Found 15 CPUs of 15 kinds.
+CPU #0 (1 in this group):
+Family: 5 Model: 0 Stepping: 0
+CPU Model (x86info's best guess): SSA5 (PR75/PR90/PR100)
+
+PowerNOW! Technology information
+Available features: None
+
+L1 Data TLB (2M/4M):        0 entries.
+L1 Instruction TLB (2M/4M): 0 entries.
+L1 Data TLB (4K):           0 entries.
+L1 Instruction TLB (4K):    0 entries.
+L1 Data cache:
+	Size: 0KB
+	lines per tag=0	line size=0 bytes.
+L1 Instruction cache:
+	Size: 0KB
+	lines per tag=0	line size=0 bytes.
+L2 Data TLB (2M/4M):        Disabled. 0 entries.
+L2 Instruction TLB (2M/4M): Disabled. 0 entries.
+L2 Data TLB (4K):           Disabled. 0 entries.
+L2 Instruction TLB (4K):    Disabled. 0 entries.
+L2 cache:
+	Size: 0KB	Disabled.
+	lines per tag=0	line size=0 bytes.
+
+Feature flags:
+
+Extended feature flags:
+
+Additional feature flags:
+
+Long NOPs supported: not recorded
+
+Connector type: Socket 5/7 (296 Pin PGA)
+
+No TSC, MHz calculation cannot be performed.
+
+CPU #1 (1 in this group):
+Family: 5 Model: 3 Stepping: 3
+CPU Model (x86info's best guess): K5 (PR200)
+
+PowerNOW! Technology information
+Available features: None
+
+L1 Data TLB (2M/4M):        0 entries.
+L1 Instruction TLB (2M/4M): 0 entries.
+L1 Data TLB (4K):           0 entries.
+L1 Instruction TLB (4K):    0 entries.
+L1 Data cache:
+	Size: 0KB
+	lines per tag=0	line size=0 bytes.
+L1 Instruction cache:
+	Size: 0KB
+	lines per tag=0	line size=0 bytes.
+L2 Data TLB (2M/4M):        Disabled. 0 entries.
+L2 Instruction TLB (2M/4M): Disabled. 0 entries.
+L2 Data TLB (4K):           Disabled. 0 entries.
+L2 Instruction TLB (4K):    Disabled. 0 entries.
+L2 cache:
+	Size: 0KB	Disabled.
+	lines per tag=0	line size=0 bytes.
+
+Feature flags:
+
+Extended feature flags:
+
+Additional feature flags:
+
+Long NOPs supported: not recorded
+
+Connector type: Socket 5/7 (296 Pin PGA)
+
+No TSC, MHz calculation cannot be performed.
+
+CPU #2 (1 in this group):
+Family: 5 Model: 6 Stepping: 0
+CPU Model (x86info's best guess): K6 (0.30 um)
+
+PowerNOW! Technology information
+Available features: None
+
+L1 Data TLB (2M/4M):        0 entries.
+L1 Instruction TLB (2M/4M): 0 entries.
+L1 Data TLB (4K):           0 entries.
+L1 Instruction TLB (4K):    0 entries.
+L1 Data cache:
+	Size: 0KB
+	lines per tag=0	line size=0 bytes.
+L1 Instruction cache:
+	Size: 0KB
+	lines per tag=0	line size=0 bytes.
+L2 Data TLB (2M/4M):        Disabled. 0 entries.
+L2 Instruction TLB (2M/4M): Disabled. 0 entries.
+L2 Data TLB (4K):           Disabled. 0 entries.
+L2 Instruction TLB (4K):    Disabled. 0 entries.
+L2 cache:
+	Size: 0KB	Disabled.
+	lines per tag=0	line size=0 bytes.
+
+Feature flags:
+
+Extended feature flags:
+
+Additional feature flags:
+
+Long NOPs supported: not recorded
+
+Connector type: Socket 7 (321 pin PGA socket)
+
+No TSC, MHz calculation cannot be performed.
+
+CPU #3 (1 in this group):
+Family: 5 Model: 8 Stepping: 8
+CPU Model (x86info's best guess): K6-2 (CXT core)
+
+PowerNOW! Technology information
+Available features: None
+
+L1 Data TLB (2M/4M):        0 entries.
+L1 Instruction TLB (2M/4M): 0 entries.
+L1 Data TLB (4K):           0 entries.
+L1 Instruction TLB (4K):    0 entries.
+L1 Data cache:
+	Size: 0KB
+	lines per tag=0	line size=0 bytes.
+L1 Instruction cache:
+	Size: 0KB
+	lines per tag=0	line size=0 bytes.
+L2 Data TLB (2M/4M):        Disabled. 0 entries.
+L2 Instruction TLB (2M/4M): Disabled. 0 entries.
+L2 Data TLB (4K):           Disabled. 0 entries.
+L2 Instruction TLB (4K):    Disabled. 0 entries.
+L2 cache:
+	Size: 0KB	Disabled.
+	lines per tag=0	line size=0 bytes.
+
+Feature flags:
+
+Extended feature flags:
+
+Additional feature flags:
+
+Long NOPs supported: not recorded
+
+Connector type: Super Socket 7 (321 Pin PGA)
+
+No TSC, MHz calculation cannot be performed.
+
+CPU #4 (1 in this group):
+Family: 5 Model: 9 Stepping: 0
+CPU Model (x86info's best guess): K6-III
+
+PowerNOW! Technology information
+Available features: None
+
+L1 Data TLB (2M/4M):        0 entries.
+L1 Instruction TLB (2M/4M): 0 entries.
+L1 Data TLB (4K):           0 entries.
+L1 Instruction TLB (4K):    0 entries.
+L1 Data cache:
+	Size: 0KB
+	lines per tag=0	line size=0 bytes.
+L1 Instruction cache:
+	Size: 0KB
+	lines per tag=0	line size=0 bytes.
+L2 Data TLB (2M/4M):        Disabled. 0 entries.
+L2 Instruction TLB (2M/4M): Disabled. 0 entries.
+L2 Data TLB (4K):           Disabled. 0 entries.
+L2 Instruction TLB (4K):    Disabled. 0 entries.
+L2 cache:
+	Size: 256KB	8-way associative.
+	lines per tag=0	line size=64 bytes.
+
+Feature flags:
+
+Extended feature flags:
+
+Additional feature flags:
+
+Long NOPs supported: not recorded
+
+Connector type: Super Socket 7 (321 Pin PGA)
+
+No TSC, MHz calculation cannot be performed.
+
+CPU #5 (1 in this group):
+Family: 5 Model: 10 Stepping: 0
+CPU Model (x86info's best guess): AMD Geode LX
+
+PowerNOW! Technology information
+Available features: None
+
+L1 Data TLB (2M/4M):        0 entries.
+L1 Instruction TLB (2M/4M): 0 entries.
+L1 Data TLB (4K):           0 entries.
+L1 Instruction TLB (4K):    0 entries.
+L1 Data cache:
+	Size: 0KB
+	lines per tag=0	line size=0 bytes.
+L1 Instruction cache:
+	Size: 0KB
+	lines per tag=0	line size=0 bytes.
+L2 Data TLB (2M/4M):        Disabled. 0 entries.
+L2 Instruction TLB (2M/4M): Disabled. 0 entries.
+L2 Data TLB (4K):           Disabled. 0 entries.
+L2 Instruction TLB (4K):    Disabled. 0 entries.
+L2 cache:
+	Size: 128KB	8-way associative.
+	lines per tag=0	line size=64 bytes.
+
+Feature flags:
+
+Extended feature flags:
+
+Additional feature flags:
+
+Long NOPs supported: not recorded
+
+No TSC, MHz calculation cannot be performed.
+
+CPU #6 (1 in this group):
+Family: 5 Model: 12 Stepping: 0
+CPU Model (x86info's best guess): K6-2+ (0.18um)
+
+PowerNOW! Technology information
+Available features: None
+
+L1 Data TLB (2M/4M):        0 entries.
+L1 Instruction TLB (2M/4M): 0 entries.
+L1 Data TLB (4K):           0 entries.
+L1 Instruction TLB (4K):    0 entries.
+L1 Data cache:
+	Size: 0KB
+	lines per tag=0	line size=0 bytes.
+L1 Instruction cache:
+	Size: 0KB
+	lines per tag=0	line size=0 bytes.
+L2 Data TLB (2M/4M):        Disabled. 0 entries.
+L2 Instruction TLB (2M/4M): Disabled. 0 entries.
+L2 Data TLB (4K):           Disabled. 0 entries.
+L2 Instruction TLB (4K):    Disabled. 0 entries.
+L2 cache:
+	Size: 128KB	8-way associative.
+	lines per tag=0	line size=64 bytes.
+
+Feature flags:
+
+Extended feature flags:
+
+Additional feature flags:
+
+Long NOPs supported: not recorded
+
+Connector type: Super Socket 7 (321 Pin PGA)
+
+No TSC, MHz calculation cannot be performed.
+
+CPU #7 (1 in this group):
+Family: 5 Model: 13 Stepping: 0
+CPU Model (x86info's best guess): K6-3+ (0.18um)
+
+PowerNOW! Technology information
+Available features: None
+
+L1 Data TLB (2M/4M):        0 entries.
+L1 Instruction TLB (2M/4M): 0 entries.
+L1 Data TLB (4K):           0 entries.
+L1 Instruction TLB (4K):    0 entries.
+L1 Data cache:
+	Size: 0KB
+	lines per tag=0	line size=0 bytes.
+L1 Instruction cache:
+	Size: 0KB
+	lines per tag=0	line size=0 bytes.
+L2 Data TLB (2M/4M):        Disabled. 0 entries.
+L2 Instruction TLB (2M/4M): Disabled. 0 entries.
+L2 Data TLB (4K):           Disabled. 0 entries.
+L2 Instruction TLB (4K):    Disabled. 0 entries.
+L2 cache:
+	Size: 256KB	8-way associative.
+	lines per tag=0	line size=64 bytes.
+
+Feature flags:
+
+Extended feature flags:
+
+Additional feature flags:
+
+Long NOPs supported: not recorded
+
+Connector type: Super Socket 7 (321 Pin PGA)
+
+No TSC, MHz calculation cannot be performed.
+
+CPU #8 (1 in this group):
+Family: 6 Model: 1 Stepping: 1
+CPU Model (x86info's best guess): Athlon (0.25um) [C1]
+
+PowerNOW! Technology information
+Available features: None
+
+L1 Data TLB (2M/4M):        0 entries.
+L1 Instruction TLB (2M/4M): 0 entries.
+L1 Data TLB (4K):           0 entries.
+L1 Instruction TLB (4K):    0 entries.
+L1 Data cache:
+	Size: 0KB
+	lines per tag=0	line size=0 bytes.
+L1 Instruction cache:
+	Size: 0KB
+	lines per tag=0	line size=0 bytes.
+L2 Data TLB (2M/4M):        Disabled. 0 entries.
+L2 Instruction TLB (2M/4M): Disabled. 0 entries.
+L2 Data TLB (4K):           Disabled. 0 entries.
+L2 Instruction TLB (4K):    Disabled. 0 entries.
+L2 cache:
+	Size: 512KB	8-way associative.
+	lines per tag=0	line size=64 bytes.
+
+Feature flags:
+
+Extended feature flags:
+
+Additional feature flags:
+
+Long NOPs supported: not recorded
+
+Connector type: Slot A (242 Contact Cartridge)
+
+No TSC, MHz calculation cannot be performed.
+
+CPU #9 (1 in this group):
+Family: 6 Model: 3 Stepping: 1
+CPU Model (x86info's best guess): Duron (spitfire) [A2]
+
+PowerNOW! Technology information
+Available features: None
+
+L1 Data TLB (2M/4M):        0 entries.
+L1 Instruction TLB (2M/4M): 0 entries.
+L1 Data TLB (4K):           0 entries.
+L1 Instruction TLB (4K):    0 entries.
+L1 Data cache:
+	Size: 0KB
+	lines per tag=0	line size=0 bytes.
+L1 Instruction cache:
+	Size: 0KB
+	lines per tag=0	line size=0 bytes.
+L2 Data TLB (2M/4M):        Disabled. 0 entries.
+L2 Instruction TLB (2M/4M): Disabled. 0 entries.
+L2 Data TLB (4K):           Disabled. 0 entries.
+L2 Instruction TLB (4K):    Disabled. 0 entries.
+L2 cache:
+	Size: 64KB	8-way associative.
+	lines per tag=0	line size=64 bytes.
+
+Feature flags:
+
+Extended feature flags:
+
+Additional feature flags:
+
+Long NOPs supported: not recorded
+
+Connector type: Socket A (462 Pin PGA)
+
+No TSC, MHz calculation cannot be performed.
+
+CPU #10 (1 in this group):
+Family: 6 Model: 4 Stepping: 2
+CPU Model (x86info's best guess): Athlon (Thunderbird) [A4-A8]
+
+PowerNOW! Technology information
+Available features: None
+
+L1 Data TLB (2M/4M):        0 entries.
+L1 Instruction TLB (2M/4M): 0 entries.
+L1 Data TLB (4K):           0 entries.
+L1 Instruction TLB (4K):    0 entries.
+L1 Data cache:
+	Size: 0KB
+	lines per tag=0	line size=0 bytes.
+L1 Instruction cache:
+	Size: 0KB
+	lines per tag=0	line size=0 bytes.
+L2 Data TLB (2M/4M):        Disabled. 0 entries.
+L2 Instruction TLB (2M/4M): Disabled. 0 entries.
+L2 Data TLB (4K):           Disabled. 0 entries.
+L2 Instruction TLB (4K):    Disabled. 0 entries.
+L2 cache:
+	Size: 256KB	8-way associative.
+	lines per tag=0	line size=64 bytes.
+
+Feature flags:
+
+Extended feature flags:
+
+Additional feature flags:
+
+Long NOPs supported: not recorded
+
+Connector type: Socket A (462 Pin PGA)
+
+No TSC, MHz calculation cannot be performed.
+
+CPU #11 (1 in this group):
+Family: 6 Model: 6 Stepping: 0
+CPU Model (x86info's best guess): Athlon MP (Palomino) [A0-A1]
+
+PowerNOW! Technology information
+Available features: None
+
+L1 Data TLB (2M/4M):        0 entries.
+L1 Instruction TLB (2M/4M): 0 entries.
+L1 Data TLB (4K):           0 entries.
+L1 Instruction TLB (4K):    0 entries.
+L1 Data cache:
+	Size: 0KB
+	lines per tag=0	line size=0 bytes.
+L1 Instruction cache:
+	Size: 0KB
+	lines per tag=0	line size=0 bytes.
+L2 Data TLB (2M/4M):        Disabled. 0 entries.
+L2 Instruction TLB (2M/4M): Disabled. 0 entries.
+L2 Data TLB (4K):           Disabled. 0 entries.
+L2 Instruction TLB (4K):    Disabled. 0 entries.
+L2 cache:
+	Size: 256KB	8-way associative.
+	lines per tag=0	line size=64 bytes.
+
+Feature flags:
+
+Extended feature flags:
+ mp
+Additional feature flags:
+
+Long NOPs supported: not recorded
+
+Connector type: Socket A (462 Pin PGA)
+
+No TSC, MHz calculation cannot be performed.
+
+CPU #12 (1 in this group):
+Family: 6 Model: 7 Stepping: 1
+CPU Model (x86info's best guess): Mobile Duron (Morgan core) [A1]
+
+PowerNOW! Technology information
+Available features:
+	Frequency ID control
+	Voltage ID control
+
+L1 Data TLB (2M/4M):        0 entries.
+L1 Instruction TLB (2M/4M): 0 entries.
+L1 Data TLB (4K):           0 entries.
+L1 Instruction TLB (4K):    0 entries.
+L1 Data cache:
+	Size: 0KB
+	lines per tag=0	line size=0 bytes.
+L1 Instruction cache:
+	Size: 0KB
+	lines per tag=0	line size=0 bytes.
+L2 Data TLB (2M/4M):        Disabled. 0 entries.
+L2 Instruction TLB (2M/4M): Disabled. 0 entries.
+L2 Data TLB (4K):           Disabled. 0 entries.
+L2 Instruction TLB (4K):    Disabled. 0 entries.
+L2 cache:
+	Size: 64KB	8-way associative.
+	lines per tag=0	line size=64 bytes.
+
+Feature flags:
+
+Extended feature flags:
+
+Additional feature flags:
+ fid vid
+Long NOPs supported: not recorded
+
+Connector type: Socket A (462 Pin PGA)
+
+No TSC, MHz calculation cannot be performed.
+
+CPU #13 (1 in this group):
+Family: 6 Model: 8 Stepping: 1
+CPU Model (x86info's best guess): Duron (Thoroughbred) [B0]
+
+PowerNOW! Technology information
+Available features: None
+
+L1 Data TLB (2M/4M):        0 entries.
+L1 Instruction TLB (2M/4M): 0 entries.
+L1 Data TLB (4K):           0 entries.
+L1 Instruction TLB (4K):    0 entries.
+L1 Data cache:
+	Size: 0KB
+	lines per tag=0	line size=0 bytes.
+L1 Instruction cache:
+	Size: 0KB
+	lines per tag=0	line size=0 bytes.
+L2 Data TLB (2M/4M):        Disabled. 0 entries.
+L2 Instruction TLB (2M/4M): Disabled. 0 entries.
+L2 Data TLB (4K):           Disabled. 0 entries.
+L2 Instruction TLB (4K):    Disabled. 0 entries.
+L2 cache:
+	Size: 64KB	8-way associative.
+	lines per tag=0	line size=64 bytes.
+
+Feature flags:
+
+Extended feature flags:
+
+Additional feature flags:
+
+Long NOPs supported: not recorded
+
+Connector type: Socket A (462 Pin PGA)
+
+No TSC, MHz calculation cannot be performed.
+
+CPU #14 (1 in this group):
+Family: 6 Model: 10 Stepping: 0
+CPU Model (x86info's best guess): Athlon XP (Barton)
+
+PowerNOW! Technology information
+Available features: None
+
+L1 Data TLB (2M/4M):        0 entries.
+L1 Instruction TLB (2M/4M): 0 entries.
+L1 Data TLB (4K):           0 entries.
+L1 Instruction TLB (4K):    0 entries.
+L1 Data cache:
+	Size: 0KB
+	lines per tag=0	line size=0 bytes.
+L1 Instruction cache:
+	Size: 0KB
+	lines per tag=0	line size=0 bytes.
+L2 Data TLB (2M/4M):        Disabled. 0 entries.
+L2 Instruction TLB (2M/4M): Disabled. 0 entries.
+L2 Data TLB (4K):           Disabled. 0 entries.
+L2 Instruction TLB (4K):    Disabled. 0 entries.
+L2 cache:
+	Size: 512KB	8-way associative.
+	lines per tag=0	line size=64 bytes.
+
+Feature flags:
+
+Extended feature flags:
+
+Additional feature flags:
+
+Long NOPs supported: not recorded
+
+Connector type: Socket A (462 Pin PGA)
+
+No TSC, MHz calculation cannot be performed.

@@ -1,0 +1,44 @@
+Found 11 CPUs of 11 kinds.
+CPU #0 (1 in this group):
+Extended Family: 2 Extended Model: 0 Family: 15 Model: 3 Stepping: 1
+CPU Model (x86info's best guess): AMD Turion X2 Ultra Dual-Core (LG-B1)
+
+CPU #1 (1 in this group):
+Extended Family: 3 Extended Model: 0 Family: 15 Model: 1 Stepping: 0
+CPU Model (x86info's best guess): AMD A/E2-Series Processor (LN1-B0)
+
+CPU #2 (1 in this group):
+Extended Family: 5 Extended Model: 0 Family: 15 Model: 1 Stepping: 0
+CPU Model (x86info's best guess): AMD C/E/G-Series Processor (ON-B0)
+
+CPU #3 (1 in this group):
+Extended Family: 6 Extended Model: 0 Family: 15 Model: 1 Stepping: 2
+CPU Model (x86info's best guess): AMD FX Series Processor (OR-B2)
+
+CPU #4 (1 in this group):
+Extended Family: 6 Extended Model: 1 Family: 15 Model: 16 Stepping: 1
+CPU Model (x86info's best guess): AMD APU (Trinity/Richland)
+
+CPU #5 (1 in this group):
+Extended Family: 6 Extended Model: 1 Family: 15 Model: 19 Stepping: 1
+CPU Model (x86info's best guess): AMD APU (Trinity/Richland)
+
+CPU #6 (1 in this group):
+Extended Family: 6 Extended Model: 3 Family: 15 Model: 48 Stepping: 1
+CPU Model (x86info's best guess): AMD APU (Kaveri/Godavari)
+
+CPU #7 (1 in this group):
+Extended Family: 6 Extended Model: 6 Family: 15 Model: 96 Stepping: 1
+CPU Model (x86info's best guess): AMD APU (Carrizo/Bristol Ridge)
+
+CPU #8 (1 in this group):
+Extended Family: 6 Extended Model: 7 Family: 15 Model: 112 Stepping: 1
+CPU Model (x86info's best guess): AMD APU (Stoney Ridge)
+
+CPU #9 (1 in this group):
+Extended Family: 7 Extended Model: 0 Family: 15 Model: 0 Stepping: 1
+CPU Model (x86info's best guess): AMD Jaguar APU (Kabini/Temash)
+
+CPU #10 (1 in this group):
+Extended Family: 7 Extended Model: 3 Family: 15 Model: 48 Stepping: 1
+CPU Model (x86info's best guess): AMD Puma APU (Beema/Mullins)

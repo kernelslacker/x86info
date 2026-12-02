@@ -1,0 +1,117 @@
+{
+  "schema_version": 1,
+  "partial": false,
+  "threads": 11,
+  "cpus": [
+    {
+      "cpu": 0,
+      "vendor_id": "AuthenticAMD",
+      "family": 17,
+      "model": 3,
+      "stepping": 1,
+      "name": "AMD Turion X2 Ultra Dual-Core (LG-B1)",
+      "features": [],
+      "caches": []
+    },
+    {
+      "cpu": 1,
+      "vendor_id": "AuthenticAMD",
+      "family": 18,
+      "model": 1,
+      "stepping": 0,
+      "name": "AMD A/E2-Series Processor (LN1-B0)",
+      "features": [],
+      "caches": []
+    },
+    {
+      "cpu": 2,
+      "vendor_id": "AuthenticAMD",
+      "family": 20,
+      "model": 1,
+      "stepping": 0,
+      "name": "AMD C/E/G-Series Processor (ON-B0)",
+      "features": [],
+      "caches": []
+    },
+    {
+      "cpu": 3,
+      "vendor_id": "AuthenticAMD",
+      "family": 21,
+      "model": 1,
+      "stepping": 2,
+      "name": "AMD FX Series Processor (OR-B2)",
+      "features": [],
+      "caches": []
+    },
+    {
+      "cpu": 4,
+      "vendor_id": "AuthenticAMD",
+      "family": 21,
+      "model": 16,
+      "stepping": 1,
+      "name": "AMD APU (Trinity/Richland)",
+      "features": [],
+      "caches": []
+    },
+    {
+      "cpu": 5,
+      "vendor_id": "AuthenticAMD",
+      "family": 21,
+      "model": 19,
+      "stepping": 1,
+      "name": "AMD APU (Trinity/Richland)",
+      "features": [],
+      "caches": []
+    },
+    {
+      "cpu": 6,
+      "vendor_id": "AuthenticAMD",
+      "family": 21,
+      "model": 48,
+      "stepping": 1,
+      "name": "AMD APU (Kaveri/Godavari)",
+      "features": [],
+      "caches": []
+    },
+    {
+      "cpu": 7,
+      "vendor_id": "AuthenticAMD",
+      "family": 21,
+      "model": 96,
+      "stepping": 1,
+      "name": "AMD APU (Carrizo/Bristol Ridge)",
+      "features": [],
+      "caches": []
+    },
+    {
+      "cpu": 8,
+      "vendor_id": "AuthenticAMD",
+      "family": 21,
+      "model": 112,
+      "stepping": 1,
+      "name": "AMD APU (Stoney Ridge)",
+      "features": [],
+      "caches": []
+    },
+    {
+      "cpu": 9,
+      "vendor_id": "AuthenticAMD",
+      "family": 22,
+      "model": 0,
+      "stepping": 1,
+      "name": "AMD Jaguar APU (Kabini/Temash)",
+      "features": [],
+      "caches": []
+    },
+    {
+      "cpu": 10,
+      "vendor_id": "AuthenticAMD",
+      "family": 22,
+      "model": 48,
+      "stepping": 1,
+      "name": "AMD Puma APU (Beema/Mullins)",
+      "features": [],
+      "caches": []
+    }
+  ]
+}

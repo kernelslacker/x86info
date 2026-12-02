@@ -1,0 +1,12 @@
+Extended Family: 0 Extended Model: 4 Family: 15 Model: 75 Stepping: 2
+CPU Model (x86info's best guess): Athlon 64 X2 Dual-Core (BH-F2)
+
+
+Feature flags:
+ msr mce mca
+
+Long NOPs supported: not recorded
+
+Connector type: Socket AM2
+
+No TSC, MHz calculation cannot be performed.

@@ -1,0 +1,11 @@
+Found 2 identical CPUs
+Extended Family: 10 Extended Model: 6 Family: 15 Model: 97 Stepping: 2
+CPU Model (x86info's best guess): AMD Zen3/Zen3+/Zen4 Series Processor (Raphael)
+
+
+Feature flags:
+ msr
+
+Long NOPs supported: not recorded
+
+No TSC, MHz calculation cannot be performed.

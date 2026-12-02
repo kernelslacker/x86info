@@ -1,0 +1,32 @@
+Found 8 CPUs of 8 kinds.
+CPU #0 (1 in this group):
+Family: 6 Model: 6 Stepping: 0
+CPU Model (x86info's best guess): VIA Cyrix 3 (Samuel) [C5A]
+
+CPU #1 (1 in this group):
+Family: 6 Model: 7 Stepping: 0
+CPU Model (x86info's best guess): VIA C3 (Samuel 2) [C5B]
+
+CPU #2 (1 in this group):
+Family: 6 Model: 7 Stepping: 8
+CPU Model (x86info's best guess): VIA C3 (Ezra) [C5C]
+
+CPU #3 (1 in this group):
+Family: 6 Model: 8 Stepping: 0
+CPU Model (x86info's best guess): VIA C3 (Ezra-T) [C5M/C5N]
+
+CPU #4 (1 in this group):
+Family: 6 Model: 9 Stepping: 0
+CPU Model (x86info's best guess): VIA C3 (Nehemiah) [C5XL]
+
+CPU #5 (1 in this group):
+Family: 6 Model: 10 Stepping: 0
+CPU Model (x86info's best guess): VIA C7/Eden (Esther)
+
+CPU #6 (1 in this group):
+Family: 6 Model: 13 Stepping: 0
+CPU Model (x86info's best guess): VIA C7/Eden (Esther)
+
+CPU #7 (1 in this group):
+Family: 6 Model: 15 Stepping: 2
+CPU Model (x86info's best guess): VIA Nano (Isaiah)

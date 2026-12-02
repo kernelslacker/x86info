@@ -1,0 +1,28 @@
+Found 7 CPUs of 7 kinds.
+CPU #0 (1 in this group):
+Extended Family: 10 Extended Model: 10 Family: 15 Model: 160 Stepping: 2
+CPU Model (x86info's best guess): AMD Zen3/Zen3+/Zen4 Series Processor (Bergamo/Siena)
+
+CPU #1 (1 in this group):
+Extended Family: 11 Extended Model: 4 Family: 15 Model: 68 Stepping: 0
+CPU Model (x86info's best guess): AMD Zen5/Zen6 Series Processor (Granite Ridge)
+
+CPU #2 (1 in this group):
+Extended Family: 3 Extended Model: 0 Family: 15 Model: 1 Stepping: 0
+CPU Model (x86info's best guess): AMD A/E2-Series Processor (LN1-B0)
+
+CPU #3 (1 in this group):
+Extended Family: 5 Extended Model: 0 Family: 15 Model: 2 Stepping: 0
+CPU Model (x86info's best guess): AMD C/E/G-Series Processor (ON-C0)
+
+CPU #4 (1 in this group):
+Family: 6 Model: 8 Stepping: 1
+CPU Model (x86info's best guess): Mobile Duron (Thoroughbred) [B0]
+
+CPU #5 (1 in this group):
+Extended Family: 0 Extended Model: 6 Family: 15 Model: 107 Stepping: 2
+CPU Model (x86info's best guess): Athlon 64 X2 Dual-Core (BH-G2)
+
+CPU #6 (1 in this group):
+Family: 5 Model: 6 Stepping: 0
+CPU Model (x86info's best guess): K6 (0.30 um)

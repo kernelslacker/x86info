@@ -1,0 +1,87 @@
+{
+  "schema_version": 1,
+  "partial": false,
+  "threads": 8,
+  "cpus": [
+    {
+      "cpu": 0,
+      "vendor_id": "CentaurHauls",
+      "family": 6,
+      "model": 6,
+      "stepping": 0,
+      "name": "VIA Cyrix 3 (Samuel) [C5A]",
+      "features": [],
+      "caches": []
+    },
+    {
+      "cpu": 1,
+      "vendor_id": "CentaurHauls",
+      "family": 6,
+      "model": 7,
+      "stepping": 0,
+      "name": "VIA C3 (Samuel 2) [C5B]",
+      "features": [],
+      "caches": []
+    },
+    {
+      "cpu": 2,
+      "vendor_id": "CentaurHauls",
+      "family": 6,
+      "model": 7,
+      "stepping": 8,
+      "name": "VIA C3 (Ezra) [C5C]",
+      "features": [],
+      "caches": []
+    },
+    {
+      "cpu": 3,
+      "vendor_id": "CentaurHauls",
+      "family": 6,
+      "model": 8,
+      "stepping": 0,
+      "name": "VIA C3 (Ezra-T) [C5M/C5N]",
+      "features": [],
+      "caches": []
+    },
+    {
+      "cpu": 4,
+      "vendor_id": "CentaurHauls",
+      "family": 6,
+      "model": 9,
+      "stepping": 0,
+      "name": "VIA C3 (Nehemiah) [C5XL]",
+      "features": [],
+      "caches": []
+    },
+    {
+      "cpu": 5,
+      "vendor_id": "CentaurHauls",
+      "family": 6,
+      "model": 10,
+      "stepping": 0,
+      "name": "VIA C7/Eden (Esther)",
+      "features": [],
+      "caches": []
+    },
+    {
+      "cpu": 6,
+      "vendor_id": "CentaurHauls",
+      "family": 6,
+      "model": 13,
+      "stepping": 0,
+      "name": "VIA C7/Eden (Esther)",
+      "features": [],
+      "caches": []
+    },
+    {
+      "cpu": 7,
+      "vendor_id": "CentaurHauls",
+      "family": 6,
+      "model": 15,
+      "stepping": 2,
+      "name": "VIA Nano (Isaiah)",
+      "features": [],
+      "caches": []
+    }
+  ]
+}

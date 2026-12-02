@@ -1,0 +1,24 @@
+Found 6 CPUs of 6 kinds.
+CPU #0 (1 in this group):
+Family: 4 Model: 5 Stepping: 4
+CPU Model (x86info's best guess): MediaGX
+
+CPU #1 (1 in this group):
+Family: 5 Model: 2 Stepping: 4
+CPU Model (x86info's best guess): GXm
+
+CPU #2 (1 in this group):
+Family: 5 Model: 3 Stepping: 0
+CPU Model (x86info's best guess): MediaGX
+
+CPU #3 (1 in this group):
+Family: 5 Model: 3 Stepping: 1
+CPU Model (x86info's best guess): 6x86/GXm
+
+CPU #4 (1 in this group):
+Family: 5 Model: 3 Stepping: 2
+CPU Model (x86info's best guess): 6x86/MX
+
+CPU #5 (1 in this group):
+Family: 5 Model: 3 Stepping: 3
+CPU Model (x86info's best guess): Unknown CPU

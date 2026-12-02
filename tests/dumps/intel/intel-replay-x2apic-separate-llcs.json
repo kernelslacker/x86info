@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "partial": false,
+  "threads": 4,
+  "sockets": 1,
+  "cores": 2,
+  "cpus": [
+    {
+      "cpu": 0,
+      "vendor_id": "GenuineIntel",
+      "family": 6,
+      "model": 58,
+      "stepping": 9,
+      "name": "[IvyBridge]",
+      "topology": { "package": 0, "core": 0 },
+      "features": ["ht", "x2apic"],
+      "caches": [
+        { "level": 3, "type": "unified", "size_kb": 2048, "ways": 4, "line_size": 64, "shared_by_threads": 2 }
+      ]
+    },
+    {
+      "cpu": 1,
+      "vendor_id": "GenuineIntel",
+      "family": 6,
+      "model": 58,
+      "stepping": 9,
+      "name": "[IvyBridge]",
+      "topology": { "package": 0, "core": 0 },
+      "features": ["ht", "x2apic"],
+      "caches": [
+        { "level": 3, "type": "unified", "size_kb": 2048, "ways": 4, "line_size": 64, "shared_by_threads": 2 }
+      ]
+    },
+    {
+      "cpu": 2,
+      "vendor_id": "GenuineIntel",
+      "family": 6,
+      "model": 58,
+      "stepping": 9,
+      "name": "[IvyBridge]",
+      "topology": { "package": 0, "core": 1 },
+      "features": ["ht", "x2apic"],
+      "caches": [
+        { "level": 3, "type": "unified", "size_kb": 2048, "ways": 4, "line_size": 64, "shared_by_threads": 2 }
+      ]
+    },
+    {
+      "cpu": 3,
+      "vendor_id": "GenuineIntel",
+      "family": 6,
+      "model": 58,
+      "stepping": 9,
+      "name": "[IvyBridge]",
+      "topology": { "package": 0, "core": 1 },
+      "features": ["ht", "x2apic"],
+      "caches": [
+        { "level": 3, "type": "unified", "size_kb": 2048, "ways": 4, "line_size": 64, "shared_by_threads": 2 }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "partial": false,
+  "threads": 7,
+  "cpus": [
+    {
+      "cpu": 0,
+      "vendor_id": "AuthenticAMD",
+      "family": 25,
+      "model": 160,
+      "stepping": 2,
+      "name": "AMD Zen3/Zen3+/Zen4 Series Processor (Bergamo/Siena)",
+      "features": ["msr", "hwpstate"],
+      "caches": []
+    },
+    {
+      "cpu": 1,
+      "vendor_id": "AuthenticAMD",
+      "family": 26,
+      "model": 68,
+      "stepping": 0,
+      "name": "AMD Zen5/Zen6 Series Processor (Granite Ridge)",
+      "features": ["msr", "hwpstate"],
+      "caches": []
+    },
+    {
+      "cpu": 2,
+      "vendor_id": "AuthenticAMD",
+      "family": 18,
+      "model": 1,
+      "stepping": 0,
+      "name": "AMD A/E2-Series Processor (LN1-B0)",
+      "features": ["msr", "hwpstate"],
+      "caches": []
+    },
+    {
+      "cpu": 3,
+      "vendor_id": "AuthenticAMD",
+      "family": 20,
+      "model": 2,
+      "stepping": 0,
+      "name": "AMD C/E/G-Series Processor (ON-C0)",
+      "features": ["msr", "hwpstate"],
+      "caches": []
+    },
+    {
+      "cpu": 4,
+      "vendor_id": "AuthenticAMD",
+      "family": 6,
+      "model": 8,
+      "stepping": 1,
+      "name": "Mobile Duron (Thoroughbred) [B0]",
+      "features": ["msr", "fid", "vid"],
+      "caches": []
+    },
+    {
+      "cpu": 5,
+      "vendor_id": "AuthenticAMD",
+      "family": 15,
+      "model": 107,
+      "stepping": 2,
+      "name": "Athlon 64 X2 Dual-Core (BH-G2)",
+      "features": ["msr", "fid", "vid", "100mhzsteps"],
+      "caches": []
+    },
+    {
+      "cpu": 6,
+      "vendor_id": "AuthenticAMD",
+      "family": 5,
+      "model": 6,
+      "stepping": 0,
+      "name": "K6 (0.30 um)",
+      "features": ["msr", "fid", "vid"],
+      "caches": []
+    }
+  ]
+}
