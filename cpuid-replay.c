@@ -7,6 +7,7 @@
  *  A dump from 'x86info -r --all-cpus' has a "CPU #N:" line before each
  *  CPU's leaves. Leaves before the first such line apply to every CPU.
  *  An optional "MHz: N" line gives the TSC rate a live run would measure.
+ *  "Microcode: 0xVERSION" follows the same CPU scope as "MHz: N".
  *  "MSR 0xADDR: 0xVALUE" records a register and follows the same CPU scope.
  *  A "root" line enables root-only output for the entire dump.
  */
@@ -50,6 +51,11 @@ struct replay_msr {
 static struct replay_msr *msrs;
 static unsigned int nr_msrs;
 static bool replay_root;
+
+static struct {
+	unsigned long long version;
+	bool present;
+} microcode[MAX_CPUS + 1];
 
 static unsigned int *cpu_ids;
 static unsigned int nr_cpu_ids;
@@ -199,6 +205,7 @@ static void replay_load(void)
 		struct replay_entry *tmp;
 		struct replay_msr msr = { .cpu = current };
 		unsigned int cpu, mhz;
+		unsigned long long version;
 		const char *p = line;
 
 		lineno++;
@@ -251,6 +258,18 @@ static void replay_load(void)
 			rates = r;
 			rates[nr_rates].cpu = current;
 			rates[nr_rates++].mhz = mhz;
+			continue;
+		}
+
+		p = line;
+		if (consume(&p, "Microcode: 0x") &&
+		    parse_number(&p, 16, ULLONG_MAX, &version) && at_end(p)) {
+			unsigned int slot = current == ALL_CPUS ? MAX_CPUS : (unsigned int)current;
+
+			if (!microcode[slot].present || current == ALL_CPUS) {
+				microcode[slot].version = version;
+				microcode[slot].present = true;
+			}
 			continue;
 		}
 
@@ -373,9 +392,13 @@ int host_longnop(void)
 
 int host_microcode_version(unsigned int cpu, unsigned long long *ver)
 {
-	(void)cpu;
-	(void)ver;
-	return 0;
+	replay_load();
+	if (cpu >= MAX_CPUS || !microcode[cpu].present)
+		cpu = MAX_CPUS;
+	if (!microcode[cpu].present)
+		return 0;
+	*ver = microcode[cpu].version;
+	return 1;
 }
 
 int host_can_measure(void)

@@ -439,6 +439,8 @@ static void capture_cpus(struct cpudata *cpus, unsigned int n)
 		dump_all_cpuid(&cpus[i]);
 		if (cpus[i].MHz)
 			printf("MHz: %u\n", cpus[i].MHz);
+		if (cpus[i].microcode)
+			printf("Microcode: 0x%llx\n", cpus[i].microcode);
 		capture_msr_emit(cpus[i].number);
 	}
 }

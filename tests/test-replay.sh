@@ -42,3 +42,15 @@ do
 	{ cat "$fixture"; printf '%s\n' "$line"; } > "$tmp/malformed.dump"
 	expect_reject "$tmp/malformed.dump" 'unrecognized line'
 done
+
+# CPU-specific revisions override the shared value and survive recapture.
+{
+	sed '/^CPU #/d' "$fixture"
+	printf '\nMicrocode: 0x123\nCPU #0:\nMicrocode: 0x456\nCPU #1:\n'
+} > "$tmp/microcode.dump"
+X86INFO_CPUID_DUMP=$tmp/microcode.dump "$bin" --capture > "$tmp/recapture.dump"
+grep -qx 'Microcode: 0x456' "$tmp/recapture.dump"
+grep -qx 'Microcode: 0x123' "$tmp/recapture.dump"
+X86INFO_CPUID_DUMP=$tmp/recapture.dump "$bin" -v --microcode > "$tmp/microcode.out"
+grep -qx 'Microcode version: 0x456' "$tmp/microcode.out"
+grep -qx 'Microcode version: 0x123' "$tmp/microcode.out"
