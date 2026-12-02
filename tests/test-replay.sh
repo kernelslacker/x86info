@@ -106,3 +106,19 @@ if X86INFO_CPUID_DUMP=$fixture "$bin" --json unexpected > "$tmp/out" 2> "$tmp/er
 fi
 grep -q '^Usage:' "$tmp/err"
 test ! -s "$tmp/out"
+
+# Brand strings can contain UTF-8 and arbitrary invalid bytes from CPUID.
+# A vendor identifier can use printable ASCII only.
+sed -e '/^eax in: 0x00000000,/s/ecx = 6c65746e/ecx = 8065746e/' \
+    -e '/^eax in: 0x80000002,/s/eax = .*/eax = 6e617242 ebx = ffaec264 ecx = 00000000 edx = 00000000/' \
+    "$fixture" > "$tmp/utf8.dump"
+X86INFO_CPUID_DUMP=$tmp/utf8.dump "$bin" --json > "$tmp/utf8.json"
+python3 - "$tmp/utf8.json" <<'PY'
+import json
+import sys
+
+with open(sys.argv[1], encoding="utf-8") as fixture:
+    cpu = json.load(fixture)["cpus"][0]
+assert cpu["brand"] == "Brand\u00ae\ufffd"
+assert cpu["vendor_id"] == "GenuineInte?"
+PY

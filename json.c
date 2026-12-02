@@ -11,18 +11,48 @@
 
 #define JSON_SCHEMA_VERSION 1
 
+/* The caller points at a non-ASCII byte in a NUL-terminated string. */
+static unsigned int utf8_length(const unsigned char *s)
+{
+	unsigned int length, i;
+	unsigned char lead = s[0], second = s[1];
+
+	if (lead < 0xc2 || lead > 0xf4 || second < 0x80 || second > 0xbf)
+		return 0;
+	if ((lead == 0xe0 && second < 0xa0) || (lead == 0xed && second >= 0xa0) ||
+	    (lead == 0xf0 && second < 0x90) || (lead == 0xf4 && second >= 0x90))
+		return 0;
+
+	length = lead < 0xe0 ? 2 : lead < 0xf0 ? 3 : 4;
+	for (i = 2; i < length; i++)
+		if (s[i] < 0x80 || s[i] > 0xbf)
+			return 0;
+	return length;
+}
+
 static void json_string(const char *s)
 {
 	putchar('"');
-	for (; *s; s++) {
+	while (*s) {
 		unsigned char ch = *s;
+		unsigned int length;
 
 		if (ch == '"' || ch == '\\')
 			printf("\\%c", ch);
-		else if (ch < 0x20 || ch >= 0x7f)
+		else if (ch < 0x20 || ch == 0x7f)
 			printf("\\u%04x", ch);
-		else
+		else if (ch < 0x80)
 			putchar(ch);
+		else {
+			length = utf8_length((const unsigned char *)s);
+			if (length) {
+				fwrite(s, 1, length, stdout);
+				s += length;
+				continue;
+			}
+			fputs("\\ufffd", stdout);
+		}
+		s++;
 	}
 	putchar('"');
 }

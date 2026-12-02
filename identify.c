@@ -43,6 +43,17 @@ static void get_hypervisor_info(struct cpudata *cpu, unsigned int ecx)
 	memcpy(cpu->hypervisor_vendor, vendor, len + 1);
 }
 
+/* CPUID vendor identifiers are printable ASCII. */
+static void sanitize_vendor_id(char *vendor)
+{
+	for (; *vendor; vendor++) {
+		unsigned char ch = *vendor;
+
+		if (ch < ' ' || ch > '~')
+			*vendor = '?';
+	}
+}
+
 int get_cpu_info_basics(struct cpudata *cpu)
 {
 	static int unknown_vendor_reported;
@@ -62,10 +73,11 @@ int get_cpu_info_basics(struct cpudata *cpu)
 	memcpy(cpu->vendor_id + 4, &vendor_edx, 4);
 	memcpy(cpu->vendor_id + 8, &vendor_ecx, 4);
 	cpu->vendor_id[12] = '\0';
+	sanitize_vendor_id(cpu->vendor_id);
 	cpu->vendor = vendor_from_cpuid(vendor, vendor_edx);
 	if (cpu->vendor == VENDOR_UNKNOWN && !unknown_vendor_reported) {
-		fprintf(opts.json || opts.capture ? stderr : stdout, "Unknown vendor (%.4s%.4s%.4s)\n",
-		       (char *)&vendor, (char *)&vendor_edx, (char *)&vendor_ecx);
+		fprintf(opts.json || opts.capture ? stderr : stdout, "Unknown vendor (%s)\n",
+		       cpu->vendor_id);
 		unknown_vendor_reported = 1;
 	}
 
