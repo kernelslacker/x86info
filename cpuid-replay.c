@@ -46,6 +46,7 @@ struct replay_msr {
 	int cpu;
 	unsigned int idx;
 	unsigned long long val;
+	size_t sequence;
 };
 
 static struct replay_msr *msrs;
@@ -103,6 +104,44 @@ static size_t entry_lower_bound(unsigned int leaf, unsigned int sub, int cpu)
 			hi = mid;
 	}
 	return lo;
+}
+
+static int msr_key_cmp(const void *a, const void *b)
+{
+	const struct replay_msr *x = a, *y = b;
+
+	if (x->cpu != y->cpu)
+		return x->cpu < y->cpu ? -1 : 1;
+	if (x->idx != y->idx)
+		return x->idx < y->idx ? -1 : 1;
+	return 0;
+}
+
+static int msr_record_cmp(const void *a, const void *b)
+{
+	const struct replay_msr *x = a, *y = b;
+	int order = msr_key_cmp(a, b);
+
+	if (order || x->sequence == y->sequence)
+		return order;
+	return x->sequence < y->sequence ? -1 : 1;
+}
+
+static void sort_msrs(void)
+{
+	size_t read, used = 0;
+
+	if (!nr_msrs)
+		return;
+	qsort(msrs, nr_msrs, sizeof(*msrs), msr_record_cmp);
+	/* Keep the first per-CPU value or the last shared one for each key. */
+	for (read = 0; read < nr_msrs; read++) {
+		if (!used || msr_key_cmp(&msrs[used - 1], &msrs[read]))
+			msrs[used++] = msrs[read];
+		else if (msrs[read].cpu == ALL_CPUS)
+			msrs[used - 1] = msrs[read];
+	}
+	nr_msrs = used;
 }
 
 static bool consume(const char **p, const char *literal)
@@ -178,6 +217,7 @@ static void replay_load(void)
 	char line[256];
 	int current = ALL_CPUS;
 	unsigned int lineno = 0;
+	size_t msr_capacity = 0;
 	FILE *f;
 
 	if (loaded)
@@ -227,7 +267,11 @@ static void replay_load(void)
 		if (consume(&p, "MSR 0x") && parse_uint(&p, 16, UINT_MAX, &msr.idx) &&
 		    consume(&p, ": 0x") && parse_number(&p, 16, ULLONG_MAX, &msr.val) &&
 		    at_end(p)) {
-			msrs = xrealloc(msrs, nr_msrs + 1, sizeof(*msrs));
+			if (nr_msrs == msr_capacity) {
+				msr_capacity = msr_capacity ? msr_capacity * 2 : 32;
+				msrs = xrealloc(msrs, msr_capacity, sizeof(*msrs));
+			}
+			msr.sequence = nr_msrs;
 			msrs[nr_msrs++] = msr;
 			continue;
 		}
@@ -265,6 +309,7 @@ static void replay_load(void)
 
 	if (nr_entries)
 		qsort(entries, nr_entries, sizeof(*entries), entry_cmp);
+	sort_msrs();
 }
 
 int bind_cpu(unsigned int cpunr)
@@ -276,23 +321,20 @@ int bind_cpu(unsigned int cpunr)
 static bool replay_read_msr(unsigned int cpu, unsigned int idx,
 			    unsigned long long *val)
 {
-	const struct replay_msr *shared = NULL;
-	size_t i;
+	struct replay_msr key = { .cpu = (int)cpu, .idx = idx };
+	const struct replay_msr *entry;
 
 	replay_load();
-	for (i = 0; i < nr_msrs; i++) {
-		if (msrs[i].idx != idx)
-			continue;
-		if (msrs[i].cpu == (int)cpu) {
-			*val = msrs[i].val;
-			return true;
-		}
-		if (msrs[i].cpu == ALL_CPUS)
-			shared = &msrs[i];
-	}
-	if (!shared)
+	if (!nr_msrs)
 		return false;
-	*val = shared->val;
+	entry = bsearch(&key, msrs, nr_msrs, sizeof(*msrs), msr_key_cmp);
+	if (!entry) {
+		key.cpu = ALL_CPUS;
+		entry = bsearch(&key, msrs, nr_msrs, sizeof(*msrs), msr_key_cmp);
+	}
+	if (!entry)
+		return false;
+	*val = entry->val;
 	return true;
 }
 
