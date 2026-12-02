@@ -31,21 +31,20 @@ struct id_string {
 
 /* Note: For newer K8 NPT parts naming switched from "Athlon 64"
    to "Athlon" etc., but we stick to the old naming here. */
-static const struct id_string k8_names[] = {
-	{_OPTERON, "Opteron"},
-	{_OPTERON_DC, "Dual-Core Opteron"},
-	{_ATHLON64, "Athlon 64"},
-	{_ATHLON64_X2, "Athlon 64 X2 Dual-Core"},
-	{_ATHLON64_FX, "Athlon 64 FX"},
-	{_ATHLON64_FX_DC, "Athlon 64 FX Dual-Core"},
-	{_ATHLON64_M, "Mobile Athlon 64"},
-	{_SEMPRON, "Sempron"},
-	{_SEMPRON_M, "Mobile Sempron"},
-	{_ATHLON_XPM, "Mobile Athlon XP-M"},
-	{_TURION, "Turion"},
-	{_TURION_X2, "Turion 64 X2"},
+static const char * const k8_names[] = {
+	[0] = "Opteron",
+	[1] = "Dual-Core Opteron",
+	[2] = "Athlon 64",
+	[3] = "Athlon 64 X2 Dual-Core",
+	[4] = "Athlon 64 FX",
+	[5] = "Athlon 64 FX Dual-Core",
+	[6] = "Mobile Athlon 64",
+	[7] = "Sempron",
+	[8] = "Mobile Sempron",
+	[9] = "Mobile Athlon XP-M",
+	[10] = "Turion",
+	[11] = "Turion 64 X2",
 };
-get_name(k8, int, k8_names);
 
 struct k8_rev {
 	int eax;

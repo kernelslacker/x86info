@@ -20,7 +20,7 @@
 
 static void set_k8_name(const struct k8_rev *r, struct cpudata *c)
 {
-	unsigned int i, id, cont;
+	unsigned int i, cont;
 
 	c->name[0] = 0;
 	if (!r) {
@@ -30,18 +30,12 @@ static void set_k8_name(const struct k8_rev *r, struct cpudata *c)
 
 	cont = 0;
 	for (i = 0; i < ARRAY_SIZE(k8_names); i++) {
-		const char *p;
-
-		p = NULL;
-		id = 1<<i;
-		if (r->nameid & id)
-			p = get_k8_name(id);
-		if (p) {
+		if ((r->nameid & (1U << i)) && k8_names[i]) {
 			if (cont)
 				cpu_name_append(c, "/");
 			else
 				cont = 1;
-			cpu_name_append(c, p);
+			cpu_name_append(c, k8_names[i]);
 		}
 	}
 	cpu_name_append(c, " (");
