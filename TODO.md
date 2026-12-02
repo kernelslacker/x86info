@@ -49,10 +49,6 @@ use the existing fixtures unless an item specifies a synthetic input.
   when `--cpu-list 0` is added to `--json`. Keep the decoded value and
   apply uniformity suppression when formatting the text summary. **Sonnet**
 
-- A17. `lsmsr/lsmsr.c:348` — Buffered write errors are lost at exit.
-  `lsmsr -l -a > /dev/full` returns success. Check stdout on completion,
-  report the write error and preserve any earlier failure status. **Haiku**
-
 - A18. `lsmsr/lsmsr-opts.c:101` — Repeating `-r` leaves the old selector
   active when switching from a name to an address. `-l -r TSC -r 1b`
   lists TSC, while `-l -r 1b` lists APIC_BASE. Make each occurrence

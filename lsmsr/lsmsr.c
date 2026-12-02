@@ -344,5 +344,9 @@ int main(int argc, char *argv[])
  out:
 	if (g.fd >=0)
 		close(g.fd);
+	if (fflush(stdout) || ferror(stdout)) {
+		perror("stdout");
+		return EXIT_FAILURE;
+	}
 	return ret;
 }
