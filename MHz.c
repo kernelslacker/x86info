@@ -3,6 +3,7 @@
  */
 
 #include <errno.h>
+#include <limits.h>
 #include <stdio.h>
 #include <unistd.h>
 #include <stdlib.h>
@@ -44,7 +45,7 @@ static void print_MHz(unsigned int mhz)
 	} else if (mhz < 1000) {
 		printf("%uMHz", mhz);
 	} else {
-		unsigned int centi = (mhz + 5) / 10;
+		unsigned int centi = ((unsigned long long)mhz + 5) / 10;
 
 		printf("%u.%02uGHz", centi / 100, centi % 100);
 	}
@@ -303,6 +304,14 @@ static double read_tsc_rate(unsigned int known_MHz)
 	return tsc_mhz;
 }
 
+static unsigned int round_MHz(double mhz)
+{
+	mhz += 0.5;
+	if (mhz >= 0.0 && mhz < (double)UINT_MAX + 1.0)
+		return (unsigned int)mhz;
+	return 0;
+}
+
 /*
  * Core clock in MHz: the TSC rate scaled by the APERF/MPERF growth since
  * the start counts. Returns 0 if the counters can't be read or didn't move.
@@ -316,8 +325,8 @@ static unsigned int core_clock(const struct cpudata *cpu, enum perf_source sourc
 	if (!read_perf_counters(cpu, source, &aperf1, &mperf1) ||
 	    mperf1 <= mperf0 || aperf1 <= aperf0)
 		return 0;
-	return (unsigned int)(tsc_mhz * (double)(aperf1 - aperf0) /
-			      (double)(mperf1 - mperf0) + 0.5);
+	return round_MHz(tsc_mhz * (double)(aperf1 - aperf0) /
+			 (double)(mperf1 - mperf0));
 }
 
 /* Measure the TSC rate and, if available, the core clock. */
@@ -353,7 +362,7 @@ static void measure_MHz(struct cpudata *cpu)
 
 	cpu->core_MHz = source == PERF_NONE ? 0 :
 		core_clock(cpu, source, tsc_mhz, aperf0, mperf0);
-	cpu->MHz = (unsigned int)(tsc_mhz + 0.5);
+	cpu->MHz = round_MHz(tsc_mhz);
 }
 
 #define WORKER_STACK_SIZE	(256 * 1024)
