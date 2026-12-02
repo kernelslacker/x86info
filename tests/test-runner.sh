@@ -12,8 +12,15 @@ cp "$dir/run-tests.sh" "$tmp/"
 
 cat > "$tmp/fake" <<'FAKE'
 #!/bin/sh
+if [ "$1" = --capture ]; then
+	cat "$X86INFO_CPUID_DUMP"
+	exit 0
+fi
 echo "x86info vX"
-cat "${X86INFO_CPUID_DUMP%.dump}.out"
+case $1 in
+	-r) cat "$X86INFO_CPUID_DUMP" ;;
+	*) cat "$(dirname "$0")/dumps/amd/zen5-smt-pair.out" ;;
+esac
 exit 1
 FAKE
 chmod +x "$tmp/fake"
@@ -24,6 +31,12 @@ if "$tmp/run-tests.sh" "$tmp/fake" > "$tmp/log"; then
 fi
 if ! grep -q '^FAIL zen5-smt-pair.dump-out:' "$tmp/log"; then
 	echo "run-tests.sh did not exercise the nested AMD fixture"
+	exit 1
+fi
+
+if ! grep -qx 'FAIL zen5-smt-pair.dump-roundtrip: raw dump failed' "$tmp/log" ||
+   ! grep -qx 'FAIL zen5-smt-pair.dump-capture: replay of capture exited unsuccessfully' "$tmp/log"; then
+	echo "run-tests.sh missed a failed raw or captured replay"
 	exit 1
 fi
 

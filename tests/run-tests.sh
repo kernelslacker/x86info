@@ -45,10 +45,12 @@ roundtrip() {
 	first=$tmp/first.dump
 	second=$tmp/second.dump
 
-	if ! X86INFO_CPUID_DUMP=$dump "$bin" -r --all-cpus |
-	     grep -E '^(CPU #[0-9]+:|eax in:)' > "$first" ||
-	   ! X86INFO_CPUID_DUMP=$first "$bin" -r --all-cpus |
-	     grep -E '^(CPU #[0-9]+:|eax in:)' > "$second"; then
+	raw=$tmp/raw.out
+
+	if ! X86INFO_CPUID_DUMP=$dump "$bin" -r --all-cpus > "$raw" ||
+	   ! grep -E '^(CPU #[0-9]+:|eax in:)' "$raw" > "$first" ||
+	   ! X86INFO_CPUID_DUMP=$first "$bin" -r --all-cpus > "$raw" ||
+	   ! grep -E '^(CPU #[0-9]+:|eax in:)' "$raw" > "$second"; then
 		echo "FAIL $name: raw dump failed"
 		fail=1
 	elif diff -u "$first" "$second" > /dev/null; then
@@ -120,7 +122,12 @@ capture() {
 		fail=1
 		return
 	fi
-	actual=$(X86INFO_CPUID_DUMP=$cap "$bin" "$@" | tail -n +2)
+	if ! raw=$(X86INFO_CPUID_DUMP=$cap "$bin" "$@"); then
+		echo "FAIL $name: replay of capture exited unsuccessfully"
+		fail=1
+		return
+	fi
+	actual=$(printf '%s\n' "$raw" | tail -n +2)
 	if printf '%s\n' "$actual" | diff -u "${dump%.dump}.$suffix" - > /dev/null; then
 		echo "PASS $name"
 	else
