@@ -122,3 +122,9 @@ with open(sys.argv[1], encoding="utf-8") as fixture:
 assert cpu["brand"] == "Brand\u00ae\ufffd"
 assert cpu["vendor_id"] == "GenuineInte?"
 PY
+
+# A root capture can have no readable machine-check registers.
+sed '/^MSR /d' "$dir/dumps/amd/amd-replay-msr-scopes.dump" > "$tmp/root.dump"
+X86INFO_CPUID_DUMP=$tmp/root.dump "$bin" --capture --show-machine-check > "$tmp/cap.dump"
+grep -qx root "$tmp/cap.dump"
+X86INFO_CPUID_DUMP=$tmp/cap.dump "$bin" --show-machine-check > "$tmp/out"

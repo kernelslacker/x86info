@@ -56,11 +56,6 @@ void capture_msr_sort(void)
 		qsort(records, nr_records, sizeof(*records), record_cmp);
 }
 
-bool capture_msr_any(void)
-{
-	return nr_records != 0;
-}
-
 void capture_msr_emit(unsigned int cpu)
 {
 	size_t lo = 0, hi = nr_records, i;

@@ -13,13 +13,6 @@ use the existing fixtures unless an item specifies a synthetic input.
   Apply the legacy VMX-overlap limit only to the legacy address range and
   cover an SMCA status register above bank 31. **Sonnet**
 
-- A8. `x86info.c:459` — A root capture loses its privilege marker when
-  every requested MSR read fails. Removing the MSR lines from
-  `amd-replay-msr-scopes.dump` and capturing with `--show-machine-check`
-  succeeds. Replaying that capture with the same option exits at the root
-  check. Preserve root context independently of successful register reads.
-  Test the all-unreadable case through capture and replay. **Sonnet**
-
 - A9. `cpuid-replay.c:308` — A stream read error looks like end-of-file.
   On Linux, setting `X86INFO_CPUID_DUMP=tests/dumps` opens the directory,
   then `--json` exits successfully with a fictitious CPU and `partial=false`.

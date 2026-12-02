@@ -463,7 +463,7 @@ static int capture_cpus(struct cpudata *cpus, unsigned int n)
 		return status;
 
 	capture_msr_sort();
-	if (capture_msr_any() && is_root())
+	if (is_root())
 		printf("root\n");
 	for (i = 0; i < n; i++) {
 		printf("CPU #%u:\n", cpus[i].number);

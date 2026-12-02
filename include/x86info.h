@@ -231,7 +231,6 @@ bool read_msr(unsigned int cpu, unsigned int idx, unsigned long long *val);
 void capture_msr_pause(bool pause);
 void capture_msr_note(unsigned int cpu, unsigned int idx, unsigned long long val);
 void capture_msr_sort(void);
-bool capture_msr_any(void);
 void capture_msr_emit(unsigned int cpu);
 void binary(unsigned int n, uint64_t value);
 void binary32(uint32_t value);
