@@ -326,6 +326,7 @@ int main(int argc, char *argv[])
 		if(open_dev(g.cpu) < 0)
 			goto out;
 
+	ret = 0;
 	if (g.reg != (uint32_t) -1) {
 		reg = get_reg_spec(g.reg, g.msr_table);
 		if (!reg) {
@@ -335,17 +336,13 @@ int main(int argc, char *argv[])
 			unknown_msr.address = g.reg;
 			reg = &unknown_msr;
 		}
-		if (_show_msr(reg))
-			goto out;
-	} else 	if (g.msr_search) {
-		if (show_matching(g.msr_search))
-			goto out;
+		ret = _show_msr(reg);
+	} else if (g.msr_search) {
+		ret = show_matching(g.msr_search);
 	} else if (g.show_all) {
 		for (i = 0; g.msr_table[i].name; i++)
-			if (_show_msr(&(g.msr_table[i])))
-				goto out;
+			ret |= _show_msr(&g.msr_table[i]);
 	}
-	ret = 0;
 
  out:
 	if (g.fd >=0)
