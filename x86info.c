@@ -130,7 +130,7 @@ static void display_detailed_info(struct cpudata *cpu, int header,
 	if (opts.show_apic)
 		dump_apics(cpu);
 
-	if (opts.show_addr_sizes)
+	if (opts.show_addr_sizes && cpu->maxei >= 0x80000008)
 		printf("Address sizes : %u bits physical, %u bits virtual\n",
 			cpu->phyaddr_bits, cpu->viraddr_bits);
 

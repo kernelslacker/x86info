@@ -5,5 +5,4 @@ Feature flags:
 
 Long NOPs supported: not recorded
 
-Address sizes : 0 bits physical, 0 bits virtual
 No TSC, MHz calculation cannot be performed.
