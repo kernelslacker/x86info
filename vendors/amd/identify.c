@@ -320,6 +320,133 @@ static void determine_xp_mp(struct cpudata *cpu)
 }
 
 
+static void add_k6_2_core(struct cpudata *cpu)
+{
+	if (cpu->stepping >= 8)
+		add_to_cpuname(" (CXT core)");
+}
+
+static void identify_palomino(struct cpudata *cpu)
+{
+	if (is_mobile(cpu)) {
+		add_to_cpuname("Mobile Athlon 4");
+	} else if (getL2size(cpu->number) < 256) {
+		add_to_cpuname("Duron (Morgan)");
+	} else {
+		add_to_cpuname("Athlon ");
+		determine_xp_mp(cpu);
+		add_to_cpuname(" (Palomino)");
+	}
+}
+
+static void identify_morgan(struct cpudata *cpu)
+{
+	if (is_mobile(cpu))
+		add_to_cpuname("Mobile ");
+	add_to_cpuname("Duron (Morgan core)");
+}
+
+static void identify_thoroughbred(struct cpudata *cpu)
+{
+	if (is_mobile(cpu))
+		add_to_cpuname("Mobile ");
+	if (getL2size(cpu->number) < 256)
+		add_to_cpuname("Duron");
+	else {
+		add_to_cpuname("Athlon ");
+		determine_xp_mp(cpu);
+	}
+	add_to_cpuname(" (Thoroughbred)");
+}
+
+static void identify_barton(struct cpudata *cpu)
+{
+	if (is_mobile(cpu))
+		add_to_cpuname("Mobile ");
+	add_to_cpuname("Athlon ");
+	determine_xp_mp(cpu);
+	add_to_cpuname(" (Barton)");
+}
+
+struct legacy_amd_cpu {
+	unsigned int tuple;
+	enum connector connector;
+	const char *name;
+	const char * const *steppings;
+	void (*identify)(struct cpudata *cpu);
+};
+
+#define STEPPINGS(...) (const char * const [16]){ __VA_ARGS__ }
+
+static const struct legacy_amd_cpu legacy_cpus[] = {
+	{ .tuple = 0x430, .connector = CONN_SOCKET_3, .name = "Am486DX2-WT" },
+	{ .tuple = 0x470, .connector = CONN_SOCKET_3, .name = "Am486DX2-WB" },
+	{ .tuple = 0x480, .connector = CONN_SOCKET_3, .name = "Am486DX4-WT / Am5x86-WT" },
+	{ .tuple = 0x490, .connector = CONN_SOCKET_3, .name = "Am486DX4-WB / Am5x86-WB" },
+	{ .tuple = 0x4a0, .connector = CONN_SOCKET_3, .name = "Elan SC400" },
+	{ .tuple = 0x4e0, .connector = CONN_SOCKET_3, .name = "Am5x86-WT" },
+	{ .tuple = 0x4f0, .connector = CONN_SOCKET_3, .name = "Am5x86-WB" },
+	{ .tuple = 0x500, .connector = CONN_SOCKET_5_7, .name = "SSA5 (PR75/PR90/PR100)" },
+	{ .tuple = 0x510, .connector = CONN_SOCKET_5_7, .name = "K5 (PR120/PR133)" },
+	{ .tuple = 0x520, .connector = CONN_SOCKET_5_7, .name = "K5 (PR166)" },
+	{ .tuple = 0x530, .connector = CONN_SOCKET_5_7, .name = "K5 (PR200)" },
+	{ .tuple = 0x560, .connector = CONN_SOCKET_7, .name = "K6 (0.30 um)" },
+	{ .tuple = 0x570, .connector = CONN_SOCKET_7, .name = "K6 (0.25 um)" },
+	{ .tuple = 0x580, .connector = CONN_SUPER_SOCKET_7, .name = "K6-2", .identify = add_k6_2_core },
+	{ .tuple = 0x590, .connector = CONN_SUPER_SOCKET_7, .name = "K6-III" },
+	{ .tuple = 0x5a0, .connector = CONN_UNKNOWN, .name = "AMD Geode LX" },
+	{ .tuple = 0x5c0, .connector = CONN_SUPER_SOCKET_7, .name = "K6-2+ (0.18um)" },
+	{ .tuple = 0x5d0, .connector = CONN_SUPER_SOCKET_7, .name = "K6-3+ (0.18um)" },
+	{ .tuple = 0x600, .connector = CONN_SLOT_A, .name = "K7 ES" },
+	{ .tuple = 0x610, .connector = CONN_SLOT_A, .name = "Athlon (0.25um)",
+	  .steppings = STEPPINGS([1] = "C1", [2] = "C2") },
+	{ .tuple = 0x620, .connector = CONN_SLOT_A, .name = "Athlon (0.18um)",
+	  .steppings = STEPPINGS([1] = "A1", [2] = "A2") },
+	{ .tuple = 0x630, .connector = CONN_SOCKET_A, .name = "Duron (spitfire)",
+	  .steppings = STEPPINGS([0] = "A0", [1] = "A2") },
+	{ .tuple = 0x640, .connector = CONN_SOCKET_A, .name = "Athlon (Thunderbird)",
+	  .steppings = STEPPINGS([0] = "A1", [1] = "A2", [2] = "A4-A8", [3] = "A9") },
+	{ .tuple = 0x660, .connector = CONN_SOCKET_A,
+	  .steppings = STEPPINGS([0] = "A0-A1", [1] = "A2"),
+	  .identify = identify_palomino },
+	{ .tuple = 0x670, .connector = CONN_SOCKET_A,
+	  .steppings = STEPPINGS([0] = "A0", [1] = "A1"),
+	  .identify = identify_morgan },
+	{ .tuple = 0x680, .connector = CONN_SOCKET_A,
+	  .steppings = STEPPINGS([0] = "A0", [1] = "B0"),
+	  .identify = identify_thoroughbred },
+	{ .tuple = 0x6a0, .connector = CONN_SOCKET_A, .identify = identify_barton },
+};
+
+static void identify_legacy_amd(struct cpudata *cpu)
+{
+	unsigned int i, key = tuple(cpu) & 0xff0;
+
+	for (i = 0; i < ARRAY_SIZE(legacy_cpus); i++) {
+		const struct legacy_amd_cpu *m = &legacy_cpus[i];
+		const char *stepping;
+
+		if (m->tuple != key)
+			continue;
+		cpu->connector = m->connector;
+		if (m->name)
+			add_to_cpuname(m->name);
+		if (m->identify)
+			m->identify(cpu);
+		stepping = m->steppings ? m->steppings[cpu->stepping] : NULL;
+		if (stepping) {
+			add_to_cpuname(" [");
+			add_to_cpuname(stepping);
+			add_to_cpuname("]");
+		}
+		return;
+	}
+
+	if (cpu->family == 4)
+		cpu->connector = CONN_SOCKET_3;
+	add_to_cpuname("Unknown CPU");
+}
+
 void identify_amd(struct cpudata *cpu)
 {
 	unsigned int eax, ebx, ecx, edx;
@@ -371,214 +498,7 @@ void identify_amd(struct cpudata *cpu)
 		return;
 	}
 
-	switch (cpu->family) {
-	case 4:
-		cpu->connector = CONN_SOCKET_3;
-		break;
-	}
-
-	switch (tuple(cpu) & 0xff0) {
-	case 0x5a0:
-		add_to_cpuname("AMD Geode LX");
-		break;
-	case 0x430:
-		add_to_cpuname("Am486DX2-WT");
-		break;
-	case 0x470:
-		add_to_cpuname("Am486DX2-WB");
-		break;
-	case 0x480:
-		add_to_cpuname("Am486DX4-WT / Am5x86-WT");
-		break;
-	case 0x490:
-		add_to_cpuname("Am486DX4-WB / Am5x86-WB");
-		break;
-	case 0x4a0:
-		add_to_cpuname("Elan SC400");
-		break;
-	case 0x4e0:
-		add_to_cpuname("Am5x86-WT");
-		break;
-	case 0x4f0:
-		add_to_cpuname("Am5x86-WB");
-		break;
-
-	case 0x500:
-		add_to_cpuname("SSA5 (PR75/PR90/PR100)");
-		cpu->connector = CONN_SOCKET_5_7;
-		break;
-	case 0x510:
-		add_to_cpuname("K5 (PR120/PR133)");
-		cpu->connector = CONN_SOCKET_5_7;
-		break;
-	case 0x520:
-		add_to_cpuname("K5 (PR166)");
-		cpu->connector = CONN_SOCKET_5_7;
-		break;
-	case 0x530:
-		add_to_cpuname("K5 (PR200)");
-		cpu->connector = CONN_SOCKET_5_7;
-		break;
-	case 0x560:
-		/* 166,200,233 MHz */
-		add_to_cpuname("K6 (0.30 um)");
-		cpu->connector = CONN_SOCKET_7;
-		break;
-	case 0x570:
-		/* 200,233,266,300 MHz */
-		add_to_cpuname("K6 (0.25 um)");
-		cpu->connector = CONN_SOCKET_7;
-		break;
-	case 0x580:
-		add_to_cpuname("K6-2");
-		cpu->connector = CONN_SUPER_SOCKET_7;
-		if (cpu->stepping >= 8)
-			add_to_cpuname(" (CXT core)");
-		break;
-	case 0x590:
-		add_to_cpuname("K6-III");
-		cpu->connector = CONN_SUPER_SOCKET_7;
-		break;
-	case 0x5c0:
-		add_to_cpuname("K6-2+ (0.18um)");
-		cpu->connector = CONN_SUPER_SOCKET_7;
-		break;
-	case 0x5d0:
-		add_to_cpuname("K6-3+ (0.18um)");
-		cpu->connector = CONN_SUPER_SOCKET_7;
-		break;
-
-	case 0x600:
-		cpu->connector = CONN_SLOT_A;
-		add_to_cpuname("K7 ES");
-		break;
-
-	case 0x610:
-		cpu->connector = CONN_SLOT_A;
-		add_to_cpuname("Athlon (0.25um)");
-		switch (cpu->stepping) {
-		case 1:
-			add_to_cpuname(" [C1]");
-			break;
-		case 2:
-			add_to_cpuname(" [C2]");
-			break;
-		}
-		break;
-
-	case 0x620:
-		cpu->connector = CONN_SLOT_A;
-		add_to_cpuname("Athlon (0.18um)");
-		switch (cpu->stepping) {
-		case 1:
-			add_to_cpuname(" [A1]");
-			break;
-		case 2:
-			add_to_cpuname(" [A2]");
-			break;
-		}
-		break;
-
-	case 0x630:
-		cpu->connector = CONN_SOCKET_A;
-		add_to_cpuname("Duron (spitfire)");
-		switch (cpu->stepping) {
-		case 0:
-			add_to_cpuname(" [A0]");
-			break;
-		case 1:
-			add_to_cpuname(" [A2]");
-			break;
-		}
-		break;
-
-	case 0x640:
-		cpu->connector = CONN_SOCKET_A;
-		add_to_cpuname("Athlon (Thunderbird)");
-		switch (cpu->stepping) {
-		case 0:
-			add_to_cpuname(" [A1]");
-			break;
-		case 1:
-			add_to_cpuname(" [A2]");
-			break;
-		case 2:
-			add_to_cpuname(" [A4-A8]");
-			break;
-		case 3:
-			add_to_cpuname(" [A9]");
-			break;
-		}
-		break;
-
-	case 0x660:
-		cpu->connector = CONN_SOCKET_A;
-
-		if (is_mobile(cpu)) {
-			add_to_cpuname("Mobile Athlon 4");
-		} else if (getL2size(cpu->number) < 256) {
-			add_to_cpuname("Duron (Morgan)");
-		} else {
-			add_to_cpuname("Athlon ");
-			determine_xp_mp(cpu);
-			add_to_cpuname(" (Palomino)");
-		}
-		switch (cpu->stepping) {
-		case 0:
-			add_to_cpuname(" [A0-A1]");
-			break;
-		case 1:
-			add_to_cpuname(" [A2]");
-			break;
-		}
-		break;
-
-	case 0x670:
-		cpu->connector = CONN_SOCKET_A;
-		if (is_mobile(cpu))
-			add_to_cpuname("Mobile ");
-		add_to_cpuname("Duron (Morgan core)");
-		switch (cpu->stepping) {
-		case 0:
-			add_to_cpuname(" [A0]");
-			break;
-		case 1:
-			add_to_cpuname(" [A1]");
-			break;
-		}
-		break;
-
-	case 0x680:
-		cpu->connector = CONN_SOCKET_A;
-		if (is_mobile(cpu))
-			add_to_cpuname("Mobile ");
-		if (getL2size(cpu->number) < 256) {
-			add_to_cpuname("Duron");
-		} else {
-			add_to_cpuname("Athlon ");
-			determine_xp_mp(cpu);
-		}
-		add_to_cpuname(" (Thoroughbred)");
-
-		if (cpu->stepping == 0)
-			add_to_cpuname(" [A0]");
-		if (cpu->stepping == 1)
-			add_to_cpuname(" [B0]");
-		break;
-
-	case 0x6a0:
-		cpu->connector = CONN_SOCKET_A;
-		if (is_mobile(cpu))
-			add_to_cpuname("Mobile ");
-		add_to_cpuname("Athlon ");
-		determine_xp_mp(cpu);
-		add_to_cpuname(" (Barton)");
-		break;
-
-	default:
-		add_to_cpuname("Unknown CPU");
-		break;
-	}
+	identify_legacy_amd(cpu);
 }
 
 /* CPUID 0x8000000A EDX */
