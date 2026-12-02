@@ -5,6 +5,7 @@
  */
 #include <stdio.h>
 #include <x86info.h>
+#include <amd.h>
 #include "centaur.h"
 #include "intel.h"
 
@@ -109,38 +110,42 @@ static int has_leaf4_caches(struct cpudata *cpu)
 
 void show_centaur_cache(struct cpudata *cpu)
 {
-	unsigned int ebx, ecx, edx, l2_ecx;
+	unsigned int ebx = 0, ecx = 0, edx = 0;
+	bool legacy = cpu->maxei >= 0x80000005;
 	int leaf4 = has_leaf4_caches(cpu);
 
-	if (cpu->maxei < 0x80000005 && !leaf4)
+	if (!legacy && !leaf4)
 		return;
+	if (legacy)
+		cpuid(cpu->number, 0x80000005, NULL, &ebx, &ecx, &edx);
 
 	printf("Cache info\n");
 	if (leaf4) {
 		show_leaf4_caches(cpu);
 	} else {
-		cpuid(cpu->number, 0x80000005, NULL, NULL, &ecx, &edx);
-		printf(" L1 Instruction cache: %uKB, %u-way associative, %u lines per tag, line size=%u bytes.\n",
-			edx >> 24, (edx >> 16) & 0xff, (edx >> 8) & 0xff, edx & 0xff);
-		printf(" L1 Data cache: %uKB %u-way associative, %u lines per tag, line size=%u bytes.\n",
-			ecx >> 24, (ecx >> 16) & 0xff, (ecx >> 8) & 0xff, ecx & 0xff);
+		print_legacy_cache("L1 Instruction cache", edx >> 24, false,
+				   (edx >> 16) & 0xff, (edx >> 8) & 0xff, edx & 0xff);
+		print_legacy_cache("L1 Data cache", ecx >> 24, false,
+				   (ecx >> 16) & 0xff, (ecx >> 8) & 0xff, ecx & 0xff);
 		if (cpu->maxei >= 0x80000006) {
-			cpuid(cpu->number, 0x80000006, NULL, NULL, &l2_ecx, NULL);
-			if ((cpu->family==6) && (cpu->model==7 || cpu->model==8))
-				/* Work around errata. */
-				printf(" L2 (on CPU) cache: %uKB %u-way associative, %u lines per tag, line size=%u bytes.\n",
-					l2_ecx >> 24, (l2_ecx >> 16) & 0x0f, (l2_ecx >> 8) & 0x0f, l2_ecx & 0xff);
-			else
-				printf(" L2 (on CPU) cache: %uKB %u-way associative, %u lines per tag, line size=%u bytes.\n",
-					l2_ecx >> 16, (l2_ecx >> 12) & 0x0f, (l2_ecx >> 8) & 0x0f, l2_ecx & 0xff);
+			unsigned int l2;
+			unsigned int size_shift = 16, assoc_shift = 12;
+
+			cpuid(cpu->number, 0x80000006, NULL, NULL, &l2, NULL);
+			if (cpu->family == 6 && (cpu->model == 7 || cpu->model == 8)) {
+				/* C3 reports the size and associativity in different bits. */
+				size_shift = 24;
+				assoc_shift = 16;
+			}
+			print_legacy_cache("L2 (on CPU) cache", l2 >> size_shift, true,
+					   (l2 >> assoc_shift) & 0xf, (l2 >> 8) & 0xf, l2 & 0xff);
 		}
 	}
 
-	if (cpu->maxei >= 0x80000005) {
-		cpuid(cpu->number, 0x80000005, NULL, &ebx, NULL, NULL);
+	if (legacy) {
 		printf("TLB info\n");
-		printf(" Instruction TLB: %u-way associative. %u entries.\n", (ebx >> 8) & 0xff, ebx & 0xff);
-		printf(" Data TLB: %u-way associative. %u entries.\n", ebx >> 24, (ebx >> 16) & 0xff);
+		print_legacy_tlb("Instruction TLB:", false, (ebx >> 8) & 0xff, ebx & 0xff);
+		print_legacy_tlb("Data TLB:", false, ebx >> 24, (ebx >> 16) & 0xff);
 	}
 }
 

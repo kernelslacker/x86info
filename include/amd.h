@@ -23,6 +23,12 @@ void display_amd_cpuid_extras(const struct cpudata *cpu, FILE *out);
 void display_amd_package(struct cpudata *cpu);
 void decode_amd_cacheinfo(struct cpudata *cpu);
 
+void print_legacy_tlb(const char *label, bool encoded_assoc,
+		      unsigned int assoc, unsigned int entries);
+void print_legacy_cache(const char *label, unsigned int size_kb,
+			bool encoded_assoc, unsigned int assoc,
+			unsigned int lines_per_tag, unsigned int line_size);
+
 void fix_amd_model_name(struct cpudata *cpu, char *cp, size_t len);
 
 #define MSR_CLKCTL	0xc001001b

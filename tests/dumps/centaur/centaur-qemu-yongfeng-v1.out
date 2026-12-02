@@ -8,8 +8,8 @@ Cache info
  L2 Unified Cache: 4MB, 16-way associative, 64 byte line size
  L3 Unified Cache: 16MB, 16-way associative, 64 byte line size
 TLB info
- Instruction TLB: 1-way associative. 255 entries.
- Data TLB: 1-way associative. 255 entries.
+Instruction TLB:            Direct mapped. 255 entries.
+Data TLB:                   Direct mapped. 255 entries.
 Feature flags:
  fpu de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflsh acpi mmx fxsr sse sse2 ss sse3 pclmulqdq monitor ssse3 fma cx16 sse4_1 sse4_2 x2apic movbe popcnt aes xsave avx f16c rdrnd hypervisor
 Extended feature flags:

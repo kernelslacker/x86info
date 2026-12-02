@@ -11,10 +11,7 @@
 /* CPUID 0x80000001 EDX: 1GB pages. */
 #define EXT_EDX_PAGE1GB	(1u << 26)
 
-/* Associativity as text; empty if the field says nothing. */
-typedef const char *(*assoc_fn_t)(unsigned long assoc, char *buf, size_t size);
-
-static const char *do_assoc(unsigned long assoc, char *buf, size_t size)
+static const char *do_assoc(unsigned int assoc, char *buf, size_t size)
 {
 	switch (assoc & 0xff) {
 	case 0x0:
@@ -24,7 +21,7 @@ static const char *do_assoc(unsigned long assoc, char *buf, size_t size)
 	case 0xff:
 		return "Fully associative.";
 	default:
-		snprintf(buf, size, "%lu-way associative.", assoc);
+		snprintf(buf, size, "%u-way associative.", assoc);
 		return buf;
 	}
 }
@@ -35,7 +32,7 @@ static const unsigned char l2assoc_ways[16] = {
 	[0xb] = 48, [0xc] = 64, [0xd] = 96, [0xe] = 128,
 };
 
-static const char *do_l2assoc(unsigned long assoc, char *buf, size_t size)
+static const char *do_l2assoc(unsigned int assoc, char *buf, size_t size)
 {
 	switch (assoc) {
 	case 0x0:
@@ -55,22 +52,24 @@ static const char *do_l2assoc(unsigned long assoc, char *buf, size_t size)
 	return "";
 }
 
-static void print_tlb(const char *label, assoc_fn_t assoc_fn,
-		      unsigned long assoc, unsigned int entries)
+void print_legacy_tlb(const char *label, bool encoded_assoc,
+		      unsigned int assoc, unsigned int entries)
 {
 	char buf[32];
-	const char *text = assoc_fn(assoc, buf, sizeof(buf));
+	const char *text = encoded_assoc ? do_l2assoc(assoc, buf, sizeof(buf)) :
+		do_assoc(assoc, buf, sizeof(buf));
 
 	printf("%-28s%s%s%u entries.\n", label, text, *text ? " " : "",
 	       entries);
 }
 
-static void print_cache(const char *label, unsigned int size_kb,
-			assoc_fn_t assoc_fn, unsigned long assoc,
+void print_legacy_cache(const char *label, unsigned int size_kb,
+			bool encoded_assoc, unsigned int assoc,
 			unsigned int lines_per_tag, unsigned int line_size)
 {
 	char buf[32], size[24];
-	const char *text = assoc_fn(assoc, buf, sizeof(buf));
+	const char *text = encoded_assoc ? do_l2assoc(assoc, buf, sizeof(buf)) :
+		do_assoc(assoc, buf, sizeof(buf));
 
 	printf("%s:\n\tSize: %s", label,
 	       format_cache_size(size_kb, size, sizeof(size)));
@@ -111,9 +110,9 @@ void decode_amd_cacheinfo(struct cpudata *cpu)
 		cpuid(cpu->number, 0x80000019, &tlb1g_eax, &tlb1g_ebx, NULL, NULL);
 		have_1g = 1;
 
-		print_tlb("L1 Data TLB (1G):", do_l2assoc, tlb1g_eax >> 28,
+		print_legacy_tlb("L1 Data TLB (1G):", true, tlb1g_eax >> 28,
 			  (tlb1g_eax >> 16) & 0xfff);
-		print_tlb("L1 Instruction TLB (1G):", do_l2assoc,
+		print_legacy_tlb("L1 Instruction TLB (1G):", true,
 			  (tlb1g_eax >> 12) & 0xf, tlb1g_eax & 0xfff);
 	}
 
@@ -121,25 +120,25 @@ void decode_amd_cacheinfo(struct cpudata *cpu)
 		/* TLB and cache info */
 		cpuid(cpu->number, 0x80000005, &eax, &ebx, &ecx, &edx);
 
-		print_tlb("L1 Data TLB (2M/4M):", do_assoc, eax >> 24,
+		print_legacy_tlb("L1 Data TLB (2M/4M):", false, eax >> 24,
 			  (eax >> 16) & 0xff);
-		print_tlb("L1 Instruction TLB (2M/4M):", do_assoc,
+		print_legacy_tlb("L1 Instruction TLB (2M/4M):", false,
 			  (eax >> 8) & 0xff, eax & 0xff);
-		print_tlb("L1 Data TLB (4K):", do_assoc, ebx >> 24,
+		print_legacy_tlb("L1 Data TLB (4K):", false, ebx >> 24,
 			  (ebx >> 16) & 0xff);
-		print_tlb("L1 Instruction TLB (4K):", do_assoc,
+		print_legacy_tlb("L1 Instruction TLB (4K):", false,
 			  (ebx >> 8) & 0xff, ebx & 0xff);
 
-		print_cache("L1 Data cache", ecx >> 24, do_assoc,
+		print_legacy_cache("L1 Data cache", ecx >> 24, false,
 			    (ecx >> 16) & 0xff, (ecx >> 8) & 0xff, ecx & 0xff);
-		print_cache("L1 Instruction cache", edx >> 24, do_assoc,
+		print_legacy_cache("L1 Instruction cache", edx >> 24, false,
 			    (edx >> 16) & 0xff, (edx >> 8) & 0xff, edx & 0xff);
 	}
 
 	if (have_1g) {
-		print_tlb("L2 Data TLB (1G):", do_l2assoc, tlb1g_ebx >> 28,
+		print_legacy_tlb("L2 Data TLB (1G):", true, tlb1g_ebx >> 28,
 			  (tlb1g_ebx >> 16) & 0xfff);
-		print_tlb("L2 Instruction TLB (1G):", do_l2assoc,
+		print_legacy_tlb("L2 Instruction TLB (1G):", true,
 			  (tlb1g_ebx >> 12) & 0xf, tlb1g_ebx & 0xfff);
 	}
 
@@ -156,23 +155,23 @@ void decode_amd_cacheinfo(struct cpudata *cpu)
 				shift = 5;
 		}
 
-		print_tlb("L2 Data TLB (2M/4M):", do_l2assoc, eax >> 28,
+		print_legacy_tlb("L2 Data TLB (2M/4M):", true, eax >> 28,
 			  ((eax >> 16) & 0xfff) << shift);
-		print_tlb("L2 Instruction TLB (2M/4M):", do_l2assoc,
+		print_legacy_tlb("L2 Instruction TLB (2M/4M):", true,
 			  (eax >> 12) & 0xf, (eax & 0xfff) << shift);
-		print_tlb("L2 Data TLB (4K):", do_l2assoc, ebx >> 28,
+		print_legacy_tlb("L2 Data TLB (4K):", true, ebx >> 28,
 			  ((ebx >> 16) & 0xfff) << shift);
-		print_tlb("L2 Instruction TLB (4K):", do_l2assoc,
+		print_legacy_tlb("L2 Instruction TLB (4K):", true,
 			  (ebx >> 12) & 0xf, (ebx & 0xfff) << shift);
 
-		print_cache("L2 cache", ecx >> 16, do_l2assoc,
+		print_legacy_cache("L2 cache", ecx >> 16, true,
 			    (ecx >> 12) & 0x0f, (ecx >> 8) & 0x0f, ecx & 0xff);
 		if (family(cpu) >= 0x10) {
 			if (!(edx >> 18))
 				printf("L3 (shared) cache:\n\tnone/disabled\n");
 			else
-				print_cache("L3 (shared) cache", (edx >> 18) * 512,
-					    do_l2assoc, (edx >> 12) & 0x0f,
+				print_legacy_cache("L3 (shared) cache", (edx >> 18) * 512,
+					    true, (edx >> 12) & 0x0f,
 					    (edx >> 8) & 0x0f, edx & 0xff);
 		}
 	}
