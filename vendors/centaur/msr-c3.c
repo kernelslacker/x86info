@@ -9,6 +9,9 @@
 
 void dump_C3_MSR (struct cpudata *cpu)
 {
+	if (cpu->emodel != 0)
+		return;
+
 	printf("FCR: ");
 	dumpmsr(cpu->number, 0x1107, 32, true);
 
