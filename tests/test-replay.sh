@@ -62,3 +62,12 @@ for mode in --capture --json; do
 	fi
 	grep -q '^stdout:' "$tmp/err"
 done
+
+# Debug diagnostics must leave machine-readable stdout intact.
+debug_fixture=$dir/dumps/intel/intel-cedarview-d2500.dump
+for mode in --json --capture; do
+	X86INFO_CPUID_DUMP=$debug_fixture "$bin" "$mode" > "$tmp/plain"
+	X86INFO_CPUID_DUMP=$debug_fixture "$bin" "$mode" --debug > "$tmp/debug" 2> "$tmp/err"
+	cmp "$tmp/plain" "$tmp/debug"
+	grep -qx 'Hyper-Threading is disabled' "$tmp/err"
+done

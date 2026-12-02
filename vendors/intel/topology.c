@@ -46,7 +46,7 @@ void get_intel_topology(struct cpudata *cpu)
 	cpu->num_siblings = logical / cpu->x86_max_cores;
 
 	if (opts.debug && cpu->num_siblings == 1)
-		printf("Hyper-Threading is disabled\n");
+		fprintf(stderr, "Hyper-Threading is disabled\n");
 
 	index_msb = get_count_order(cpu->num_siblings);
 
@@ -57,10 +57,10 @@ void get_intel_topology(struct cpudata *cpu)
 
 	if (opts.debug) {
 		if ((cpu->x86_max_cores * cpu->num_siblings) > 1) {
-			printf("%s:\n", __func__);
-			printf("\tSiblings: %u\n", cpu->num_siblings);
-			printf("\tPhysical Processor ID: %u\n", cpu->phys_proc_id);
-			printf("\tProcessor Core ID: %u\n", cpu->cpu_core_id);
+			fprintf(stderr, "%s:\n", __func__);
+			fprintf(stderr, "\tSiblings: %u\n", cpu->num_siblings);
+			fprintf(stderr, "\tPhysical Processor ID: %u\n", cpu->phys_proc_id);
+			fprintf(stderr, "\tProcessor Core ID: %u\n", cpu->cpu_core_id);
 		}
 	}
 }
