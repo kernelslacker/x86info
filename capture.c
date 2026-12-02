@@ -15,7 +15,7 @@ struct msr_record {
 };
 
 static struct msr_record *records;
-static unsigned int nr_records;
+static size_t nr_records;
 static bool paused;
 
 /* The APERF/MPERF reads behind the MHz figure are not replayable. */
@@ -26,20 +26,14 @@ void capture_msr_pause(bool pause)
 
 void capture_msr_note(unsigned int cpu, unsigned int idx, unsigned long long val)
 {
-	struct msr_record *tmp;
-	unsigned int i;
+	size_t i;
 
 	if (!opts.capture || paused)
 		return;
 	for (i = 0; i < nr_records; i++)
 		if (records[i].cpu == cpu && records[i].idx == idx)
 			return;
-	tmp = realloc(records, (nr_records + 1) * sizeof(*records));
-	if (!tmp) {
-		perror("realloc");
-		exit(EXIT_FAILURE);
-	}
-	records = tmp;
+	records = xrealloc(records, nr_records + 1, sizeof(*records));
 	records[nr_records++] = (struct msr_record){ cpu, idx, val };
 }
 
@@ -50,7 +44,7 @@ bool capture_msr_any(void)
 
 void capture_msr_emit(unsigned int cpu)
 {
-	unsigned int i;
+	size_t i;
 
 	for (i = 0; i < nr_records; i++)
 		if (records[i].cpu == cpu)

@@ -209,6 +209,7 @@ int native_cpuid(unsigned int cpunr, unsigned long long idx,
 	unsigned int *eax, unsigned int *ebx,
 	unsigned int *ecx, unsigned int *edx);
 
+void *xrealloc(void *ptr, size_t count, size_t size);
 void parse_command_line(int argc, char **argv);
 unsigned int *parse_cpu_list(const char *s, unsigned int *count);
 unsigned int *read_cpu_list_file(const char *path, unsigned int *count);

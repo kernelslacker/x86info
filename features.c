@@ -15,19 +15,17 @@ static struct flag_list *collector;
 static void flag_list_add(struct flag_list *list, const char *name)
 {
 	size_t i;
-	char **names;
 	char *copy;
 
 	for (i = 0; i < list->count; i++)
 		if (!strcmp(list->names[i], name))
 			return;
-	names = realloc(list->names, (list->count + 1) * sizeof(*names));
+	list->names = xrealloc(list->names, list->count + 1, sizeof(*list->names));
 	copy = strdup(name);
-	if (!names || !copy) {
-		perror("malloc");
+	if (!copy) {
+		perror("strdup");
 		exit(EXIT_FAILURE);
 	}
-	list->names = names;
 	list->names[list->count++] = copy;
 }
 

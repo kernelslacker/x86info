@@ -27,12 +27,12 @@
 struct replay_entry {
 	int cpu;
 	unsigned int leaf, sub;
-	unsigned int seq;
+	size_t seq;
 	unsigned int regs[4];
 };
 
 static struct replay_entry *entries;
-static unsigned int nr_entries;
+static size_t nr_entries;
 
 struct replay_mhz {
 	int cpu;
@@ -40,7 +40,7 @@ struct replay_mhz {
 };
 
 static struct replay_mhz *rates;
-static unsigned int nr_rates;
+static size_t nr_rates;
 
 struct replay_msr {
 	int cpu;
@@ -49,7 +49,7 @@ struct replay_msr {
 };
 
 static struct replay_msr *msrs;
-static unsigned int nr_msrs;
+static size_t nr_msrs;
 static bool replay_root;
 
 static struct {
@@ -62,19 +62,13 @@ static unsigned int nr_cpu_ids;
 
 static void replay_add_cpu(unsigned int cpu)
 {
-	unsigned int *tmp;
 	unsigned int i;
 
 	for (i = 0; i < nr_cpu_ids; i++)
 		if (cpu_ids[i] == cpu)
 			return;
 
-	tmp = realloc(cpu_ids, (nr_cpu_ids + 1) * sizeof(*cpu_ids));
-	if (!tmp) {
-		perror("realloc");
-		exit(EXIT_FAILURE);
-	}
-	cpu_ids = tmp;
+	cpu_ids = xrealloc(cpu_ids, nr_cpu_ids + 1, sizeof(*cpu_ids));
 	cpu_ids[nr_cpu_ids++] = cpu;
 }
 
@@ -95,13 +89,13 @@ static int entry_cmp(const void *a, const void *b)
 }
 
 /* First entry not ordered before (leaf, sub, cpu). */
-static unsigned int entry_lower_bound(unsigned int leaf, unsigned int sub, int cpu)
+static size_t entry_lower_bound(unsigned int leaf, unsigned int sub, int cpu)
 {
 	struct replay_entry key = { .cpu = cpu, .leaf = leaf, .sub = sub };
-	unsigned int lo = 0, hi = nr_entries;
+	size_t lo = 0, hi = nr_entries;
 
 	while (lo < hi) {
-		unsigned int mid = lo + (hi - lo) / 2;
+		size_t mid = lo + (hi - lo) / 2;
 
 		if (entry_cmp(&entries[mid], &key) < 0)
 			lo = mid + 1;
@@ -202,7 +196,6 @@ static void replay_load(void)
 
 	while (fgets(line, sizeof(line), f)) {
 		struct replay_entry e = { .cpu = current };
-		struct replay_entry *tmp;
 		struct replay_msr msr = { .cpu = current };
 		unsigned int cpu, mhz;
 		unsigned long long version;
@@ -234,28 +227,14 @@ static void replay_load(void)
 		if (consume(&p, "MSR 0x") && parse_uint(&p, 16, UINT_MAX, &msr.idx) &&
 		    consume(&p, ": 0x") && parse_number(&p, 16, ULLONG_MAX, &msr.val) &&
 		    at_end(p)) {
-			struct replay_msr *m;
-
-			m = realloc(msrs, (nr_msrs + 1) * sizeof(*msrs));
-			if (!m) {
-				perror("realloc");
-				exit(EXIT_FAILURE);
-			}
-			msrs = m;
+			msrs = xrealloc(msrs, nr_msrs + 1, sizeof(*msrs));
 			msrs[nr_msrs++] = msr;
 			continue;
 		}
 
 		p = line;
 		if (consume(&p, "MHz:") && parse_uint(&p, 10, UINT_MAX, &mhz) && at_end(p)) {
-			struct replay_mhz *r;
-
-			r = realloc(rates, (nr_rates + 1) * sizeof(*rates));
-			if (!r) {
-				perror("realloc");
-				exit(EXIT_FAILURE);
-			}
-			rates = r;
+			rates = xrealloc(rates, nr_rates + 1, sizeof(*rates));
 			rates[nr_rates].cpu = current;
 			rates[nr_rates++].mhz = mhz;
 			continue;
@@ -278,12 +257,7 @@ static void replay_load(void)
 			exit(EXIT_FAILURE);
 		}
 
-		tmp = realloc(entries, (nr_entries + 1) * sizeof(*entries));
-		if (!tmp) {
-			perror("realloc");
-			exit(EXIT_FAILURE);
-		}
-		entries = tmp;
+		entries = xrealloc(entries, nr_entries + 1, sizeof(*entries));
 		e.seq = nr_entries;
 		entries[nr_entries++] = e;
 	}
@@ -303,7 +277,7 @@ static bool replay_read_msr(unsigned int cpu, unsigned int idx,
 			    unsigned long long *val)
 {
 	const struct replay_msr *shared = NULL;
-	unsigned int i;
+	size_t i;
 
 	replay_load();
 	for (i = 0; i < nr_msrs; i++) {
@@ -355,7 +329,7 @@ int cpuid(unsigned int CPU_number, unsigned long long idx,
 	unsigned int leaf = (unsigned int)idx;
 	unsigned int sub = (unsigned int)(idx >> 32);
 	unsigned int regs[4] = { 0, 0, 0, 0 };
-	unsigned int i;
+	size_t i;
 
 	replay_load();
 
@@ -408,7 +382,8 @@ int host_can_measure(void)
 
 unsigned int host_recorded_MHz(unsigned int cpu)
 {
-	unsigned int i, mhz = 0;
+	size_t i;
+	unsigned int mhz = 0;
 
 	replay_load();
 	/* A rate in the CPU's own section wins over a shared one. */
