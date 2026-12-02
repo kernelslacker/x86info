@@ -34,6 +34,11 @@ static unsigned int dump(unsigned int leaf, unsigned int sub)
 	put(" ecx = "); hex(c);
 	put(" edx = "); hex(d);
 	put("\n");
+
+	/* Older KVM advertises its feature leaf with a zero maximum. */
+	if (leaf == 0x40000000 && a == 0 &&
+	    b == 0x4b4d564b && c == 0x564b4d56 && d == 0x0000004d)
+		return 0x40000001;
 	return a;
 }
 
