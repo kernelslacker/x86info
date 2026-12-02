@@ -26,6 +26,7 @@ LSMSR_SRC = \
 	lsmsr-opts.c \
 	../cpuid.c \
 	../signature.c \
+	../vendor.c \
 	../cpuid-linux.c \
 	../cpudev-linux.c \
 	../havecpuid.c

@@ -16,11 +16,6 @@ Findings come from reading the code.
 
 ## 🟡 Maintainability
 
-- D3. `cpuid.c:57-86` — The vendor IDs are bare hex words. The Rise case
-  `0x52697365` is "esiR" in little-endian order, so it can never match;
-  `0x65736952` below it is the real one. Fix: sonnet. Add a macro that builds
-  the word from four characters, use it for every case, and drop the dead
-  one. Add a unit test for `vendor_from_cpuid()`.
 - D4. `topology.c:11,41-44` — `LEVEL_TYPE_SMT` is the Intel level number. In
   AMD leaf 0x80000026 level 1 is "Core"; it works only because the logical
   count at that level equals the threads per core. Fix: haiku. Add a comment,
