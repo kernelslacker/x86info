@@ -60,6 +60,11 @@ int main(void)
 	expect(parse(&o, "-c", "-1") == LSMSR_OPT_BAD, "-c -1 accepted");
 	expect(parse(&o, "-c", "3x") == LSMSR_OPT_BAD, "-c 3x accepted");
 	expect(parse(&o, "-V", "") == LSMSR_OPT_BAD, "-V empty accepted");
+	expect(parse(&o, "-V", "-1") == LSMSR_OPT_BAD, "-V -1 accepted");
+	expect(parse(&o, "-V", "5") == LSMSR_OPT_BAD, "-V 5 accepted");
+	expect(parse(&o, "-V", "258") == LSMSR_OPT_BAD, "-V 258 accepted");
+	expect(parse(&o, "-V", "4") == LSMSR_OPT_OK && o.verbosity == 4,
+	       "-V 4 not parsed");
 	expect(parse(&o, "-f", "99999999999") == LSMSR_OPT_BAD,
 	       "out of range -f accepted");
 

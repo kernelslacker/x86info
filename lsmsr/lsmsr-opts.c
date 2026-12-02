@@ -77,6 +77,10 @@ int lsmsr_parse_opts(int argc, char **argv, struct lsmsr_opts *o)
 		case 'V':
 			if (parse_int_opt("-V", optarg, 10, &o->verbosity))
 				return LSMSR_OPT_BAD;
+			if (o->verbosity < 0 || o->verbosity > 4) {
+				fprintf(stderr, "-V: invalid value: %s\n", optarg);
+				return LSMSR_OPT_BAD;
+			}
 			break;
 		case 'c':
 			if (parse_int_opt("-c", optarg, 0, &o->cpu))
