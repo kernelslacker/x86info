@@ -32,7 +32,7 @@ static int map_apic_registers(struct apic_map *map, unsigned long long addr)
 
 	fd = open("/dev/mem", O_RDONLY);
 	if (fd == -1) {
-		printf("APIC registers: cannot open /dev/mem: %s\n", strerror(errno));
+		fprintf(stderr, "APIC registers: cannot open /dev/mem: %s\n", strerror(errno));
 		return -1;
 	}
 
@@ -40,7 +40,7 @@ static int map_apic_registers(struct apic_map *map, unsigned long long addr)
 	map->base = mmap(NULL, map->size, PROT_READ, MAP_SHARED, fd,
 			 (off_t)addr);
 	if (map->base == MAP_FAILED) {
-		printf("APIC registers: cannot map /dev/mem: %s\n", strerror(errno));
+		fprintf(stderr, "APIC registers: cannot map /dev/mem: %s\n", strerror(errno));
 		close(fd);
 		return -1;
 	}
@@ -124,7 +124,7 @@ void dump_apics(const struct cpudata *cpu)
 		return;
 
 	if (!read_msr(cpu->number, IA32_APIC_BASE_MSR, &base)) {
-		printf("APIC registers: can't read APIC_BASE\n");
+		fprintf(stderr, "APIC registers: can't read APIC_BASE\n");
 		return;
 	}
 

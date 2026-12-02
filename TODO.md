@@ -33,7 +33,5 @@ Findings come from reading the code.
 
 ## 🟢 Minor
 
-- G5. `apic.c:35,43` — Errors go to stdout, while `mptable.c:406` uses stderr.
-  Pick one.
 - G6. `cpudev-linux.c:53` — The "Try 'modprobe cpuid'" hint also prints when a
   CPU went offline after the scan.
