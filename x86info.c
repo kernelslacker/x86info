@@ -448,21 +448,28 @@ static int capture_cpus(struct cpudata *cpus, unsigned int n)
 	if (fflush(stdout) || ferror(stdout))
 		return -1;
 	saved = dup(STDOUT_FILENO);
-	null = open("/dev/null", O_WRONLY);
-	if (saved < 0 || null < 0 || dup2(null, STDOUT_FILENO) < 0) {
+	if (saved < 0) {
 		perror("cannot silence the diagnostics");
-		exit(EXIT_FAILURE);
+		return -1;
 	}
+	null = open("/dev/null", O_WRONLY);
+	if (null < 0 || dup2(null, STDOUT_FILENO) < 0) {
+		perror("cannot silence the diagnostics");
+		if (null >= 0)
+			close(null);
+		close(saved);
+		return -1;
+	}
+	close(null);
 	for (i = 0; i < n; i++)
 		status |= display_detailed_info(&cpus[i], 1, NULL);
 	if (fflush(stdout) || ferror(stdout))
-		return -1;
+		status = -1;
 	if (dup2(saved, STDOUT_FILENO) < 0) {
 		perror("cannot restore stdout");
-		return -1;
+		status = -1;
 	}
 	close(saved);
-	close(null);
 	if (status)
 		return status;
 
