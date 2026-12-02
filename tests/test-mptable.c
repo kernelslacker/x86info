@@ -93,6 +93,13 @@ int main(void)
 	ret = scan(&ncpu);
 	check("valid table", ret, ncpu, 1, 2);
 
+	image[FPS_ADDR + 4] = 0;
+	image[FPS_ADDR + 5] = 0;
+	image[FPS_ADDR + 11] = 5;
+	fix_checksum(image + FPS_ADDR, 16, 10);
+	ret = scan(&ncpu);
+	check("default configuration", ret, ncpu, 1, 2);
+
 	build("NOPE", 44, 1, entries, 20);
 	ret = scan(&ncpu);
 	check("bad signature", ret, ncpu, 0, 0);

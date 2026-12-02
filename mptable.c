@@ -384,6 +384,14 @@ int mptable_scan_fd(int fd, int quiet, int *ncpu)
 	if (!mpfps.mpfb1)
 		ret = mp_config_table_header(&mp, mpfps.pap) == SMP_YES;
 
+	if (mpfps.mpfb1 >= 1 && mpfps.mpfb1 <= 7) {
+		if (!quiet)
+			printf("MP Table: default configuration %u (2 processors)\n",
+			       mpfps.mpfb1);
+		*ncpu = 2;
+		return 1;
+	}
+
 	*ncpu = ret ? mp.ncpu : 0;
 	return ret;
 }

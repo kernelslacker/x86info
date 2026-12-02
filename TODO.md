@@ -49,13 +49,6 @@ use the existing fixtures unless an item specifies a synthetic input.
   inventory. Distinguish unreadable sysfs from unrepresentable IDs. Report
   omitted IDs and partial coverage, or support them dynamically. **Sonnet**
 
-- A20. `mptable.c:384` — A valid MP floating pointer specifying a standard
-  default configuration produces the same result as finding no table.
-  Configurations 1 through 7 describe a two-processor system without an
-  explicit configuration table. Recognize the defined types and report the
-  default configuration and CPU count. Add one to the file-backed MP tests.
-  **Sonnet**
-
 ## 🟡 Features
 
 - B4. `json.c:77` — JSON exposes only deterministic caches. The Katmai
