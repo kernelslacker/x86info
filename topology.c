@@ -8,6 +8,10 @@
 #include <x86info.h>
 #include <intel.h>
 
+/*
+ * Level type 1 is SMT in Intel's 0x1F/0xB and Core in AMD's 0x80000026. Both
+ * count the logical CPUs that share one core, so the same decoding serves.
+ */
 #define LEVEL_TYPE_SMT	1
 
 /* Mask of the low 'bits' bits, safe for bits >= 32. */

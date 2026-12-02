@@ -16,10 +16,6 @@ Findings come from reading the code.
 
 ## 🟡 Maintainability
 
-- D4. `topology.c:11,41-44` — `LEVEL_TYPE_SMT` is the Intel level number. In
-  AMD leaf 0x80000026 level 1 is "Core"; it works only because the logical
-  count at that level equals the threads per core. Fix: haiku. Add a comment,
-  or split the constants per vendor.
 - D5. `vendors/intel/cachesize.c:455-508` — `read_descriptors()` runs for
   every CPU in `identify_intel()` (through `size_intel_caches()`) and again in
   `show_intel_caches()`. Intel prints cache sizes in KB or MB, AMD
