@@ -15,13 +15,6 @@ use the existing fixtures unless an item specifies a synthetic input.
 
 ## 🟡 Performance
 
-- C2. `cache.c:150` — The cache-sharing summary scans all existing groups
-  to place each CPU, then scans every CPU again to print each group. With
-  one private last-level cache per CPU both passes scale quadratically.
-  Group once by level, shift and shifted APIC ID, retaining member indices
-  and first-seen output order. Check private and mixed-level fixtures.
-  **Sonnet**
-
 ## 🟡 Maintainability
 
 ## 🟡 Clean-ups / Style

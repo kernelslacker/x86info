@@ -65,6 +65,7 @@ struct llc {
 	unsigned int shift;	/* APIC ID bits below the sharing domain */
 	unsigned long long kb;
 	unsigned int id;	/* x2APIC ID, or the best the CPU reports */
+	unsigned int index;
 };
 
 /* Find the last-level data/unified cache and the APIC ID of this CPU. */
@@ -103,24 +104,40 @@ static int get_llc(const struct cpudata *cpu, struct llc *llc)
 	return 1;
 }
 
-static int same_llc(const struct llc *a, const struct llc *b)
+static int compare_llc(const void *left, const void *right)
+{
+	const struct llc *a = left, *b = right;
+	unsigned int a_domain, b_domain;
+
+	if (a->level != b->level)
+		return a->level < b->level ? -1 : 1;
+	if (a->shift != b->shift)
+		return a->shift < b->shift ? -1 : 1;
+	a_domain = a->id >> a->shift;
+	b_domain = b->id >> b->shift;
+	if (a_domain != b_domain)
+		return a_domain < b_domain ? -1 : 1;
+	return (a->index > b->index) - (a->index < b->index);
+}
+
+static bool same_llc(const struct llc *a, const struct llc *b)
 {
 	return a->level == b->level && a->shift == b->shift &&
 	       (a->id >> a->shift) == (b->id >> b->shift);
 }
 
 /* Print "0-3,8" style ranges for the CPUs in cpus[] selected by idx[]. */
-static void print_cpu_ranges(const struct cpudata *cpus, const unsigned int *idx,
+static void print_cpu_ranges(const struct cpudata *cpus, const struct llc *members,
 			     unsigned int count)
 {
 	unsigned int i = 0;
 
 	while (i < count) {
-		unsigned int first = cpus[idx[i]].number, last = first;
+		unsigned int first = cpus[members[i].index].number, last = first;
 
-		while (i + 1 < count && cpus[idx[i + 1]].number == last + 1)
-			last = cpus[idx[++i]].number;
-		printf("%s%u", first != cpus[idx[0]].number ? "," : "", first);
+		while (i + 1 < count && cpus[members[i + 1].index].number == last + 1)
+			last = cpus[members[++i].index].number;
+		printf("%s%u", first != cpus[members[0].index].number ? "," : "", first);
 		if (last != first)
 			printf("-%u", last);
 		i++;
@@ -130,58 +147,56 @@ static void print_cpu_ranges(const struct cpudata *cpus, const unsigned int *idx
 /* List which CPUs share each last-level cache instance. */
 void show_cache_sharing(const struct cpudata *cpus, unsigned int n)
 {
-	struct llc *info;
-	unsigned int *group, *idx;
-	unsigned int i, j, groups = 0;
+	struct llc *info = malloc(n * sizeof(*info));
+	struct {
+		unsigned int start, count;
+	} *group = calloc(n, sizeof(*group));
+	unsigned int i, end, used = 0, groups = 0;
 	bool mixed_levels = false;
 
-	info = calloc(n, sizeof(*info));
-	group = malloc(n * sizeof(*group));
-	idx = malloc(n * sizeof(*idx));
-	if (!info || !group || !idx) {
+	if (!info || !group) {
 		perror("malloc");
 		exit(EXIT_FAILURE);
 	}
 
-	/* group[] holds, for each group, the index of its first CPU. */
 	for (i = 0; i < n; i++) {
-		if (!get_llc(&cpus[i], &info[i]))
-			continue;
-		for (j = 0; j < groups; j++)
-			if (same_llc(&info[group[j]], &info[i]))
-				break;
-		if (j == groups)
-			group[groups++] = i;
+		if (get_llc(&cpus[i], &info[used]))
+			info[used++].index = i;
+	}
+	qsort(info, used, sizeof(*info), compare_llc);
+
+	for (i = 0; i < used; i = end) {
+		for (end = i + 1; end < used && same_llc(&info[i], &info[end]); end++)
+			;
+		group[info[i].index].start = i;
+		group[info[i].index].count = end - i;
+		mixed_levels |= info[i].level != info[0].level;
+		groups++;
 	}
 
 	if (groups) {
-		for (j = 1; j < groups; j++)
-			if (info[group[j]].level != info[group[0]].level)
-				mixed_levels = true;
 		printf("%s: ", opts.nr_cpu_list ? "Selected CPUs' last-level cache" :
 		       "Last-level cache");
 		if (!mixed_levels)
-			printf("L%u, ", info[group[0]].level);
+			printf("L%u, ", info[0].level);
 		printf("%u instance%s\n", groups, groups == 1 ? "" : "s");
-		for (j = 0; j < groups; j++) {
-			unsigned int count = 0;
+		for (i = 0; i < n; i++) {
+			const struct llc *members = &info[group[i].start];
 			char size[24];
 
-			for (i = 0; i < n; i++)
-				if (same_llc(&info[group[j]], &info[i]))
-					idx[count++] = i;
+			if (!group[i].count)
+				continue;
 			printf("\t");
 			if (mixed_levels)
-				printf("L%u ", info[group[j]].level);
+				printf("L%u ", members->level);
 			printf("%s shared by CPUs ",
-			       format_cache_size(info[group[j]].kb, size,
-						 sizeof(size)));
-			print_cpu_ranges(cpus, idx, count);
+			       format_cache_size(members->kb, size, sizeof(size)));
+			print_cpu_ranges(cpus, members, group[i].count);
 			printf("\n");
 		}
+
 		printf("\n");
 	}
 	free(info);
 	free(group);
-	free(idx);
 }
