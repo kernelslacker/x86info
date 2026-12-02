@@ -59,3 +59,9 @@ run --addr
 grep -qx 'Found 2 CPUs of 2 kinds\.' "$tmp/out"
 grep -qx 'Address sizes : 48 bits physical, 48 bits virtual' "$tmp/out"
 grep -qx 'Address sizes : 40 bits physical, 48 bits virtual' "$tmp/out"
+
+# Machine-check banks belong to each CPU, including identical CPU models.
+sed '/^Microcode:/d' "$dir/dumps/amd/amd-replay-msr-scopes.dump" > "$tmp/pair.dump"
+run --show-machine-check
+test "$(grep -c '^MC0CTL:' "$tmp/out")" -eq 2
+grep -qx 'CPU #4:' "$tmp/out"

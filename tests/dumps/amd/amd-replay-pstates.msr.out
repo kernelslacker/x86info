@@ -1,5 +1,5 @@
-Found 7 CPUs of 7 kinds.
-CPU #0 (1 in this group):
+Found 7 CPUs.
+CPU #0:
 Extended Family: 10 Extended Model: 10 Family: 15 Model: 160 Stepping: 2
 CPU Model (x86info's best guess): AMD Zen3/Zen3+/Zen4 Series Processor (Bergamo/Siena)
 
@@ -10,7 +10,8 @@ Available features:
 
 Pstate-P0:  4500MHz (current)
 
-CPU #1 (1 in this group):
+--------------------------------------------------------------------------
+CPU #1:
 Extended Family: 11 Extended Model: 4 Family: 15 Model: 68 Stepping: 0
 CPU Model (x86info's best guess): AMD Zen5/Zen6 Series Processor (Granite Ridge)
 
@@ -22,7 +23,8 @@ Available features:
 Pstate-P0:  4280MHz (current)
 Pstate-P1:  0MHz
 
-CPU #2 (1 in this group):
+--------------------------------------------------------------------------
+CPU #2:
 Extended Family: 3 Extended Model: 0 Family: 15 Model: 1 Stepping: 0
 CPU Model (x86info's best guess): AMD A/E2-Series Processor (LN1-B0)
 
@@ -34,7 +36,8 @@ Available features:
 Pstate-P0:  1000MHz (current)
 Pstate-P1:  800MHz
 
-CPU #3 (1 in this group):
+--------------------------------------------------------------------------
+CPU #3:
 Extended Family: 5 Extended Model: 0 Family: 15 Model: 2 Stepping: 0
 CPU Model (x86info's best guess): AMD C/E/G-Series Processor (ON-C0)
 
@@ -45,7 +48,8 @@ Available features:
 
 Pstate-P0:  unavailable (current)
 
-CPU #4 (1 in this group):
+--------------------------------------------------------------------------
+CPU #4:
 Family: 6 Model: 8 Stepping: 1
 CPU Model (x86info's best guess): Mobile Duron (Thoroughbred) [B0]
 
@@ -71,7 +75,8 @@ Current VID: 1.025V
 Current FSB multiplier code: 7.0x
 Voltage ID codes: Maximum=0.975V Startup=1.000V Currently=1.025V
 Frequency ID codes: Maximum=7.5x Startup=5.5x Currently=7.0x
-CPU #5 (1 in this group):
+--------------------------------------------------------------------------
+CPU #5:
 Extended Family: 0 Extended Model: 6 Family: 15 Model: 107 Stepping: 2
 CPU Model (x86info's best guess): Athlon 64 X2 Dual-Core (BH-G2)
 
@@ -89,7 +94,8 @@ MSR: 0xc0010042=0x003f202100070405 : 00000000 00111111 00100000 00100001
 
 Voltage ID codes: Maximum=0.3750V Startup=0.7625V Currently=0.7500V
 Frequency ID codes: Maximum=7.5x Startup=6x Currently=6.5x
-CPU #6 (1 in this group):
+--------------------------------------------------------------------------
+CPU #6:
 Family: 5 Model: 6 Stepping: 0
 CPU Model (x86info's best guess): K6 (0.30 um)
 
@@ -101,3 +107,5 @@ PowerNOW! Technology information
 Available features:
 	Frequency ID control
 	Voltage ID control
+
+--------------------------------------------------------------------------

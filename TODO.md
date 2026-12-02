@@ -5,13 +5,6 @@ use the existing fixtures unless an item specifies a synthetic input.
 
 ## 🔴 Correctness
 
-- A6. `x86info.c:148` — Grouping identical CPU models hides machine-check
-  state on other CPUs. Run `--show-machine-check` on
-  `amd-replay-msr-scopes.dump`. It shows only CPU 0's MC0CTL value of 1.
-  Adding `--all-cpus` reveals CPU 4's value of 2. Read and label each CPU's
-  banks even when the identification header is shared. Cover a status bit
-  set only on the second CPU. **Sonnet**
-
 - A7. `machine_check.c:23` — The AMD path recognizes the SMCA feature but
   reads banks using the legacy 0x400 base and four-MSR stride. With SMCA
   advertised and a recorded status at 0xc0002001, bank 0 prints a failed

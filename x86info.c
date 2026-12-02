@@ -336,6 +336,7 @@ static int display_cpus(struct cpudata *cpus, unsigned int n, bool partial)
 	int display_one_cpu;
 	int nrSMPCPUs;
 	int status = 0;
+	bool per_cpu = opts.all_cpus || (n > 1 && opts.show_machine_check);
 
 	leader = malloc(n * sizeof(*leader));
 	group_size = malloc(n * sizeof(*group_size));
@@ -343,17 +344,23 @@ static int display_cpus(struct cpudata *cpus, unsigned int n, bool partial)
 		perror("malloc");
 		exit(EXIT_FAILURE);
 	}
-	if (opts.show_feature_flags && !opts.all_cpus) {
+	if (opts.show_feature_flags && !per_cpu) {
 		features = calloc(n, sizeof(*features));
 		if (!features) {
 			perror("calloc");
 			exit(EXIT_FAILURE);
 		}
 	}
-	nr_groups = find_groups(cpus, n, leader, group_size, features);
+	if (per_cpu) {
+		for (i = 0; i < n; i++)
+			leader[i] = i;
+		nr_groups = n;
+	} else {
+		nr_groups = find_groups(cpus, n, leader, group_size, features);
+	}
 	if (opts.show_MHz)
 		estimate_MHz_cpus(cpus, n, leader);
-	display_one_cpu = nr_groups == 1 && !opts.all_cpus;
+	display_one_cpu = nr_groups == 1 && !per_cpu;
 
 	if (opts.show_mptable && is_root())
 		display_mptable();
@@ -376,7 +383,7 @@ static int display_cpus(struct cpudata *cpus, unsigned int n, bool partial)
 		}
 
 		status = display_detailed_info(&cpus[0], 1, features);
-	} else if (!opts.all_cpus) {
+	} else if (!per_cpu) {
 		int common = groups_share_header(cpus, n);
 
 		printf("Found %u CPUs of %u kinds.\n", n, nr_groups);
