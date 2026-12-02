@@ -3,6 +3,7 @@
  */
 #include <stdio.h>
 #include <stdlib.h>
+#include <unistd.h>
 #include <x86info.h>
 
 static int fail;
@@ -39,6 +40,50 @@ static void check(const char *list, const unsigned int *want, unsigned int n)
 	free(ids);
 }
 
+/* Write text to a new temporary file; returns its name, or NULL. */
+static char *write_temp(const char *text)
+{
+	static char path[] = "/tmp/x86info-cpulist-XXXXXX";
+	int fd = mkstemp(path);
+	FILE *f = fd >= 0 ? fdopen(fd, "w") : NULL;
+
+	if (!f)
+		return NULL;
+	fputs(text, f);
+	fclose(f);
+	return path;
+}
+
+/* A list longer than any plausible line buffer must be read whole. */
+static void check_file(void)
+{
+	static char text[32768];
+	unsigned int count = 0, i, *ids;
+	size_t len = 0;
+	char *path;
+
+	for (i = 0; i < MAX_CPUS; i += 2)
+		len += snprintf(text + len, sizeof(text) - len, "%s%u",
+				i ? "," : "", i);
+	text[len++] = '\n';
+	text[len] = '\0';
+
+	path = write_temp(text);
+	ids = path ? read_cpu_list_file(path, &count) : NULL;
+	if (path)
+		unlink(path);
+	if (!ids || count != MAX_CPUS / 2 || ids[count - 1] != MAX_CPUS - 2) {
+		fprintf(stderr, "long list file: got %u ids\n", ids ? count : 0);
+		fail = 1;
+	}
+	free(ids);
+
+	if (read_cpu_list_file("/nonexistent/x86info-online", &count)) {
+		fprintf(stderr, "missing file was accepted\n");
+		fail = 1;
+	}
+}
+
 int main(void)
 {
 	static const unsigned int one[] = { 0 };
@@ -67,6 +112,8 @@ int main(void)
 	check("8192", NULL, 0);
 	check("0-8192", NULL, 0);
 	check("0-8191,0", NULL, 0);
+
+	check_file();
 
 	return fail;
 }

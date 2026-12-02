@@ -4,6 +4,7 @@
  *  Parsing of kernel CPU lists.
  */
 
+#include <stdio.h>
 #include <stdlib.h>
 #include <x86info.h>
 
@@ -62,4 +63,22 @@ unsigned int *parse_cpu_list(const char *s, unsigned int *count)
 bad:
 	free(ids);
 	return NULL;
+}
+
+/* Parse the cpu list held in the file at path, such as a sysfs "online". */
+unsigned int *read_cpu_list_file(const char *path, unsigned int *count)
+{
+	char *line = NULL;
+	size_t size = 0;
+	unsigned int *ids = NULL;
+	FILE *f = fopen(path, "r");
+
+	if (!f)
+		return NULL;
+	/* A sparse list can be longer than any fixed buffer. */
+	if (getline(&line, &size, f) > 0)
+		ids = parse_cpu_list(line, count);
+	free(line);
+	fclose(f);
+	return ids;
 }

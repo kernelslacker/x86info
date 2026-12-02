@@ -203,6 +203,7 @@ int native_cpuid(unsigned int cpunr, unsigned long long idx,
 
 void parse_command_line(int argc, char **argv);
 unsigned int *parse_cpu_list(const char *s, unsigned int *count);
+unsigned int *read_cpu_list_file(const char *path, unsigned int *count);
 
 int get_cpu_info_basics(struct cpudata *cpu);
 void identify(struct cpudata *cpu);

@@ -22,18 +22,8 @@ static unsigned int *get_online_cpus(unsigned int *count)
 #ifdef CPUID_REPLAY
 	return replay_cpu_ids(count);
 #else
-	char *buf = NULL;
-	size_t buflen = 0;
-	unsigned int *ids = NULL;
-	FILE *f = fopen("/sys/devices/system/cpu/online", "r");
+	unsigned int *ids = read_cpu_list_file("/sys/devices/system/cpu/online", count);
 
-	/* A sparse list can be longer than any fixed buffer. */
-	if (f) {
-		if (getline(&buf, &buflen, f) > 0)
-			ids = parse_cpu_list(buf, count);
-		free(buf);
-		fclose(f);
-	}
 	if (!ids) {
 		long n = sysconf(_SC_NPROCESSORS_ONLN);
 		long i;
