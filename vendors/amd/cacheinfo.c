@@ -80,6 +80,26 @@ static void print_cache(const char *label, unsigned int size_kb,
 	       lines_per_tag, line_size);
 }
 
+static void show_deterministic_caches(const struct cpudata *cpu)
+{
+	static const char * const types[] = { "", "data", "instruction", "unified" };
+	struct cache_info caches[MAX_DETERMINISTIC_CACHES];
+	unsigned int n = enum_caches(cpu, caches, ARRAY_SIZE(caches)), i;
+
+	if (n == 0)
+		return;
+	printf("Caches (CPUID 0x8000001D):\n");
+	for (i = 0; i < n; i++) {
+		const struct cache_info *c = &caches[i];
+		const char *type = c->type < ARRAY_SIZE(types) ? types[c->type] : "unknown";
+		char size[24];
+
+		printf("\tL%u %s: %s, %u-way, line size=%u bytes, shared by %u threads\n",
+		       c->level, type, format_cache_size(c->kb, size, sizeof(size)),
+		       c->ways, c->line, c->sharing);
+	}
+}
+
 void decode_amd_cacheinfo(struct cpudata *cpu)
 {
 	unsigned int eax, ebx, ecx, edx;
@@ -157,34 +177,7 @@ void decode_amd_cacheinfo(struct cpudata *cpu)
 		}
 	}
 
-	if (cpu->maxei >= 0x8000001d &&
-	    (family(cpu) >= 0x17 || (cpu->eflags_ecx & AMD_ECX_TOPOEXT))) {
-		static const char * const ctype[] = {
-			"", "data", "instruction", "unified"
-		};
-		unsigned int sub;
-
-		printf("Caches (CPUID 0x8000001D):\n");
-		for (sub = 0; sub < 8; sub++) {
-			unsigned int type, ways, parts, line;
-			unsigned long long sets;
-			char size[24];
-
-			cpuid_count(cpu->number, 0x8000001d, sub, &eax, &ebx, &ecx, &edx);
-			type = eax & 0x1f;
-			if (type == 0 || type >= ARRAY_SIZE(ctype))
-				break;
-			ways = (ebx >> 22) + 1;
-			parts = ((ebx >> 12) & 0x3ff) + 1;
-			line = (ebx & 0xfff) + 1;
-			sets = (unsigned long long)ecx + 1;
-			printf("\tL%u %s: %s, %u-way, line size=%u bytes, shared by %u threads\n",
-			       (eax >> 5) & 7, ctype[type],
-			       format_cache_size(sets * ways * parts * line / 1024,
-						 size, sizeof(size)),
-			       ways, line, ((eax >> 14) & 0xfff) + 1);
-		}
-	}
+	show_deterministic_caches(cpu);
 
 	printf("\n");
 }

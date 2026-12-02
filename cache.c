@@ -70,7 +70,7 @@ struct llc {
 /* Find the last-level data/unified cache and the APIC ID of this CPU. */
 static int get_llc(const struct cpudata *cpu, struct llc *llc)
 {
-	struct cache_info c[32];
+	struct cache_info c[MAX_DETERMINISTIC_CACHES];
 	unsigned int n = enum_caches(cpu, c, ARRAY_SIZE(c)), i;
 	unsigned int share = 0, ebx, edx;
 

@@ -56,7 +56,7 @@ static void get_vendor_string(const struct cpudata *cpu, char *buf)
 
 static void json_caches(const struct cpudata *cpu)
 {
-	struct cache_info c[32];
+	struct cache_info c[MAX_DETERMINISTIC_CACHES];
 	unsigned int n = enum_caches(cpu, c, ARRAY_SIZE(c)), i;
 
 	printf("      \"caches\": [");

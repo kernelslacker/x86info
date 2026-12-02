@@ -166,42 +166,19 @@ static const char *cache_types[32] =
 /* Print the caches CPUID leaf 4 describes. */
 void show_leaf4_caches(struct cpudata *cpu)
 {
-	unsigned int i;
-	unsigned int a, b, c, d;
+	struct cache_info caches[MAX_DETERMINISTIC_CACHES];
+	unsigned int n = enum_caches(cpu, caches, ARRAY_SIZE(caches)), i;
 
-	if (cpu->cpuid_level < 4)
-		return;
+	for (i = 0; i < n; i++) {
+		const struct cache_info *c = &caches[i];
+		const char *type = cache_types[c->type];
+		char size[24];
 
-	for (i = 0; i < 32; i++) {
-		const char *type;
-		unsigned int level;
-		unsigned int associativity;
-		unsigned int partitions;
-		unsigned int line_size;
-		unsigned int sets;
-		unsigned long long size;
-		char size_text[24];
-
-		cpuid_count(cpu->number, 4, i, &a, &b, &c, &d);
-		if ((a & 0x1f) == 0)
-			break;
-
-		type = cache_types[a & 0x1f];
 		if (!type)
 			type = "Unknown Cache Type";
-		level = (a >> 5) & 0x7;
-		associativity = ((b >> 22) & 0x3ff) + 1;
-		partitions = ((b >> 12) & 0x3ff) + 1;
-		line_size = ((b >> 0) & 0xfff) + 1;
-		sets = c + 1;
-
-		size = (unsigned long long)associativity * partitions *
-		       line_size * sets / 1024;
-
 		printf(" L%u %s: %s, %u-way associative, %u byte line size\n",
-		       level, type, format_cache_size(size, size_text,
-						      sizeof(size_text)),
-		       associativity, line_size);
+		       c->level, type, format_cache_size(c->kb, size, sizeof(size)),
+		       c->ways, c->line);
 	}
 }
 
