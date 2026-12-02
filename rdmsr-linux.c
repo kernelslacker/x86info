@@ -30,6 +30,7 @@ bool read_msr(unsigned int cpu, unsigned int idx, unsigned long long *val)
 		return false;
 
 	*val = raw;
+	capture_msr_note(cpu, idx, raw);
 	return true;
 }
 

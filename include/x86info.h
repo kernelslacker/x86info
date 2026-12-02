@@ -231,6 +231,10 @@ void show_header(struct cpudata *cpu);
 void show_info(struct cpudata *cpu, int header);
 
 bool read_msr(unsigned int cpu, unsigned int idx, unsigned long long *val);
+void capture_msr_pause(bool pause);
+void capture_msr_note(unsigned int cpu, unsigned int idx, unsigned long long val);
+bool capture_msr_any(void);
+void capture_msr_emit(unsigned int cpu);
 void binary(unsigned int n, uint64_t value);
 void binary32(uint32_t value);
 void binary64(uint64_t value);
@@ -316,6 +320,7 @@ struct options {
 	unsigned int show_addr_sizes;
 	unsigned int all_cpus;
 	unsigned int json;
+	unsigned int capture;
 	unsigned int debug;
 	unsigned int verbose;
 	unsigned int need_root;

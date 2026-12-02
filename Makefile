@@ -86,14 +86,13 @@ check: $(CHECK_BIN) $(UNIT_TESTS:%=tests/build/test-%)
 # tests/dumps/$(VENDOR)/$(NAME).dump. Check the replay build's output, then
 # create the golden with UPDATE=1 tests/run-tests.sh $(CHECK_BIN).
 RECORD_DUMP = tests/dumps/$(VENDOR)/$(NAME)
+RECORD_OPTS ?=
 record: x86info
 	@test -n "$(VENDOR)" -a -n "$(NAME)" || { echo "usage: make record VENDOR=<vendor> NAME=<dump name>"; exit 1; }
 	@test ! -e $(RECORD_DUMP).dump || { echo "$(RECORD_DUMP).dump exists"; exit 1; }
 	@mkdir -p tests/dumps/$(VENDOR)
-	@./x86info -r --all-cpus > $(RECORD_DUMP).raw || { rm -f $(RECORD_DUMP).raw; exit 1; }
-	@grep -E '^(CPU #[0-9]+:|eax in:)' $(RECORD_DUMP).raw > $(RECORD_DUMP).dump; \
-	 rm -f $(RECORD_DUMP).raw; \
-	 echo "recorded $(RECORD_DUMP).dump: $$(grep -c '^CPU #' $(RECORD_DUMP).dump) CPUs"
+	@./x86info --capture $(RECORD_OPTS) > $(RECORD_DUMP).dump || { rm -f $(RECORD_DUMP).dump; exit 1; }
+	@echo "recorded $(RECORD_DUMP).dump: $$(grep -c '^CPU #' $(RECORD_DUMP).dump) CPUs"
 
 # The unit tests and goldens again, built with ASan and UBSan.
 ASAN_BIN = tests/build-asan/x86info

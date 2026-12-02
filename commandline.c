@@ -17,6 +17,7 @@ enum {
 	OPT_APIC,
 	OPT_BIOS,
 	OPT_BUGS,
+	OPT_CAPTURE,
 	OPT_CONNECTOR,
 	OPT_CPU_LIST,
 	OPT_DEBUG,
@@ -37,6 +38,7 @@ static struct option long_options[] = {
 	{ "bios",               no_argument, NULL, OPT_BIOS },
 	{ "bugs",               no_argument, NULL, OPT_BUGS },
 	{ "cache",              no_argument, NULL, 'c' },
+	{ "capture",            no_argument, NULL, OPT_CAPTURE },
 	{ "connector",          no_argument, NULL, OPT_CONNECTOR },
 	{ "cpu-list",           required_argument, NULL, OPT_CPU_LIST },
 	{ "debug",              no_argument, NULL, OPT_DEBUG },
@@ -69,6 +71,7 @@ static const char *const help_text[] = {
 	[OPT_APIC] = "Dump the local APIC registers (root)",
 	[OPT_BIOS] = "Show BIOS information (root)",
 	[OPT_BUGS] = "Show known CPU bugs",
+	[OPT_CAPTURE] = "Write a replayable CPUID, TSC rate and MSR dump instead of the report",
 	[OPT_CONNECTOR] = "Show the CPU socket or slot type",
 	[OPT_CPU_LIST] = "Query only the specified CPU IDs or ranges (e.g. 0,4-7)",
 	[OPT_DEBUG] = "Show extra debugging output",
@@ -165,6 +168,12 @@ void parse_command_line(int argc, char **argv)
 				break;
 			case OPT_BUGS:  /* --bugs */
 				opts.show_bugs = 1;
+				break;
+			case OPT_CAPTURE:  /* --capture */
+				opts.capture = 1;
+				opts.all_cpus = 1;
+				opts.show_MHz = 1;
+				opts.show_microcode = 1;
 				break;
 			case OPT_CONNECTOR:  /* --connector */
 				opts.show_connector = 1;

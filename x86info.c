@@ -4,6 +4,7 @@
  */
 
 #include <errno.h>
+#include <fcntl.h>
 #include <stdio.h>
 #include <string.h>
 #include <stdlib.h>
@@ -85,6 +86,19 @@ static struct feature_output capture_features(const struct cpudata *cpu)
 	return output;
 }
 
+static void dump_all_cpuid(const struct cpudata *cpu)
+{
+	dump_raw_cpuid(cpu->number, 0, cpu->cpuid_level);
+	if (cpu->hypervisor_max_leaf)
+		dump_raw_cpuid(cpu->number, CPUID_HYPERVISOR_BASE,
+			       cpu->hypervisor_max_leaf);
+	if (cpu->maxei >= 0x80000000)
+		dump_raw_cpuid(cpu->number, 0x80000000, cpu->maxei);
+
+	if (cpu->maxei2 >= 0xC0000000)
+		dump_raw_cpuid(cpu->number, 0xC0000000, cpu->maxei2);
+}
+
 static void display_detailed_info(struct cpudata *cpu, int header,
 				  const struct feature_output *features)
 {
@@ -94,17 +108,8 @@ static void display_detailed_info(struct cpudata *cpu, int header,
 	else if (opts.show_feature_flags)
 		display_feature_details(cpu, stdout);
 
-	if (opts.show_cpuid) {
-		dump_raw_cpuid(cpu->number, 0, cpu->cpuid_level);
-		if (cpu->hypervisor_max_leaf)
-			dump_raw_cpuid(cpu->number, CPUID_HYPERVISOR_BASE,
-				       cpu->hypervisor_max_leaf);
-		if (cpu->maxei >= 0x80000000)
-			dump_raw_cpuid(cpu->number, 0x80000000, cpu->maxei);
-
-		if (cpu->maxei2 >= 0xC0000000)
-			dump_raw_cpuid(cpu->number, 0xC0000000, cpu->maxei2);
-	}
+	if (opts.show_cpuid)
+		dump_all_cpuid(cpu);
 
 	if (opts.show_cacheinfo)
 		show_cache_info(cpu);
@@ -393,6 +398,52 @@ static void display_cpus(struct cpudata *cpus, unsigned int n, bool partial)
 }
 
 /*
+ * Write the replay format the tests read. The selected diagnostics run with
+ * stdout hidden so the MSRs they read get recorded.
+ */
+static void capture_cpus(struct cpudata *cpus, unsigned int n)
+{
+	unsigned int *leader = malloc(n * sizeof(*leader));
+	int saved, null;
+	unsigned int i;
+
+	if (!leader) {
+		perror("malloc");
+		exit(EXIT_FAILURE);
+	}
+	for (i = 0; i < n; i++)
+		leader[i] = i;
+	capture_msr_pause(true);
+	estimate_MHz_cpus(cpus, n, leader);
+	capture_msr_pause(false);
+	free(leader);
+
+	fflush(stdout);
+	saved = dup(STDOUT_FILENO);
+	null = open("/dev/null", O_WRONLY);
+	if (saved < 0 || null < 0 || dup2(null, STDOUT_FILENO) < 0) {
+		perror("cannot silence the diagnostics");
+		exit(EXIT_FAILURE);
+	}
+	for (i = 0; i < n; i++)
+		display_detailed_info(&cpus[i], 1, NULL);
+	fflush(stdout);
+	dup2(saved, STDOUT_FILENO);
+	close(saved);
+	close(null);
+
+	if (capture_msr_any() && is_root())
+		printf("root\n");
+	for (i = 0; i < n; i++) {
+		printf("CPU #%u:\n", cpus[i].number);
+		dump_all_cpuid(&cpus[i]);
+		if (cpus[i].MHz)
+			printf("MHz: %u\n", cpus[i].MHz);
+		capture_msr_emit(cpus[i].number);
+	}
+}
+
+/*
  * One cpuid and one msr descriptor per CPU are cached; the default soft
  * limit of 1024 runs out on large machines and forces slow-path opens.
  */
@@ -415,7 +466,7 @@ int main(int argc, char **argv)
 	raise_nofile_limit();
 	parse_command_line(argc, argv);
 
-	if (!opts.json)
+	if (!opts.json && !opts.capture)
 		printf("x86info " __stringify(VERSION) "\n");
 
 	if ((HaveCPUID()) == 0) {
@@ -430,7 +481,9 @@ int main(int argc, char **argv)
 	}
 
 	cpus = collect_cpus(&nr_cpus, &partial);
-	if (opts.json)
+	if (opts.capture)
+		capture_cpus(cpus, nr_cpus);
+	else if (opts.json)
 		print_json(cpus, nr_cpus, partial);
 	else
 		display_cpus(cpus, nr_cpus, partial);

@@ -1,7 +1,7 @@
 #!/bin/sh
 # Run the replay build of x86info against each dump and diff the output with
 # the matching .out (default options), .v.out (-v), .json (--json) and
-# .msr.out (root) files,
+# .msr.out (root) files, check that --capture output replays to the same,
 # and check that the raw CPUID dump replays to the same dump. Regenerate
 # the goldens with UPDATE=1.
 #
@@ -106,6 +106,30 @@ json() {
 	fi
 }
 
+# capture <dump> <suffix> <options...>: --capture output must replay to the
+# same <dump>.<suffix> golden the dump itself does
+capture() {
+	dump=$1
+	suffix=$2
+	shift 2
+	name=$(basename "$dump")-capture
+	cap=$tmp/capture.dump
+
+	if ! X86INFO_CPUID_DUMP=$dump "$bin" --capture "$@" > "$cap"; then
+		echo "FAIL $name: $bin exited unsuccessfully"
+		fail=1
+		return
+	fi
+	actual=$(X86INFO_CPUID_DUMP=$cap "$bin" "$@" | tail -n +2)
+	if printf '%s\n' "$actual" | diff -u "${dump%.dump}.$suffix" - > /dev/null; then
+		echo "PASS $name"
+	else
+		echo "FAIL $name"
+		printf '%s\n' "$actual" | diff -u "${dump%.dump}.$suffix" -
+		fail=1
+	fi
+}
+
 for dump in "$dir"/*/*.dump; do
 	if [ ! -f "$dump" ]; then
 		echo "FAIL: no CPUID dumps found in $dir/<vendor>/"
@@ -115,6 +139,9 @@ for dump in "$dir"/*/*.dump; do
 	golden "$dump" v.out -v
 	if grep -Eq '^root[[:space:]]*$' "$dump"; then
 		golden "$dump" msr.out --mtrr --pm -m --show-machine-check --microcode
+		capture "$dump" msr.out --mtrr --pm -m --show-machine-check --microcode
+	else
+		capture "$dump" out -c -f --addr --bugs --connector --mhz --pm
 	fi
 	json "$dump"
 	roundtrip "$dump"

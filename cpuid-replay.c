@@ -209,7 +209,8 @@ int bind_cpu(unsigned int cpunr)
 	return 0;
 }
 
-bool read_msr(unsigned int cpu, unsigned int idx, unsigned long long *val)
+static bool replay_read_msr(unsigned int cpu, unsigned int idx,
+			    unsigned long long *val)
 {
 	const struct replay_msr *shared = NULL;
 	unsigned int i;
@@ -228,6 +229,14 @@ bool read_msr(unsigned int cpu, unsigned int idx, unsigned long long *val)
 	if (!shared)
 		return false;
 	*val = shared->val;
+	return true;
+}
+
+bool read_msr(unsigned int cpu, unsigned int idx, unsigned long long *val)
+{
+	if (!replay_read_msr(cpu, idx, val))
+		return false;
+	capture_msr_note(cpu, idx, *val);
 	return true;
 }
 

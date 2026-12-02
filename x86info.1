@@ -46,6 +46,16 @@ Show known CPU bugs.
 .BR \-c ", " \-\-cache
 Show TLB, cache sizes and cache associativity.
 .TP
+.B \-\-capture
+Write a dump of every selected CPU in the replay format used by the test
+suite, instead of the report: the raw CPUID leaves, the measured TSC rate
+(as with
+.BR \-\-mhz )
+and the MSRs read by the other options given, such as
+.BR \-\-pm ", " \-\-mtrr " or " \-m .
+Attach the output to a bug report so the problem can be reproduced without
+the hardware.
+.TP
 .B \-\-connector
 Show the CPU socket or slot type.
 .TP
