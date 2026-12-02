@@ -378,6 +378,9 @@ static void display_cpus(struct cpudata *cpus, unsigned int n, bool partial)
 		}
 	}
 
+	if (opts.show_cacheinfo)
+		show_cache_sharing(cpus, n);
+
 	display_topology(&cpus[0], n, partial);
 
 	if (features) {

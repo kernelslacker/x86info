@@ -29,4 +29,7 @@ Long NOPs supported: not recorded
 Address sizes : 39 bits physical, 48 bits virtual
 4.20GHz TSC frequency. Run as root for the core clock.
 
+Last-level cache: L3, 1 instance
+	8MB shared by CPUs 0-7
+
 This system has 1 socket, 4 cores, 8 threads (2 threads per core)

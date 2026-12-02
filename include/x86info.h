@@ -208,6 +208,7 @@ unsigned int *read_cpu_list_file(const char *path, unsigned int *count);
 int get_cpu_info_basics(struct cpudata *cpu);
 void identify(struct cpudata *cpu);
 void show_cache_info(struct cpudata *cpu);
+void show_cache_sharing(const struct cpudata *cpus, unsigned int n);
 const char *format_cache_size(unsigned long long kb, char *buf, size_t len);
 void show_header(struct cpudata *cpu);
 void show_info(struct cpudata *cpu, int header);

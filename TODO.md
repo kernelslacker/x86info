@@ -7,8 +7,6 @@ Findings come from reading the code.
 
 ## 🟡 Features
 
-- B1. Report last-level cache sharing groups in `--cache`. List which logical
-  CPUs share each cache and count the observed cache instances.
 - B2. Add versioned JSON output, starting with CPU identity, topology,
   features, and caches. Give scripts a stable format for comparing hosts and
   firmware revisions.

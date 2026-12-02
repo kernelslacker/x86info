@@ -50,4 +50,7 @@ Long NOPs supported: not recorded
 Address sizes : 48 bits physical, 48 bits virtual
 unknown processor (estimate).
 
+Last-level cache: L3, 1 instance
+	16MB shared by CPUs 0-1
+
 This system has 1 socket, 2 cores, 2 threads
