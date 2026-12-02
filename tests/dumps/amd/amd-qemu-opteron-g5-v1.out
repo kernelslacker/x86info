@@ -33,7 +33,7 @@ L3 (shared) cache:
 	lines per tag=1	line size=64 bytes.
 
 Feature flags:
- fpu de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflsh mmx fxsr sse sse2 sse3 pclmulqdq ssse3 fma cx16 sse4_1 sse4_2 popcnt aes xsave avx f16c [1:ecx:31]
+ fpu de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflsh mmx fxsr sse sse2 sse3 pclmulqdq ssse3 fma cx16 sse4_1 sse4_2 popcnt aes xsave avx f16c hypervisor
 Extended feature flags:
  fpu de pse tsc msr pae mce cx8 apic syscall mtrr pge mca cmov pat pse36 nx mmx fxsr page1gb rdtscp lm lahf_lm svm abm sse4a 3dnowprefetch
 Additional feature flags:

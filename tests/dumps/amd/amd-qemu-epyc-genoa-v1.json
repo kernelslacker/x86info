@@ -13,7 +13,7 @@
       "stepping": 0,
       "name": "AMD Zen3/Zen3+/Zen4 Series Processor (Genoa)",
       "topology": { "package": 0, "core": 0 },
-      "features": ["fpu", "de", "pse", "tsc", "msr", "pae", "mce", "cx8", "apic", "sep", "mtrr", "pge", "mca", "cmov", "pat", "pse36", "clflsh", "mmx", "fxsr", "sse", "sse2", "sse3", "pclmulqdq", "monitor", "ssse3", "fma", "cx16", "sse4_1", "sse4_2", "movbe", "popcnt", "aes", "xsave", "avx", "f16c", "rdrnd", "1:ecx:31", "syscall", "nx", "mmxext", "page1gb", "rdtscp", "lm", "lahf_lm", "svm", "LockMovCr0", "abm", "sse4a", "3dnowprefetch", "arat", "fsgsbase", "bmi1", "avx2", "smep", "bmi2", "erms", "rdseed", "adx", "smap", "clflushopt", "clwb", "sha", "umip", "pku", "vaes", "la57", "rdpid", "fsrm", "xsaveopt", "xgetbv1", "xsaveerptr", "wbnoinvd"],
+      "features": ["fpu", "de", "pse", "tsc", "msr", "pae", "mce", "cx8", "apic", "sep", "mtrr", "pge", "mca", "cmov", "pat", "pse36", "clflsh", "mmx", "fxsr", "sse", "sse2", "sse3", "pclmulqdq", "monitor", "ssse3", "fma", "cx16", "sse4_1", "sse4_2", "movbe", "popcnt", "aes", "xsave", "avx", "f16c", "rdrnd", "hypervisor", "syscall", "nx", "mmxext", "page1gb", "rdtscp", "lm", "lahf_lm", "svm", "LockMovCr0", "abm", "sse4a", "3dnowprefetch", "arat", "fsgsbase", "bmi1", "avx2", "smep", "bmi2", "erms", "rdseed", "adx", "smap", "clflushopt", "clwb", "sha", "umip", "pku", "vaes", "la57", "rdpid", "fsrm", "xsaveopt", "xgetbv1", "xsaveerptr", "wbnoinvd"],
       "caches": [
         { "level": 1, "type": "data", "size_kb": 32, "ways": 8, "line_size": 64, "shared_by_threads": 1 },
         { "level": 1, "type": "instruction", "size_kb": 32, "ways": 8, "line_size": 64, "shared_by_threads": 1 },

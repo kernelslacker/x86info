@@ -13,7 +13,7 @@
       "stepping": 1,
       "name": "Unknown CPU",
       "topology": { "package": 0, "core": 0 },
-      "features": ["fpu", "de", "pse", "tsc", "msr", "pae", "mce", "cx8", "apic", "sep", "mtrr", "pge", "mca", "cmov", "pat", "pse36", "clflsh", "mmx", "fxsr", "sse", "sse2", "sse3", "1:ecx:31", "syscall", "nx", "lm"],
+      "features": ["fpu", "de", "pse", "tsc", "msr", "pae", "mce", "cx8", "apic", "sep", "mtrr", "pge", "mca", "cmov", "pat", "pse36", "clflsh", "mmx", "fxsr", "sse", "sse2", "sse3", "hypervisor", "syscall", "nx", "lm"],
       "caches": []
     }
   ]

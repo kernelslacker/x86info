@@ -27,7 +27,16 @@ static const struct misc_enable_bit misc_enable_bits[] = {
 	{ 10, "FERR# Interrupt reporting enable", "set", "FERR#" },
 	{ 11, "Branch trace storage unavailable", "set", "noBTS" },
 	{ 12, "Precise Event Based Sampling Unavailable", "set", "noPEBS" },
+	{ 13, "Thermal Monitor 2 enable", "set", NULL },
 	{ 16, "Enhanced SpeedStep enable", "set", "EnhancedSpeedStep" },
+	{ 18, "MONITOR/MWAIT enable", "set", NULL },
+	{ 19, "Adjacent cache line prefetch disable", "set", NULL },
+	{ 22, "Limit CPUID maximum value", "set", "Limit-CPUID" },
+	{ 23, "xTPR message disable", "set", NULL },
+	{ 34, "XD disable", "set", "XD-disable" },
+	{ 37, "DCU prefetch disable", "set", NULL },
+	{ 38, "Turbo mode disable", "set", NULL },
+	{ 39, "Instruction pointer prefetch disable", "set", NULL },
 };
 
 /* One line per bit: "<name> is [un]<state>". */

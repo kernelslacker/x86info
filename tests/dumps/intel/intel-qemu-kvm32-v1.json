@@ -13,7 +13,7 @@
       "stepping": 1,
       "name": "[Cedar Mill/Presler]",
       "topology": { "package": 0, "core": 0 },
-      "features": ["fpu", "de", "pse", "tsc", "msr", "pae", "mce", "cx8", "apic", "sep", "mtrr", "pge", "mca", "cmov", "pat", "pse36", "clflsh", "mmx", "fxsr", "sse", "sse2", "sse3", "1:ecx:31"],
+      "features": ["fpu", "de", "pse", "tsc", "msr", "pae", "mce", "cx8", "apic", "sep", "mtrr", "pge", "mca", "cmov", "pat", "pse36", "clflsh", "mmx", "fxsr", "sse", "sse2", "sse3", "hypervisor"],
       "caches": [
         { "level": 1, "type": "data", "size_kb": 32, "ways": 8, "line_size": 64, "shared_by_threads": 1 },
         { "level": 1, "type": "instruction", "size_kb": 32, "ways": 8, "line_size": 64, "shared_by_threads": 1 },

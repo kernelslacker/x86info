@@ -120,6 +120,7 @@ static const struct flag_info cpuid_06_eax_flags[32] = {
 	[10] = { "hwp_epp", "HWP Energy Performance Preference" },
 	[11] = { "hwp_lpr", "HWP Package Level Request" },
 	[13] = { "hdc", "Hardware Duty Cycling" },
+	[14] = { "turbo_boost_3_0", "Intel Turbo Boost Max 3.0" },
 	[15] = { "hwp_highest_perf_change", "HWP highest performance change" },
 	[16] = { "hwp_peci_override", "HWP PECI override" },
 	[17] = { "hwp_flexible", "Flexible HWP" },
@@ -127,6 +128,7 @@ static const struct flag_info cpuid_06_eax_flags[32] = {
 	[19] = { "hfi", "Hardware Feedback Interface" },
 	[20] = { "hwp_ignore_idle", "Ignore HWP requests from idle logical processors" },
 	[22] = { "hwp_ctl", "IA32_HWP_CTL MSR" },
+	[23] = { "thread_director", "Intel Thread Director" },
 	[24] = { "dpti", "Directed Package Thermal Interrupt" },
 };
 
@@ -210,6 +212,7 @@ static const struct flag_info cpuid_07_1_eax_flags[32] = {
 	[23] = { "avx_ifma", "AVX Integer Fused Multiply-Add" },
 	[26] = { "lam", "Linear Address Masking (LAM)" },
 	[27] = { "msrlist", "RDMSRLIST/WRMSRLIST instructions" },
+	[30] = { "invd_disable_post_bios_done", "INVD can be disabled after BIOS Done" },
 	[31] = { "movrs", "MOVRS instructions" },
 };
 
@@ -572,6 +575,7 @@ static const struct flag_info cap_generic_ecx_flags[32] = {
 	[28] = { "avx", "AVX instruction extensions" },
 	[29] = { "f16c", "F16C (half-precision) Floating Point" },
 	[30] = { "rdrnd", "RDRAND (hardware RNG)" },
+	[31] = { "hypervisor", "Hypervisor present" },
 };
 /* CPUID 0x80000001 EDX flags */
 static const struct flag_info cap_extended_edx_flags[32] = {

@@ -23,7 +23,7 @@ Feature flags:
 Extended feature flags:
  syscall nx page1gb rdtscp lm lahf_lm abm 3dnowprefetch
 Additional feature flags:
- dts ida arat pln ecmd ptm hwp hwp_notify hwp_act_window hwp_epp hwp_lpr hdc [6:eax:14] hwp_highest_perf_change hwp_peci_override hwp_flexible hwp_fast_access hwp_ignore_idle fsgsbase tsc_adj bmi1 avx2 fdp_excp smep bmi2 erms invpcid nofpucs pqe avx512f avx512dq rdseed adx smap avx512ifma clflushopt clwb ipt avx512cd sha avx512bw avx512vl avx512vbmi umip pku ospke avx512vbmi2 cet_ss gfni vaes vpclmulqdq avx512vnni avx512bitalg avx512vpopcntdq rdpid kl movdiri movdir64b fsrm avx512vp2intersect md_clear ibt ibrs_ibpb stibp l1d_flush arch_capabilities core_capabilities ssbd intel_psfd xsaveopt xsavec xgetbv1 xsaves nonstop_tsc
+ dts ida arat pln ecmd ptm hwp hwp_notify hwp_act_window hwp_epp hwp_lpr hdc turbo_boost_3_0 hwp_highest_perf_change hwp_peci_override hwp_flexible hwp_fast_access hwp_ignore_idle fsgsbase tsc_adj bmi1 avx2 fdp_excp smep bmi2 erms invpcid nofpucs pqe avx512f avx512dq rdseed adx smap avx512ifma clflushopt clwb ipt avx512cd sha avx512bw avx512vl avx512vbmi umip pku ospke avx512vbmi2 cet_ss gfni vaes vpclmulqdq avx512vnni avx512bitalg avx512vpopcntdq rdpid kl movdiri movdir64b fsrm avx512vp2intersect md_clear ibt ibrs_ibpb stibp l1d_flush arch_capabilities core_capabilities ssbd intel_psfd xsaveopt xsavec xgetbv1 xsaves nonstop_tsc
 Long NOPs supported: not recorded
 
 Address sizes : 39 bits physical, 48 bits virtual

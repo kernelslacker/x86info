@@ -13,7 +13,7 @@
       "stepping": 3,
       "name": "[Penryn]",
       "topology": { "package": 0, "core": 0 },
-      "features": ["fpu", "de", "pse", "tsc", "msr", "pae", "mce", "cx8", "apic", "sep", "mtrr", "pge", "mca", "cmov", "pat", "pse36", "clflsh", "mmx", "fxsr", "sse", "sse2", "sse3", "ssse3", "cx16", "sse4_1", "1:ecx:31", "nx", "lm", "lahf_lm"],
+      "features": ["fpu", "de", "pse", "tsc", "msr", "pae", "mce", "cx8", "apic", "sep", "mtrr", "pge", "mca", "cmov", "pat", "pse36", "clflsh", "mmx", "fxsr", "sse", "sse2", "sse3", "ssse3", "cx16", "sse4_1", "hypervisor", "nx", "lm", "lahf_lm"],
       "caches": [
         { "level": 1, "type": "data", "size_kb": 32, "ways": 8, "line_size": 64, "shared_by_threads": 1 },
         { "level": 1, "type": "instruction", "size_kb": 32, "ways": 8, "line_size": 64, "shared_by_threads": 1 },

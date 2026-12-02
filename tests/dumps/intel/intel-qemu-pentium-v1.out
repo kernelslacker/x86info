@@ -3,7 +3,7 @@ Type: 0 (Original OEM)
 CPU Model (x86info's best guess): Pentium MMX
 
 Feature flags:
- fpu de pse tsc msr mce cx8 apic mmx [1:ecx:31]
+ fpu de pse tsc msr mce cx8 apic mmx hypervisor
 
 Long NOPs supported: not recorded
 

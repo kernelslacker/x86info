@@ -38,7 +38,7 @@ Caches (CPUID 0x8000001D):
 	L3 unified: 8MB, 16-way, line size=64 bytes, shared by 1 threads
 
 Feature flags:
- fpu de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflsh mmx fxsr sse sse2 sse3 monitor ssse3 fma cx16 sse4_1 sse4_2 movbe popcnt xsave avx f16c rdrnd [1:ecx:31]
+ fpu de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflsh mmx fxsr sse sse2 sse3 monitor ssse3 fma cx16 sse4_1 sse4_2 movbe popcnt xsave avx f16c rdrnd hypervisor
 Extended feature flags:
  syscall nx mmxext page1gb rdtscp lm lahf_lm svm LockMovCr0 abm sse4a 3dnowprefetch
 Additional feature flags:

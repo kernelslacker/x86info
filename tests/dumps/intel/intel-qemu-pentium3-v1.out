@@ -10,7 +10,7 @@ Cache info
 Total cache: L1 instruction 32KB, L1 data 32KB, L2 2048KB, L3 16384KB
 TLB info
 Feature flags:
- fpu de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 mmx fxsr sse [1:ecx:31]
+ fpu de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 mmx fxsr sse hypervisor
 
 Long NOPs supported: not recorded
 

@@ -13,7 +13,7 @@
       "stepping": 3,
       "name": "Pentium III (Katmai) [kC0]",
       "topology": { "package": 0, "core": 0 },
-      "features": ["fpu", "de", "pse", "tsc", "msr", "pae", "mce", "cx8", "apic", "sep", "mtrr", "pge", "mca", "cmov", "pat", "pse36", "mmx", "fxsr", "sse", "1:ecx:31"],
+      "features": ["fpu", "de", "pse", "tsc", "msr", "pae", "mce", "cx8", "apic", "sep", "mtrr", "pge", "mca", "cmov", "pat", "pse36", "mmx", "fxsr", "sse", "hypervisor"],
       "caches": []
     }
   ]

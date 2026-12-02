@@ -13,7 +13,7 @@
       "stepping": 0,
       "name": "i486 DX4",
       "topology": { "package": 0, "core": 0 },
-      "features": ["fpu", "pse", "1:ecx:31"],
+      "features": ["fpu", "pse", "hypervisor"],
       "caches": []
     }
   ]

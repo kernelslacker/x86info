@@ -13,7 +13,7 @@
       "stepping": 4,
       "name": "Core i7 (Skylake-X)",
       "topology": { "package": 0, "core": 0 },
-      "features": ["fpu", "de", "pse", "tsc", "msr", "pae", "mce", "cx8", "apic", "sep", "mtrr", "pge", "mca", "cmov", "pat", "pse36", "clflsh", "mmx", "fxsr", "sse", "sse2", "sse3", "pclmulqdq", "ssse3", "fma", "cx16", "sse4_1", "sse4_2", "x2apic", "movbe", "popcnt", "aes", "xsave", "avx", "f16c", "rdrnd", "1:ecx:31", "nx", "page1gb", "rdtscp", "lm", "lahf_lm", "abm", "3dnowprefetch", "arat", "fsgsbase", "bmi1", "avx2", "smep", "bmi2", "erms", "rdseed", "adx", "smap", "clwb", "pku", "xsaveopt", "xgetbv1"],
+      "features": ["fpu", "de", "pse", "tsc", "msr", "pae", "mce", "cx8", "apic", "sep", "mtrr", "pge", "mca", "cmov", "pat", "pse36", "clflsh", "mmx", "fxsr", "sse", "sse2", "sse3", "pclmulqdq", "ssse3", "fma", "cx16", "sse4_1", "sse4_2", "x2apic", "movbe", "popcnt", "aes", "xsave", "avx", "f16c", "rdrnd", "hypervisor", "nx", "page1gb", "rdtscp", "lm", "lahf_lm", "abm", "3dnowprefetch", "arat", "fsgsbase", "bmi1", "avx2", "smep", "bmi2", "erms", "rdseed", "adx", "smap", "clwb", "pku", "xsaveopt", "xgetbv1"],
       "caches": [
         { "level": 1, "type": "data", "size_kb": 32, "ways": 8, "line_size": 64, "shared_by_threads": 1 },
         { "level": 1, "type": "instruction", "size_kb": 32, "ways": 8, "line_size": 64, "shared_by_threads": 1 },

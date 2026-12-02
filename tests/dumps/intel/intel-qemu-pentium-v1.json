@@ -13,7 +13,7 @@
       "stepping": 3,
       "name": "Pentium MMX",
       "topology": { "package": 0, "core": 0 },
-      "features": ["fpu", "de", "pse", "tsc", "msr", "mce", "cx8", "apic", "mmx", "1:ecx:31"],
+      "features": ["fpu", "de", "pse", "tsc", "msr", "mce", "cx8", "apic", "mmx", "hypervisor"],
       "caches": []
     }
   ]

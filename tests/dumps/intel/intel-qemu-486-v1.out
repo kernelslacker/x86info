@@ -3,7 +3,7 @@ Type: 0 (Original OEM)
 CPU Model (x86info's best guess): i486 DX4
 
 Feature flags:
- fpu pse [1:ecx:31]
+ fpu pse hypervisor
 
 Long NOPs supported: not recorded
 

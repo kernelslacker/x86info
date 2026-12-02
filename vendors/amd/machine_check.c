@@ -16,7 +16,7 @@ struct mc_bit {
 	const char *label;
 };
 
-struct k7_unit {
+struct mc_unit {
 	const char *name;
 	const struct mc_bit *bits;
 	unsigned int nr_bits;
@@ -60,14 +60,32 @@ static const struct mc_bit k7_ls_bits[] = {
 	{ 1, "Read data error enable (stores)" },
 };
 
-#define K7_UNIT(n, b) { n, b, ARRAY_SIZE(b) }
+/* AMD BKDG 26094, MC4_CTL. */
+static const struct mc_bit k8_nb_bits[] = {
+	{ 0, "Correctable DRAM ECC error" },
+	{ 1, "Uncorrectable DRAM ECC error" },
+	{ 2, "Link 0 CRC error" },
+	{ 3, "Link 1 CRC error" },
+	{ 4, "Link 2 CRC error" },
+	{ 5, "Link 0 sync packet error" },
+	{ 6, "Link 1 sync packet error" },
+	{ 7, "Link 2 sync packet error" },
+	{ 8, "Master abort" },
+	{ 9, "Target abort" },
+	{ 10, "GART table walk error" },
+	{ 11, "Atomic read-modify-write error" },
+	{ 12, "Watchdog timeout" },
+};
+
+#define MC_UNIT(n, b) { n, b, ARRAY_SIZE(b) }
 
 /* Indexed by MCG_CTL bit, which is also the MC bank number. */
-static const struct k7_unit k7_units[] = {
-	K7_UNIT("Data cache", k7_dc_bits),
-	K7_UNIT("Instruction cache", k7_ic_bits),
-	K7_UNIT("Bus unit", k7_bu_bits),
-	K7_UNIT("Load/Store unit", k7_ls_bits),
+static const struct mc_unit legacy_units[] = {
+	MC_UNIT("Data cache", k7_dc_bits),
+	MC_UNIT("Instruction cache", k7_ic_bits),
+	MC_UNIT("Bus unit", k7_bu_bits),
+	MC_UNIT("Load/Store unit", k7_ls_bits),
+	MC_UNIT("Northbridge", k8_nb_bits),
 };
 
 static void print_ctl_bits(const struct mc_bit *bits, unsigned int nr,
@@ -80,16 +98,18 @@ static void print_ctl_bits(const struct mc_bit *bits, unsigned int nr,
 		       ctl & (1ULL << bits[i].bit) ? "en" : "dis");
 }
 
-static void print_k7_mcg_ctl(unsigned int cpunum, unsigned long long ctl,
-			     unsigned int banks)
+static void print_legacy_mcg_ctl(unsigned int cpunum, unsigned long long ctl,
+				 unsigned int banks, unsigned int family)
 {
 	unsigned long long val;
-	unsigned int i;
+	unsigned int i, units = ARRAY_SIZE(legacy_units);
 
+	if (family < 0xf)
+		units--;
 	printf("MCG_CTL:\n");
 
-	for (i = 0; i < ARRAY_SIZE(k7_units); i++) {
-		const struct k7_unit *u = &k7_units[i];
+	for (i = 0; i < units; i++) {
+		const struct mc_unit *u = &legacy_units[i];
 
 		printf(" %s check %sabled\n", u->name, ctl & (1<<i) ? "en" : "dis");
 		if (!(ctl & (1<<i)) || banks <= i)
@@ -127,7 +147,7 @@ void decode_athlon_machine_check(unsigned int cpunum, unsigned int family)
 		if (family >= 0x10)
 			printf("MCG_CTL: 0x%016llx\n", val);
 		else
-			print_k7_mcg_ctl(cpunum, val, banks);
+			print_legacy_mcg_ctl(cpunum, val, banks, family);
 	}
 	printf("\n");
 

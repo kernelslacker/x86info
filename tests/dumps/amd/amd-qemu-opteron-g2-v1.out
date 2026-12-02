@@ -26,7 +26,7 @@ L2 cache:
 	lines per tag=1	line size=64 bytes.
 
 Feature flags:
- fpu de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflsh mmx fxsr sse sse2 sse3 cx16 [1:ecx:31]
+ fpu de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflsh mmx fxsr sse sse2 sse3 cx16 hypervisor
 Extended feature flags:
  fpu de pse tsc msr pae mce cx8 apic syscall mtrr pge mca cmov pat pse36 nx mmx fxsr lm lahf_lm svm
 Additional feature flags:

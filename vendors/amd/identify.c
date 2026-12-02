@@ -587,9 +587,9 @@ static const char *svm_features[32] = {
 	"TscRateMsr", "VmcbClean", "FlushByAsid", "DecodeAssists",
 	NULL, NULL, "PauseFilter", NULL,
 	"PauseFilterThreshold", "AVIC", NULL, "V_VMSAVE_VMLOAD",
-	"vGIF", "GMET", "x2AVIC", NULL,
-	"SpecCtrl", NULL, NULL, NULL,
-	NULL, "VNMI", NULL, NULL,
+	"vGIF", "GMET", "x2AVIC", "SSSCheck",
+	"SpecCtrl", "ROGPT", NULL, "HostMCEOverride",
+	"TLBSyncIntercept", "VNMI", "IBSVirt", "ExtLvtOffsetFaultChange",
 	"SvmeAddrChk", "BusLockThreshold", "IdleHltIntercept", NULL,
 };
 
@@ -607,8 +607,10 @@ void display_amd_cpuid_extras(const struct cpudata *cpu, FILE *out)
 	}
 
 	if (cpu->maxei >= 0x8000000a) {
-		cpuid (cpu->number, 0x8000000a, &eax, &ebx, NULL, &edx);
+		cpuid (cpu->number, 0x8000000a, &eax, &ebx, &ecx, &edx);
 		fprintf(out, "SVM: revision %u, %u ASIDs", eax & 0xff, ebx);
+		if (ecx & (1U << 4))
+			fprintf(out, ", PML");
 		for (i = 0; i < 32; i++)
 			if ((edx & (1u << i)) && svm_features[i])
 				fprintf(out, ", %s", svm_features[i]);
