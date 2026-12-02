@@ -30,13 +30,13 @@ L2 cache:
 	Size: 512KB	16-way associative.
 	lines per tag=1	line size=64 bytes.
 L3 (shared) cache:
-	Size: 16384KB	16-way associative.
+	Size: 16MB	16-way associative.
 	lines per tag=1	line size=64 bytes.
 Caches (CPUID 0x8000001D):
 	L1 data: 64KB, 2-way, line size=64 bytes, shared by 1 threads
 	L1 instruction: 64KB, 2-way, line size=64 bytes, shared by 1 threads
 	L2 unified: 512KB, 16-way, line size=64 bytes, shared by 1 threads
-	L3 unified: 16384KB, 16-way, line size=64 bytes, shared by 1 threads
+	L3 unified: 16MB, 16-way, line size=64 bytes, shared by 1 threads
 
 Feature flags:
  fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflsh mmx fxsr sse sse2 sse3 pclmulqdq ssse3 fma cx16 sse4_1 sse4_2 x2apic movbe popcnt tsc-deadline aes xsave avx f16c rdrnd [1:ecx:31]

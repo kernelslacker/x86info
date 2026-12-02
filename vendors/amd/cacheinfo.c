@@ -66,10 +66,11 @@ static void print_cache(const char *label, unsigned int size_kb,
 			assoc_fn_t assoc_fn, unsigned long assoc,
 			unsigned int lines_per_tag, unsigned int line_size)
 {
-	char buf[32];
+	char buf[32], size[24];
 	const char *text = assoc_fn(assoc, buf, sizeof(buf));
 
-	printf("%s:\n\tSize: %uKB", label, size_kb);
+	printf("%s:\n\tSize: %s", label,
+	       format_cache_size(size_kb, size, sizeof(size)));
 	if (*text)
 		printf("\t%s", text);
 	printf("\n\tlines per tag=%u\tline size=%u bytes.\n",
@@ -163,6 +164,7 @@ void decode_amd_cacheinfo(struct cpudata *cpu)
 		for (sub = 0; sub < 8; sub++) {
 			unsigned int type, ways, parts, line;
 			unsigned long long sets;
+			char size[24];
 
 			cpuid_count(cpu->number, 0x8000001d, sub, &eax, &ebx, &ecx, &edx);
 			type = eax & 0x1f;
@@ -172,10 +174,11 @@ void decode_amd_cacheinfo(struct cpudata *cpu)
 			parts = ((ebx >> 12) & 0x3ff) + 1;
 			line = (ebx & 0xfff) + 1;
 			sets = (unsigned long long)ecx + 1;
-			printf("\tL%u %s: %lluKB, %u-way, line size=%u bytes, shared by %u threads\n",
+			printf("\tL%u %s: %s, %u-way, line size=%u bytes, shared by %u threads\n",
 			       (eax >> 5) & 7, ctype[type],
-			       sets * ways * parts * line / 1024, ways, line,
-			       ((eax >> 14) & 0xfff) + 1);
+			       format_cache_size(sets * ways * parts * line / 1024,
+						 size, sizeof(size)),
+			       ways, line, ((eax >> 14) & 0xfff) + 1);
 		}
 	}
 

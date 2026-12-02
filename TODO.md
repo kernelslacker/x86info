@@ -18,10 +18,8 @@ Findings come from reading the code.
 
 - D5. `vendors/intel/cachesize.c:455-508` — `read_descriptors()` runs for
   every CPU in `identify_intel()` (through `size_intel_caches()`) and again in
-  `show_intel_caches()`. Intel prints cache sizes in KB or MB, AMD
-  (`vendors/amd/cacheinfo.c:72`) always in KB. Fix: sonnet. Share one
-  size-formatting helper, and decode the descriptors once.
-
+  `show_intel_caches()`. The cost is one or two CPUID calls, so only fix it
+  if cpudata gains the descriptor bytes for another reason. Fix: sonnet.
 ## 🟡 Clean-ups / Style
 
 - E1. `vendors/amd/cacheinfo.c:86,128-131` — `eflags_edx & 1<<26` needs a

@@ -168,7 +168,6 @@ void show_leaf4_caches(struct cpudata *cpu)
 {
 	unsigned int i;
 	unsigned int a, b, c, d;
-	const char *unit;
 
 	if (cpu->cpuid_level < 4)
 		return;
@@ -181,6 +180,7 @@ void show_leaf4_caches(struct cpudata *cpu)
 		unsigned int line_size;
 		unsigned int sets;
 		unsigned long long size;
+		char size_text[24];
 
 		cpuid_count(cpu->number, 4, i, &a, &b, &c, &d);
 		if ((a & 0x1f) == 0)
@@ -195,16 +195,13 @@ void show_leaf4_caches(struct cpudata *cpu)
 		line_size = ((b >> 0) & 0xfff) + 1;
 		sets = c + 1;
 
-		unit = "KB";
 		size = (unsigned long long)associativity * partitions *
 		       line_size * sets / 1024;
-		if (size >= 1024 && size % 1024 == 0) {
-			size /= 1024;
-			unit = "MB";
-		}
 
-		printf(" L%u %s: %llu%s, %u-way associative, %u byte line size\n",
-		       level, type, size, unit, associativity, line_size);
+		printf(" L%u %s: %s, %u-way associative, %u byte line size\n",
+		       level, type, format_cache_size(size, size_text,
+						      sizeof(size_text)),
+		       associativity, line_size);
 	}
 }
 

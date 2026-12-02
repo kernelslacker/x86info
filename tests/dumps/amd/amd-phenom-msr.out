@@ -34,7 +34,7 @@ L2 cache:
 	Size: 512KB	16-way associative.
 	lines per tag=1	line size=64 bytes.
 L3 (shared) cache:
-	Size: 16384KB	16-way associative.
+	Size: 16MB	16-way associative.
 	lines per tag=1	line size=64 bytes.
 
 Feature flags:
