@@ -104,12 +104,8 @@ void cpu_name_append(struct cpudata *cpu, const char *str)
 
 static void show_model(struct cpudata *cpu)
 {
-	size_t len = strlen(cpu->name);
-
-	while (len > 0 && cpu->name[len - 1] == ' ')
-		len--;
-	if (len)
-		printf("CPU Model (x86info's best guess): %.*s\n", (int)len, cpu->name);
+	if (cpu->name[0])
+		printf("CPU Model (x86info's best guess): %s\n", cpu->name);
 	display_model_name(cpu);
 }
 
@@ -170,9 +166,14 @@ static const struct vendor_ops *ops_for(const struct cpudata *cpu)
 void identify(struct cpudata *cpu)
 {
 	const struct vendor_ops *ops = ops_for(cpu);
+	size_t len;
 
 	if (ops && ops->identify)
 		ops->identify(cpu);
+
+	len = strlen(cpu->name);
+	while (len > 0 && cpu->name[len - 1] == ' ')
+		cpu->name[--len] = '\0';
 }
 
 void show_cache_info(struct cpudata *cpu)

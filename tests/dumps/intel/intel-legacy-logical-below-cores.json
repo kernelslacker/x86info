@@ -11,7 +11,7 @@
       "family": 6,
       "model": 15,
       "stepping": 6,
-      "name": "Core 2 Duo ",
+      "name": "Core 2 Duo",
       "topology": { "package": 0, "core": 0 },
       "features": ["fpu", "vme", "de", "pse", "tsc", "msr", "pae", "mce", "cx8", "apic", "sep", "mtrr", "pge", "mca", "cmov", "pat", "pse36", "clflsh", "ds", "acpi", "mmx", "fxsr", "sse", "sse2", "ss", "ht"],
       "caches": [
@@ -24,7 +24,7 @@
       "family": 6,
       "model": 15,
       "stepping": 6,
-      "name": "Core 2 Duo ",
+      "name": "Core 2 Duo",
       "topology": { "package": 0, "core": 1 },
       "features": ["fpu", "vme", "de", "pse", "tsc", "msr", "pae", "mce", "cx8", "apic", "sep", "mtrr", "pge", "mca", "cmov", "pat", "pse36", "clflsh", "ds", "acpi", "mmx", "fxsr", "sse", "sse2", "ss", "ht"],
       "caches": [
