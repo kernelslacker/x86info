@@ -200,7 +200,7 @@ def main() -> int:
         help_text.split("Recognized CPUID flags:")[0],
         re.MULTILINE,
     )
-    models: list[str] = args.models or available
+    models: list[str] = list(dict.fromkeys(args.models or available))
     if any(model not in available for model in models):
         parser.error("requested model is absent from QEMU's -cpu help")
     directory: Path = args.output.resolve()

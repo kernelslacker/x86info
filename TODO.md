@@ -85,10 +85,4 @@ use the existing fixtures unless an item specifies a synthetic input.
 
 ## 🟡 Tests & docs
 
-- F6. `tests/qemu/run.py:217` — Repeating a model in `--models` schedules
-  concurrent workers writing the same serial log, dump and reports. One
-  worker can unlink the other's active log. Deduplicate requested names
-  in order before dispatch, or give each occurrence its own directory.
-  Check duplicate arguments with two workers. **Haiku**
-
 ## 🟢 Minor
