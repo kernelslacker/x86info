@@ -97,6 +97,8 @@ int lsmsr_parse_opts(int argc, char **argv, struct lsmsr_opts *o)
 			o->list = 1;
 			break;
 		case 'r':
+			o->msr_name = NULL;
+			o->has_reg = false;
 			/* Hex addresses may start with a-f, so try a number first. */
 			if (try_parse_uint(optarg, 16, &reg))
 				o->msr_name = optarg;

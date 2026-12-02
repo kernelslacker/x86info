@@ -49,12 +49,6 @@ use the existing fixtures unless an item specifies a synthetic input.
   when `--cpu-list 0` is added to `--json`. Keep the decoded value and
   apply uniformity suppression when formatting the text summary. **Sonnet**
 
-- A18. `lsmsr/lsmsr-opts.c:101` — Repeating `-r` leaves the old selector
-  active when switching from a name to an address. `-l -r TSC -r 1b`
-  lists TSC, while `-l -r 1b` lists APIC_BASE. Make each occurrence
-  replace the previous selector, including its representation. Test both
-  orders through register resolution. **Haiku**
-
 - A19. `x86info.c:29` — An online CPU ID above the compiled limit makes
   CPU-list parsing fail. The fallback then synthesizes IDs from an online
   count. For a sparse list such as 0,8192 this queries CPUs 0 and 1. For a

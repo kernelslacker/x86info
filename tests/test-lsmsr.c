@@ -44,6 +44,10 @@ int main(void)
 	char reg[] = "-r", address[] = "ffffffff";
 	char *max_reg[] = { prog, list, all, reg, address, NULL };
 
+	char name[] = "TSC";
+	char *first_name[] = { prog, reg, name, reg, address, NULL };
+	char *first_addr[] = { prog, reg, address, reg, name, NULL };
+
 	expect(parse(&o, "-h", NULL) == LSMSR_OPT_HELP, "-h is not help");
 	expect(parse(&o, "--version", NULL) == LSMSR_OPT_VERSION,
 	       "--version is not version");
@@ -90,5 +94,13 @@ int main(void)
 	expect(lsmsr_parse_opts(5, max_reg, &o) == LSMSR_OPT_OK &&
 	       o.list && o.show_all && o.has_reg && o.reg == UINT32_MAX,
 	       "-l -a -r ffffffff lost the register selector");
+	optind = 0;
+	expect(lsmsr_parse_opts(5, first_name, &o) == LSMSR_OPT_OK &&
+	       !o.msr_name && o.has_reg && o.reg == UINT32_MAX,
+	       "numeric selector did not replace name");
+	optind = 0;
+	expect(lsmsr_parse_opts(5, first_addr, &o) == LSMSR_OPT_OK &&
+	       !o.has_reg && o.msr_name && strcmp(o.msr_name, name) == 0,
+	       "named selector did not replace address");
 	return fail;
 }
