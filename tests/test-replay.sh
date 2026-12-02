@@ -165,3 +165,10 @@ X86INFO_CPUID_DUMP=$tmp/leaf2.dump "$bin" --capture > "$tmp/cap.dump"
 grep -q '^eax in: 0x00000002, ecx in: 0x1, eax = 00004e02' "$tmp/cap.dump"
 X86INFO_CPUID_DUMP=$tmp/cap.dump "$bin" -c > "$tmp/out"
 grep -q '^Total cache: L1 instruction 16KB, L1 data 16KB, L2 6656KB$' "$tmp/out"
+
+# CPU selection does not change the JSON core type of a retained CPU.
+pair=$dir/dumps/amd/zen5-identical-pair.dump
+for selection in '' '--cpu-list=0'; do
+	X86INFO_CPUID_DUMP=$pair "$bin" --json $selection > "$tmp/out"
+	grep -q '"core_type": "Performance"' "$tmp/out"
+done

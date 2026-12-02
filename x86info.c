@@ -323,8 +323,6 @@ static struct cpudata *collect_cpus(unsigned int *count, bool *partial)
 	}
 	*count = n;
 
-	if (!opts.nr_cpu_list)
-		clear_uniform_core_types(cpus, n);
 	return cpus;
 }
 
@@ -337,6 +335,9 @@ static int display_cpus(struct cpudata *cpus, unsigned int n, bool partial)
 	int nrSMPCPUs;
 	int status = 0;
 	bool per_cpu = opts.all_cpus || (n > 1 && opts.show_machine_check);
+
+	if (!opts.nr_cpu_list)
+		clear_uniform_core_types(cpus, n);
 
 	leader = malloc(n * sizeof(*leader));
 	group_size = malloc(n * sizeof(*group_size));

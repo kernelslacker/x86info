@@ -13,12 +13,6 @@ use the existing fixtures unless an item specifies a synthetic input.
   Extend `test_emfile()` to read another CPU while the limit stays low.
   **Sonnet**
 
-- A16. `x86info.c:327` — Suppressing a uniform core type in the text report
-  also erases the underlying value used by JSON. In
-  `zen5-identical-pair.dump`, CPU 0 gains `"core_type": "Performance"`
-  when `--cpu-list 0` is added to `--json`. Keep the decoded value and
-  apply uniformity suppression when formatting the text summary. **Sonnet**
-
 - A19. `x86info.c:29` — An online CPU ID above the compiled limit makes
   CPU-list parsing fail. The fallback then synthesizes IDs from an online
   count. For a sparse list such as 0,8192 this queries CPUs 0 and 1. For a
