@@ -57,7 +57,7 @@ static void decode_fidvid(struct cpudata *cpu)
 	printf("VID changes %s happen\n", vidctl.bits.VIDC ? "will" : "won't");
 
 	if (vidctl.bits.VIDC)
-		printf("Current VID multiplier code: %0.3f\n",
+		printf("Current VID: %0.3fV\n",
 			mobile_vid_table[vidctl.bits.VID]);
 	if (vidctl.bits.FIDC)
 		printf("Current FSB multiplier code: %s\n",
@@ -100,9 +100,20 @@ static int k8_fid_code(unsigned int fid)
 	return (fid & 1 || fid > 42) ? -1 : 4 + (int)(fid / 2);
 }
 
+static const char *k8_fid_text(unsigned int fid, char *buf, size_t len)
+{
+	int mult = k8_fid_code(fid);
+
+	if (mult < 0)
+		return "reserved";
+	snprintf(buf, len, "%dx", mult);
+	return buf;
+}
+
 static void k8_decode_fidvid(struct cpudata *cpu)
 {
 	union k8_msr_fidvidstatus fidvidstatus;
+	char maxfid[16], startfid[16], curfid[16];
 
 	dumpmsr(cpu->number, MSR_FID_VID_CTL, 64, true);
 	dumpmsr(cpu->number, MSR_FID_VID_STATUS, 64, true);
@@ -118,10 +129,10 @@ static void k8_decode_fidvid(struct cpudata *cpu)
 		k8_vid_table[fidvidstatus.bits.svid],
 		k8_vid_table[fidvidstatus.bits.cvid]);
 
-	printf("Frequency ID codes: Maximum=%dx Startup=%dx Currently=%dx\n",
-		k8_fid_code(fidvidstatus.bits.mfid),
-		k8_fid_code(fidvidstatus.bits.sfid),
-		k8_fid_code(fidvidstatus.bits.cfid));
+	printf("Frequency ID codes: Maximum=%s Startup=%s Currently=%s\n",
+		k8_fid_text(fidvidstatus.bits.mfid, maxfid, sizeof(maxfid)),
+		k8_fid_text(fidvidstatus.bits.sfid, startfid, sizeof(startfid)),
+		k8_fid_text(fidvidstatus.bits.cfid, curfid, sizeof(curfid)));
 }
 
 static int get_did(int family, union msr_pstate pstate)

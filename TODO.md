@@ -32,9 +32,6 @@ Findings come from reading the code.
   without matching hardware.
 ## 🟢 Minor
 
-- G1. `vendors/amd/powernow.c:60` — Prints "Current VID multiplier code" for a
-  voltage; and `powernow.c:121` prints `-1x` for a reserved K8 FID. Print
-  "Current VID" and "reserved".
 - G2. `microcode.c:3` — Comment says "else from MSR 0x8b", but only AMD as
   root reads the MSR; Intel uses sysfs only.
 - G3. `vendors/intel/topology.c:19` — Comment typo ("intel.has"); `ebx`, `ecx`
