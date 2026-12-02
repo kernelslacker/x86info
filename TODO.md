@@ -63,11 +63,6 @@ use the existing fixtures unless an item specifies a synthetic input.
   default configuration and CPU count. Add one to the file-backed MP tests.
   **Sonnet**
 
-- A21. `lsmsr/generic_msr.regs:28` — The generic APIC_BASE description
-  labels bit 10 reserved even though it enables x2APIC. This is visible
-  in `lsmsr -l -r APIC_BASE -V 4`. Name the bit in the generic definition,
-  consistent with the Family 15h table and the check in `apic.c`. **Haiku**
-
 ## 🟡 Features
 
 - B4. `json.c:77` — JSON exposes only deterministic caches. The Katmai

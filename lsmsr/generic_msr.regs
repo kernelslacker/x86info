@@ -25,7 +25,8 @@
 {APIC_BASE=0x001b;APIC base address
     :8
     BSC:1
-    :2
+    :1
+    Apicx2En:1
     ApicEn:1
     ApicBar:36;;20 for 32-bit, 24 for Intel, 28 for AMD K8, 36 for AMD fam10h
     :16
