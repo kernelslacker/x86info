@@ -21,14 +21,6 @@ use the existing fixtures unless an item specifies a synthetic input.
   one, and retain compatibility with existing single-response dumps.
   Test two iterations with distinct descriptors. **Sonnet**
 
-- A14. `MHz.c:176` — Each APERF/MPERF sample independently chooses direct
-  MSR reads or perf events. If MSR access recovers between the post-warmup
-  baseline and the final read, the subtraction mixes per-event counts with
-  absolute hardware counts. Both monotonicity checks can pass. Select one
-  counter source for the interval and drop the core-clock result if that
-  source fails. Test a perf baseline followed by recovered MSR access.
-  **Sonnet**
-
 - A15. `MHz.c:443` — The live SKU lookup measures TSC on the calling thread,
   then reuses that rate for every CPU. Device-backed identification does
   not bind the caller. On sockets with different rates, Core 2 SKU lookup

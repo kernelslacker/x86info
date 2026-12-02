@@ -162,22 +162,34 @@ static unsigned int perf_msr_base(const struct cpudata *cpu)
 	return cpu->vendor == VENDOR_AMD ? 0xc0000000 : 0;
 }
 
-/*
- * Read the APERF/MPERF counters if the CPU has them: from the MSRs as
- * root, otherwise from the kernel's msr PMU.
- */
-static int read_perf_counters(const struct cpudata *cpu,
-			      unsigned long long *aperf, unsigned long long *mperf)
+enum perf_source {
+	PERF_NONE,
+	PERF_DIRECT,
+	PERF_EVENT,
+};
+
+static bool read_perf_counters(const struct cpudata *cpu, enum perf_source source,
+			       unsigned long long *aperf, unsigned long long *mperf)
 {
 	unsigned int base = perf_msr_base(cpu);
 
-	if (!has_perf_counters(cpu))
-		return 0;
-	if (is_root() &&
-	    read_msr(cpu->number, base + MSR_APERF, aperf) &&
-	    read_msr(cpu->number, base + MSR_MPERF, mperf))
-		return 1;
-	return read_perf_msr_pmu(aperf, mperf);
+	if (source == PERF_DIRECT)
+		return read_msr(cpu->number, base + MSR_APERF, aperf) &&
+		       read_msr(cpu->number, base + MSR_MPERF, mperf);
+	return source == PERF_EVENT && read_perf_msr_pmu(aperf, mperf);
+}
+
+static enum perf_source select_perf_source(const struct cpudata *cpu)
+{
+	unsigned long long aperf, mperf;
+
+	if (!host_can_measure() || !has_perf_counters(cpu))
+		return PERF_NONE;
+	if (is_root() && read_perf_counters(cpu, PERF_DIRECT, &aperf, &mperf))
+		return PERF_DIRECT;
+	if (read_perf_counters(cpu, PERF_EVENT, &aperf, &mperf))
+		return PERF_EVENT;
+	return PERF_NONE;
 }
 
 /* Open the MSR driver for this CPU, so the measuring threads find it ready. */
@@ -295,12 +307,13 @@ static double read_tsc_rate(unsigned int known_MHz)
  * Core clock in MHz: the TSC rate scaled by the APERF/MPERF growth since
  * the start counts. Returns 0 if the counters can't be read or didn't move.
  */
-static unsigned int core_clock(const struct cpudata *cpu, double tsc_mhz,
+static unsigned int core_clock(const struct cpudata *cpu, enum perf_source source,
+			       double tsc_mhz,
 			       unsigned long long aperf0, unsigned long long mperf0)
 {
 	unsigned long long aperf1, mperf1;
 
-	if (!read_perf_counters(cpu, &aperf1, &mperf1) ||
+	if (!read_perf_counters(cpu, source, &aperf1, &mperf1) ||
 	    mperf1 <= mperf0 || aperf1 <= aperf0)
 		return 0;
 	return (unsigned int)(tsc_mhz * (double)(aperf1 - aperf0) /
@@ -311,7 +324,7 @@ static unsigned int core_clock(const struct cpudata *cpu, double tsc_mhz,
 static void measure_MHz(struct cpudata *cpu)
 {
 	unsigned long long aperf0, mperf0;
-	int have_perf;
+	enum perf_source source;
 	unsigned int known_MHz;
 	double tsc_mhz;
 
@@ -320,25 +333,26 @@ static void measure_MHz(struct cpudata *cpu)
 		return;
 	}
 
-	have_perf = host_can_measure() &&
-		    read_perf_counters(cpu, &aperf0, &mperf0);
+	source = select_perf_source(cpu);
 
 	/* Nothing left to measure if CPUID gives the TSC rate */
 	known_MHz = cpuid_tsc_MHz(cpu);
-	if ((known_MHz && !have_perf) || !host_can_measure()) {
+	if ((known_MHz && source == PERF_NONE) || !host_can_measure()) {
 		cpu->MHz = known_MHz ? known_MHz : host_recorded_MHz(cpu->number);
 		cpu->core_MHz = 0;
 		return;
 	}
 
-	if (have_perf) {
+	if (source != PERF_NONE) {
 		spin(WARMUP_US);
-		have_perf = read_perf_counters(cpu, &aperf0, &mperf0);
+		if (!read_perf_counters(cpu, source, &aperf0, &mperf0))
+			source = PERF_NONE;
 	}
 
 	tsc_mhz = read_tsc_rate(known_MHz);
 
-	cpu->core_MHz = have_perf ? core_clock(cpu, tsc_mhz, aperf0, mperf0) : 0;
+	cpu->core_MHz = source == PERF_NONE ? 0 :
+		core_clock(cpu, source, tsc_mhz, aperf0, mperf0);
 	cpu->MHz = (unsigned int)(tsc_mhz + 0.5);
 }
 
