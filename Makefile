@@ -56,7 +56,7 @@ X86INFO_SRC = \
 X86INFO_OBJS = $(sort $(patsubst %.c,%.o,$(wildcard *.c))) \
 	$(sort $(patsubst %.c,%.o,$(wildcard vendors/*/*.c)))
 
-x86info: $(X86INFO_OBJS) $(X86INFO_HEADERS)
+x86info: $(X86INFO_OBJS)
 	$(QUIET_CC)$(CC) $(CFLAGS) $(LDFLAGS) -o x86info $(X86INFO_OBJS) \
 	    $(LIBPCI)
 
