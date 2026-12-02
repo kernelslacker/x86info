@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "partial": false,
+  "threads": 1,
+  "cpus": [
+    {
+      "cpu": 0,
+      "vendor_id": "FakeVendCpu!",
+      "family": 6,
+      "model": 0,
+      "stepping": 0,
+      "name": "",
+      "features": ["fpu", "sse3", "ssse3"],
+      "caches": []
+    }
+  ]
+}

@@ -1,0 +1,137 @@
+{
+  "schema_version": 1,
+  "partial": false,
+  "threads": 8,
+  "sockets": 1,
+  "cores": 4,
+  "cpus": [
+    {
+      "cpu": 0,
+      "vendor_id": "GenuineIntel",
+      "family": 6,
+      "model": 158,
+      "stepping": 9,
+      "name": "[Kabylake desktop]",
+      "topology": { "package": 0, "core": 0 },
+      "features": ["fpu", "vme", "de", "pse", "tsc", "msr", "pae", "mce", "cx8", "apic", "sep", "mtrr", "pge", "mca", "cmov", "pat", "pse36", "clflsh", "ds", "acpi", "mmx", "fxsr", "sse", "sse2", "ss", "ht", "tm", "pbe", "sse3", "pclmulqdq", "dtes64", "monitor", "ds-cpl", "vmx", "est", "tm2", "ssse3", "sdbg", "fma", "cx16", "xTPR", "pdcm", "pcid", "sse4_1", "sse4_2", "x2apic", "movbe", "popcnt", "tsc-deadline", "aes", "xsave", "osxsave", "avx", "f16c", "rdrnd", "syscall", "nx", "page1gb", "rdtscp", "lm", "lahf_lm", "abm", "3dnowprefetch", "dts", "ida", "arat", "pln", "ecmd", "ptm", "hwp", "hwp_notify", "hwp_act_window", "hwp_epp", "hdc", "fsgsbase", "tsc_adj", "sgx", "bmi1", "avx2", "smep", "bmi2", "erms", "invpcid", "nofpucs", "mpx", "rdseed", "adx", "smap", "clflushopt", "ipt", "srbds_ctrl", "md_clear", "rtm_always_abort", "rtm_force_abort", "ibrs_ibpb", "stibp", "l1d_flush", "arch_capabilities", "ssbd", "xsaveopt", "xsavec", "xgetbv1", "xsaves", "nonstop_tsc"],
+      "caches": [
+        { "level": 1, "type": "data", "size_kb": 32, "ways": 8, "line_size": 64, "shared_by_threads": 2 },
+        { "level": 1, "type": "instruction", "size_kb": 32, "ways": 8, "line_size": 64, "shared_by_threads": 2 },
+        { "level": 2, "type": "unified", "size_kb": 256, "ways": 4, "line_size": 64, "shared_by_threads": 2 },
+        { "level": 3, "type": "unified", "size_kb": 8192, "ways": 16, "line_size": 64, "shared_by_threads": 16 }
+      ]
+    },
+    {
+      "cpu": 1,
+      "vendor_id": "GenuineIntel",
+      "family": 6,
+      "model": 158,
+      "stepping": 9,
+      "name": "[Kabylake desktop]",
+      "topology": { "package": 0, "core": 1 },
+      "features": ["fpu", "vme", "de", "pse", "tsc", "msr", "pae", "mce", "cx8", "apic", "sep", "mtrr", "pge", "mca", "cmov", "pat", "pse36", "clflsh", "ds", "acpi", "mmx", "fxsr", "sse", "sse2", "ss", "ht", "tm", "pbe", "sse3", "pclmulqdq", "dtes64", "monitor", "ds-cpl", "vmx", "est", "tm2", "ssse3", "sdbg", "fma", "cx16", "xTPR", "pdcm", "pcid", "sse4_1", "sse4_2", "x2apic", "movbe", "popcnt", "tsc-deadline", "aes", "xsave", "osxsave", "avx", "f16c", "rdrnd", "syscall", "nx", "page1gb", "rdtscp", "lm", "lahf_lm", "abm", "3dnowprefetch", "dts", "ida", "arat", "pln", "ecmd", "ptm", "hwp", "hwp_notify", "hwp_act_window", "hwp_epp", "hdc", "fsgsbase", "tsc_adj", "sgx", "bmi1", "avx2", "smep", "bmi2", "erms", "invpcid", "nofpucs", "mpx", "rdseed", "adx", "smap", "clflushopt", "ipt", "srbds_ctrl", "md_clear", "rtm_always_abort", "rtm_force_abort", "ibrs_ibpb", "stibp", "l1d_flush", "arch_capabilities", "ssbd", "xsaveopt", "xsavec", "xgetbv1", "xsaves", "nonstop_tsc"],
+      "caches": [
+        { "level": 1, "type": "data", "size_kb": 32, "ways": 8, "line_size": 64, "shared_by_threads": 2 },
+        { "level": 1, "type": "instruction", "size_kb": 32, "ways": 8, "line_size": 64, "shared_by_threads": 2 },
+        { "level": 2, "type": "unified", "size_kb": 256, "ways": 4, "line_size": 64, "shared_by_threads": 2 },
+        { "level": 3, "type": "unified", "size_kb": 8192, "ways": 16, "line_size": 64, "shared_by_threads": 16 }
+      ]
+    },
+    {
+      "cpu": 2,
+      "vendor_id": "GenuineIntel",
+      "family": 6,
+      "model": 158,
+      "stepping": 9,
+      "name": "[Kabylake desktop]",
+      "topology": { "package": 0, "core": 2 },
+      "features": ["fpu", "vme", "de", "pse", "tsc", "msr", "pae", "mce", "cx8", "apic", "sep", "mtrr", "pge", "mca", "cmov", "pat", "pse36", "clflsh", "ds", "acpi", "mmx", "fxsr", "sse", "sse2", "ss", "ht", "tm", "pbe", "sse3", "pclmulqdq", "dtes64", "monitor", "ds-cpl", "vmx", "est", "tm2", "ssse3", "sdbg", "fma", "cx16", "xTPR", "pdcm", "pcid", "sse4_1", "sse4_2", "x2apic", "movbe", "popcnt", "tsc-deadline", "aes", "xsave", "osxsave", "avx", "f16c", "rdrnd", "syscall", "nx", "page1gb", "rdtscp", "lm", "lahf_lm", "abm", "3dnowprefetch", "dts", "ida", "arat", "pln", "ecmd", "ptm", "hwp", "hwp_notify", "hwp_act_window", "hwp_epp", "hdc", "fsgsbase", "tsc_adj", "sgx", "bmi1", "avx2", "smep", "bmi2", "erms", "invpcid", "nofpucs", "mpx", "rdseed", "adx", "smap", "clflushopt", "ipt", "srbds_ctrl", "md_clear", "rtm_always_abort", "rtm_force_abort", "ibrs_ibpb", "stibp", "l1d_flush", "arch_capabilities", "ssbd", "xsaveopt", "xsavec", "xgetbv1", "xsaves", "nonstop_tsc"],
+      "caches": [
+        { "level": 1, "type": "data", "size_kb": 32, "ways": 8, "line_size": 64, "shared_by_threads": 2 },
+        { "level": 1, "type": "instruction", "size_kb": 32, "ways": 8, "line_size": 64, "shared_by_threads": 2 },
+        { "level": 2, "type": "unified", "size_kb": 256, "ways": 4, "line_size": 64, "shared_by_threads": 2 },
+        { "level": 3, "type": "unified", "size_kb": 8192, "ways": 16, "line_size": 64, "shared_by_threads": 16 }
+      ]
+    },
+    {
+      "cpu": 3,
+      "vendor_id": "GenuineIntel",
+      "family": 6,
+      "model": 158,
+      "stepping": 9,
+      "name": "[Kabylake desktop]",
+      "topology": { "package": 0, "core": 3 },
+      "features": ["fpu", "vme", "de", "pse", "tsc", "msr", "pae", "mce", "cx8", "apic", "sep", "mtrr", "pge", "mca", "cmov", "pat", "pse36", "clflsh", "ds", "acpi", "mmx", "fxsr", "sse", "sse2", "ss", "ht", "tm", "pbe", "sse3", "pclmulqdq", "dtes64", "monitor", "ds-cpl", "vmx", "est", "tm2", "ssse3", "sdbg", "fma", "cx16", "xTPR", "pdcm", "pcid", "sse4_1", "sse4_2", "x2apic", "movbe", "popcnt", "tsc-deadline", "aes", "xsave", "osxsave", "avx", "f16c", "rdrnd", "syscall", "nx", "page1gb", "rdtscp", "lm", "lahf_lm", "abm", "3dnowprefetch", "dts", "ida", "arat", "pln", "ecmd", "ptm", "hwp", "hwp_notify", "hwp_act_window", "hwp_epp", "hdc", "fsgsbase", "tsc_adj", "sgx", "bmi1", "avx2", "smep", "bmi2", "erms", "invpcid", "nofpucs", "mpx", "rdseed", "adx", "smap", "clflushopt", "ipt", "srbds_ctrl", "md_clear", "rtm_always_abort", "rtm_force_abort", "ibrs_ibpb", "stibp", "l1d_flush", "arch_capabilities", "ssbd", "xsaveopt", "xsavec", "xgetbv1", "xsaves", "nonstop_tsc"],
+      "caches": [
+        { "level": 1, "type": "data", "size_kb": 32, "ways": 8, "line_size": 64, "shared_by_threads": 2 },
+        { "level": 1, "type": "instruction", "size_kb": 32, "ways": 8, "line_size": 64, "shared_by_threads": 2 },
+        { "level": 2, "type": "unified", "size_kb": 256, "ways": 4, "line_size": 64, "shared_by_threads": 2 },
+        { "level": 3, "type": "unified", "size_kb": 8192, "ways": 16, "line_size": 64, "shared_by_threads": 16 }
+      ]
+    },
+    {
+      "cpu": 4,
+      "vendor_id": "GenuineIntel",
+      "family": 6,
+      "model": 158,
+      "stepping": 9,
+      "name": "[Kabylake desktop]",
+      "topology": { "package": 0, "core": 0 },
+      "features": ["fpu", "vme", "de", "pse", "tsc", "msr", "pae", "mce", "cx8", "apic", "sep", "mtrr", "pge", "mca", "cmov", "pat", "pse36", "clflsh", "ds", "acpi", "mmx", "fxsr", "sse", "sse2", "ss", "ht", "tm", "pbe", "sse3", "pclmulqdq", "dtes64", "monitor", "ds-cpl", "vmx", "est", "tm2", "ssse3", "sdbg", "fma", "cx16", "xTPR", "pdcm", "pcid", "sse4_1", "sse4_2", "x2apic", "movbe", "popcnt", "tsc-deadline", "aes", "xsave", "osxsave", "avx", "f16c", "rdrnd", "syscall", "nx", "page1gb", "rdtscp", "lm", "lahf_lm", "abm", "3dnowprefetch", "dts", "ida", "arat", "pln", "ecmd", "ptm", "hwp", "hwp_notify", "hwp_act_window", "hwp_epp", "hdc", "fsgsbase", "tsc_adj", "sgx", "bmi1", "avx2", "smep", "bmi2", "erms", "invpcid", "nofpucs", "mpx", "rdseed", "adx", "smap", "clflushopt", "ipt", "srbds_ctrl", "md_clear", "rtm_always_abort", "rtm_force_abort", "ibrs_ibpb", "stibp", "l1d_flush", "arch_capabilities", "ssbd", "xsaveopt", "xsavec", "xgetbv1", "xsaves", "nonstop_tsc"],
+      "caches": [
+        { "level": 1, "type": "data", "size_kb": 32, "ways": 8, "line_size": 64, "shared_by_threads": 2 },
+        { "level": 1, "type": "instruction", "size_kb": 32, "ways": 8, "line_size": 64, "shared_by_threads": 2 },
+        { "level": 2, "type": "unified", "size_kb": 256, "ways": 4, "line_size": 64, "shared_by_threads": 2 },
+        { "level": 3, "type": "unified", "size_kb": 8192, "ways": 16, "line_size": 64, "shared_by_threads": 16 }
+      ]
+    },
+    {
+      "cpu": 5,
+      "vendor_id": "GenuineIntel",
+      "family": 6,
+      "model": 158,
+      "stepping": 9,
+      "name": "[Kabylake desktop]",
+      "topology": { "package": 0, "core": 1 },
+      "features": ["fpu", "vme", "de", "pse", "tsc", "msr", "pae", "mce", "cx8", "apic", "sep", "mtrr", "pge", "mca", "cmov", "pat", "pse36", "clflsh", "ds", "acpi", "mmx", "fxsr", "sse", "sse2", "ss", "ht", "tm", "pbe", "sse3", "pclmulqdq", "dtes64", "monitor", "ds-cpl", "vmx", "est", "tm2", "ssse3", "sdbg", "fma", "cx16", "xTPR", "pdcm", "pcid", "sse4_1", "sse4_2", "x2apic", "movbe", "popcnt", "tsc-deadline", "aes", "xsave", "osxsave", "avx", "f16c", "rdrnd", "syscall", "nx", "page1gb", "rdtscp", "lm", "lahf_lm", "abm", "3dnowprefetch", "dts", "ida", "arat", "pln", "ecmd", "ptm", "hwp", "hwp_notify", "hwp_act_window", "hwp_epp", "hdc", "fsgsbase", "tsc_adj", "sgx", "bmi1", "avx2", "smep", "bmi2", "erms", "invpcid", "nofpucs", "mpx", "rdseed", "adx", "smap", "clflushopt", "ipt", "srbds_ctrl", "md_clear", "rtm_always_abort", "rtm_force_abort", "ibrs_ibpb", "stibp", "l1d_flush", "arch_capabilities", "ssbd", "xsaveopt", "xsavec", "xgetbv1", "xsaves", "nonstop_tsc"],
+      "caches": [
+        { "level": 1, "type": "data", "size_kb": 32, "ways": 8, "line_size": 64, "shared_by_threads": 2 },
+        { "level": 1, "type": "instruction", "size_kb": 32, "ways": 8, "line_size": 64, "shared_by_threads": 2 },
+        { "level": 2, "type": "unified", "size_kb": 256, "ways": 4, "line_size": 64, "shared_by_threads": 2 },
+        { "level": 3, "type": "unified", "size_kb": 8192, "ways": 16, "line_size": 64, "shared_by_threads": 16 }
+      ]
+    },
+    {
+      "cpu": 6,
+      "vendor_id": "GenuineIntel",
+      "family": 6,
+      "model": 158,
+      "stepping": 9,
+      "name": "[Kabylake desktop]",
+      "topology": { "package": 0, "core": 2 },
+      "features": ["fpu", "vme", "de", "pse", "tsc", "msr", "pae", "mce", "cx8", "apic", "sep", "mtrr", "pge", "mca", "cmov", "pat", "pse36", "clflsh", "ds", "acpi", "mmx", "fxsr", "sse", "sse2", "ss", "ht", "tm", "pbe", "sse3", "pclmulqdq", "dtes64", "monitor", "ds-cpl", "vmx", "est", "tm2", "ssse3", "sdbg", "fma", "cx16", "xTPR", "pdcm", "pcid", "sse4_1", "sse4_2", "x2apic", "movbe", "popcnt", "tsc-deadline", "aes", "xsave", "osxsave", "avx", "f16c", "rdrnd", "syscall", "nx", "page1gb", "rdtscp", "lm", "lahf_lm", "abm", "3dnowprefetch", "dts", "ida", "arat", "pln", "ecmd", "ptm", "hwp", "hwp_notify", "hwp_act_window", "hwp_epp", "hdc", "fsgsbase", "tsc_adj", "sgx", "bmi1", "avx2", "smep", "bmi2", "erms", "invpcid", "nofpucs", "mpx", "rdseed", "adx", "smap", "clflushopt", "ipt", "srbds_ctrl", "md_clear", "rtm_always_abort", "rtm_force_abort", "ibrs_ibpb", "stibp", "l1d_flush", "arch_capabilities", "ssbd", "xsaveopt", "xsavec", "xgetbv1", "xsaves", "nonstop_tsc"],
+      "caches": [
+        { "level": 1, "type": "data", "size_kb": 32, "ways": 8, "line_size": 64, "shared_by_threads": 2 },
+        { "level": 1, "type": "instruction", "size_kb": 32, "ways": 8, "line_size": 64, "shared_by_threads": 2 },
+        { "level": 2, "type": "unified", "size_kb": 256, "ways": 4, "line_size": 64, "shared_by_threads": 2 },
+        { "level": 3, "type": "unified", "size_kb": 8192, "ways": 16, "line_size": 64, "shared_by_threads": 16 }
+      ]
+    },
+    {
+      "cpu": 7,
+      "vendor_id": "GenuineIntel",
+      "family": 6,
+      "model": 158,
+      "stepping": 9,
+      "name": "[Kabylake desktop]",
+      "topology": { "package": 0, "core": 3 },
+      "features": ["fpu", "vme", "de", "pse", "tsc", "msr", "pae", "mce", "cx8", "apic", "sep", "mtrr", "pge", "mca", "cmov", "pat", "pse36", "clflsh", "ds", "acpi", "mmx", "fxsr", "sse", "sse2", "ss", "ht", "tm", "pbe", "sse3", "pclmulqdq", "dtes64", "monitor", "ds-cpl", "vmx", "est", "tm2", "ssse3", "sdbg", "fma", "cx16", "xTPR", "pdcm", "pcid", "sse4_1", "sse4_2", "x2apic", "movbe", "popcnt", "tsc-deadline", "aes", "xsave", "osxsave", "avx", "f16c", "rdrnd", "syscall", "nx", "page1gb", "rdtscp", "lm", "lahf_lm", "abm", "3dnowprefetch", "dts", "ida", "arat", "pln", "ecmd", "ptm", "hwp", "hwp_notify", "hwp_act_window", "hwp_epp", "hdc", "fsgsbase", "tsc_adj", "sgx", "bmi1", "avx2", "smep", "bmi2", "erms", "invpcid", "nofpucs", "mpx", "rdseed", "adx", "smap", "clflushopt", "ipt", "srbds_ctrl", "md_clear", "rtm_always_abort", "rtm_force_abort", "ibrs_ibpb", "stibp", "l1d_flush", "arch_capabilities", "ssbd", "xsaveopt", "xsavec", "xgetbv1", "xsaves", "nonstop_tsc"],
+      "caches": [
+        { "level": 1, "type": "data", "size_kb": 32, "ways": 8, "line_size": 64, "shared_by_threads": 2 },
+        { "level": 1, "type": "instruction", "size_kb": 32, "ways": 8, "line_size": 64, "shared_by_threads": 2 },
+        { "level": 2, "type": "unified", "size_kb": 256, "ways": 4, "line_size": 64, "shared_by_threads": 2 },
+        { "level": 3, "type": "unified", "size_kb": 8192, "ways": 16, "line_size": 64, "shared_by_threads": 16 }
+      ]
+    }
+  ]
+}

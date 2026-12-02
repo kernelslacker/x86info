@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "partial": false,
+  "threads": 1,
+  "sockets": 1,
+  "cores": 1,
+  "cpus": [
+    {
+      "cpu": 0,
+      "vendor_id": "AuthenticAMD",
+      "family": 26,
+      "model": 36,
+      "stepping": 0,
+      "name": "AMD Zen5/Zen6 Series Processor (Strix Point/Gorgon Point)",
+      "topology": { "package": 0, "core": 0 },
+      "features": ["fpu", "vme", "de", "pse", "tsc", "msr", "pae", "mce", "cx8", "apic", "sep", "mtrr", "pge", "mca", "cmov", "pat", "pse36", "clflsh", "mmx", "fxsr", "sse", "sse2", "sse3", "pclmulqdq", "ssse3", "fma", "cx16", "sse4_1", "sse4_2", "x2apic", "movbe", "popcnt", "tsc-deadline", "aes", "xsave", "avx", "f16c", "rdrnd", "1:ecx:31", "syscall", "nx", "mmxext", "ffxsr", "page1gb", "rdtscp", "lm", "lahf_lm", "CmpLegacy", "svm", "LockMovCr0", "abm", "sse4a", "misalignsse", "3dnowprefetch", "osvw", "PerfCtrExtCore", "arat", "fsgsbase", "tsc_adj", "bmi1", "avx2", "smep", "bmi2", "erms", "invpcid", "avx512f", "avx512dq", "rdseed", "adx", "smap", "avx512ifma", "clflushopt", "clwb", "avx512cd", "sha", "avx512bw", "avx512vl", "avx512vbmi", "umip", "pku", "avx512vbmi2", "gfni", "vaes", "vpclmulqdq", "avx512vnni", "avx512bitalg", "avx512vpopcntdq", "rdpid", "movdiri", "movdir64b", "fsrm", "avx512vp2intersect", "ibrs_ibpb", "stibp", "l1d_flush", "arch_capabilities", "ssbd", "avx_vnni", "avx512_bf16", "xsaveopt", "xsavec", "xgetbv1", "xsaves", "overflow_recov", "succor", "clzero", "xsaveerptr", "wbnoinvd", "ibpb", "ibrs", "stibp_always_on", "amd_ssbd", "virt_ssbd", "amd_psfd", "no_nested_data_bp", "lfence_serializing", "null_sel_clr_base", "auto_ibrs", "eraps", "sbpb", "ibpb_brtype", "srso_user_kernel_no", "perfmon_v2"],
+      "caches": [
+        { "level": 1, "type": "data", "size_kb": 64, "ways": 2, "line_size": 64, "shared_by_threads": 1 },
+        { "level": 1, "type": "instruction", "size_kb": 64, "ways": 2, "line_size": 64, "shared_by_threads": 1 },
+        { "level": 2, "type": "unified", "size_kb": 512, "ways": 16, "line_size": 64, "shared_by_threads": 1 },
+        { "level": 3, "type": "unified", "size_kb": 16384, "ways": 16, "line_size": 64, "shared_by_threads": 1 }
+      ]
+    }
+  ]
+}

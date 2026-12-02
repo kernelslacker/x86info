@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "partial": false,
+  "threads": 4,
+  "sockets": 1,
+  "cores": 2,
+  "cpus": [
+    {
+      "cpu": 0,
+      "vendor_id": "GenuineIntel",
+      "family": 6,
+      "model": 58,
+      "stepping": 9,
+      "name": "Core i3-3220 [IvyBridge]",
+      "topology": { "package": 0, "core": 0 },
+      "features": ["fpu", "vme", "de", "pse", "tsc", "msr", "pae", "mce", "cx8", "apic", "sep", "mtrr", "pge", "mca", "cmov", "pat", "pse36", "clflsh", "ds", "acpi", "mmx", "fxsr", "sse", "sse2", "ss", "ht", "tm", "pbe", "sse3", "pclmulqdq", "dtes64", "monitor", "ds-cpl", "vmx", "est", "tm2", "ssse3", "cx16", "xTPR", "pdcm", "pcid", "sse4_1", "sse4_2", "popcnt", "tsc-deadline", "xsave", "osxsave", "avx", "f16c", "syscall", "nx", "rdtscp", "lm", "lahf_lm", "dts", "arat", "pln", "ecmd", "ptm", "fsgsbase", "smep", "erms", "xsaveopt", "nonstop_tsc"],
+      "caches": [
+        { "level": 1, "type": "data", "size_kb": 32, "ways": 8, "line_size": 64, "shared_by_threads": 2 },
+        { "level": 1, "type": "instruction", "size_kb": 32, "ways": 8, "line_size": 64, "shared_by_threads": 2 },
+        { "level": 2, "type": "unified", "size_kb": 256, "ways": 8, "line_size": 64, "shared_by_threads": 2 },
+        { "level": 3, "type": "unified", "size_kb": 3072, "ways": 12, "line_size": 64, "shared_by_threads": 16 }
+      ]
+    },
+    {
+      "cpu": 1,
+      "vendor_id": "GenuineIntel",
+      "family": 6,
+      "model": 58,
+      "stepping": 9,
+      "name": "Core i3-3220 [IvyBridge]",
+      "topology": { "package": 0, "core": 1 },
+      "features": ["fpu", "vme", "de", "pse", "tsc", "msr", "pae", "mce", "cx8", "apic", "sep", "mtrr", "pge", "mca", "cmov", "pat", "pse36", "clflsh", "ds", "acpi", "mmx", "fxsr", "sse", "sse2", "ss", "ht", "tm", "pbe", "sse3", "pclmulqdq", "dtes64", "monitor", "ds-cpl", "vmx", "est", "tm2", "ssse3", "cx16", "xTPR", "pdcm", "pcid", "sse4_1", "sse4_2", "popcnt", "tsc-deadline", "xsave", "osxsave", "avx", "f16c", "syscall", "nx", "rdtscp", "lm", "lahf_lm", "dts", "arat", "pln", "ecmd", "ptm", "fsgsbase", "smep", "erms", "xsaveopt", "nonstop_tsc"],
+      "caches": [
+        { "level": 1, "type": "data", "size_kb": 32, "ways": 8, "line_size": 64, "shared_by_threads": 2 },
+        { "level": 1, "type": "instruction", "size_kb": 32, "ways": 8, "line_size": 64, "shared_by_threads": 2 },
+        { "level": 2, "type": "unified", "size_kb": 256, "ways": 8, "line_size": 64, "shared_by_threads": 2 },
+        { "level": 3, "type": "unified", "size_kb": 3072, "ways": 12, "line_size": 64, "shared_by_threads": 16 }
+      ]
+    },
+    {
+      "cpu": 2,
+      "vendor_id": "GenuineIntel",
+      "family": 6,
+      "model": 58,
+      "stepping": 9,
+      "name": "Core i3-3220 [IvyBridge]",
+      "topology": { "package": 0, "core": 0 },
+      "features": ["fpu", "vme", "de", "pse", "tsc", "msr", "pae", "mce", "cx8", "apic", "sep", "mtrr", "pge", "mca", "cmov", "pat", "pse36", "clflsh", "ds", "acpi", "mmx", "fxsr", "sse", "sse2", "ss", "ht", "tm", "pbe", "sse3", "pclmulqdq", "dtes64", "monitor", "ds-cpl", "vmx", "est", "tm2", "ssse3", "cx16", "xTPR", "pdcm", "pcid", "sse4_1", "sse4_2", "popcnt", "tsc-deadline", "xsave", "osxsave", "avx", "f16c", "syscall", "nx", "rdtscp", "lm", "lahf_lm", "dts", "arat", "pln", "ecmd", "ptm", "fsgsbase", "smep", "erms", "xsaveopt", "nonstop_tsc"],
+      "caches": [
+        { "level": 1, "type": "data", "size_kb": 32, "ways": 8, "line_size": 64, "shared_by_threads": 2 },
+        { "level": 1, "type": "instruction", "size_kb": 32, "ways": 8, "line_size": 64, "shared_by_threads": 2 },
+        { "level": 2, "type": "unified", "size_kb": 256, "ways": 8, "line_size": 64, "shared_by_threads": 2 },
+        { "level": 3, "type": "unified", "size_kb": 3072, "ways": 12, "line_size": 64, "shared_by_threads": 16 }
+      ]
+    },
+    {
+      "cpu": 3,
+      "vendor_id": "GenuineIntel",
+      "family": 6,
+      "model": 58,
+      "stepping": 9,
+      "name": "Core i3-3220 [IvyBridge]",
+      "topology": { "package": 0, "core": 1 },
+      "features": ["fpu", "vme", "de", "pse", "tsc", "msr", "pae", "mce", "cx8", "apic", "sep", "mtrr", "pge", "mca", "cmov", "pat", "pse36", "clflsh", "ds", "acpi", "mmx", "fxsr", "sse", "sse2", "ss", "ht", "tm", "pbe", "sse3", "pclmulqdq", "dtes64", "monitor", "ds-cpl", "vmx", "est", "tm2", "ssse3", "cx16", "xTPR", "pdcm", "pcid", "sse4_1", "sse4_2", "popcnt", "tsc-deadline", "xsave", "osxsave", "avx", "f16c", "syscall", "nx", "rdtscp", "lm", "lahf_lm", "dts", "arat", "pln", "ecmd", "ptm", "fsgsbase", "smep", "erms", "xsaveopt", "nonstop_tsc"],
+      "caches": [
+        { "level": 1, "type": "data", "size_kb": 32, "ways": 8, "line_size": 64, "shared_by_threads": 2 },
+        { "level": 1, "type": "instruction", "size_kb": 32, "ways": 8, "line_size": 64, "shared_by_threads": 2 },
+        { "level": 2, "type": "unified", "size_kb": 256, "ways": 8, "line_size": 64, "shared_by_threads": 2 },
+        { "level": 3, "type": "unified", "size_kb": 3072, "ways": 12, "line_size": 64, "shared_by_threads": 16 }
+      ]
+    }
+  ]
+}

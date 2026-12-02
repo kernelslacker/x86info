@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "partial": false,
+  "threads": 2,
+  "sockets": 1,
+  "cores": 1,
+  "cpus": [
+    {
+      "cpu": 0,
+      "vendor_id": "GenuineIntel",
+      "family": 6,
+      "model": 58,
+      "stepping": 9,
+      "name": "Core i7 3520M [IvyBridge]",
+      "topology": { "package": 2, "core": 0 },
+      "features": ["fpu", "vme", "de", "pse", "tsc", "msr", "pae", "mce", "cx8", "apic", "sep", "mtrr", "pge", "mca", "cmov", "pat", "pse36", "clflsh", "ds", "acpi", "mmx", "fxsr", "sse", "sse2", "ss", "ht", "tm", "pbe"],
+      "caches": []
+    },
+    {
+      "cpu": 1,
+      "vendor_id": "GenuineIntel",
+      "family": 6,
+      "model": 58,
+      "stepping": 9,
+      "name": "Core i7 3520M [IvyBridge]",
+      "topology": { "package": 2, "core": 0 },
+      "features": ["fpu", "vme", "de", "pse", "tsc", "msr", "pae", "mce", "cx8", "apic", "sep", "mtrr", "pge", "mca", "cmov", "pat", "pse36", "clflsh", "ds", "acpi", "mmx", "fxsr", "sse", "sse2", "ss", "ht", "tm", "pbe"],
+      "caches": []
+    }
+  ]
+}

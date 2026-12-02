@@ -7,10 +7,6 @@ Findings come from reading the code.
 
 ## 🟡 Features
 
-- B2. Add versioned JSON output, starting with CPU identity, topology,
-  features, and caches. Give scripts a stable format for comparing hosts and
-  firmware revisions.
-
 ## 🟡 Performance
 
 ## 🟡 Maintainability

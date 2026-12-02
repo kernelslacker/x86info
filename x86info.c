@@ -415,7 +415,8 @@ int main(int argc, char **argv)
 	raise_nofile_limit();
 	parse_command_line(argc, argv);
 
-	printf("x86info " __stringify(VERSION) "\n");
+	if (!opts.json)
+		printf("x86info " __stringify(VERSION) "\n");
 
 	if ((HaveCPUID()) == 0) {
 		printf("No CPUID instruction available.\n");
@@ -429,7 +430,10 @@ int main(int argc, char **argv)
 	}
 
 	cpus = collect_cpus(&nr_cpus, &partial);
-	display_cpus(cpus, nr_cpus, partial);
+	if (opts.json)
+		print_json(cpus, nr_cpus, partial);
+	else
+		display_cpus(cpus, nr_cpus, partial);
 	free(cpus);
 	free(opts.cpu_list);
 

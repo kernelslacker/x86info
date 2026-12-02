@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "partial": false,
+  "threads": 2,
+  "sockets": 1,
+  "cores": 1,
+  "cpus": [
+    {
+      "cpu": 0,
+      "vendor_id": "AuthenticAMD",
+      "family": 26,
+      "model": 36,
+      "stepping": 0,
+      "name": "AMD Zen5/Zen6 Series Processor (Strix Point/Gorgon Point)",
+      "topology": { "package": 0, "core": 0 },
+      "features": ["fpu", "vme", "de", "pse", "tsc", "msr", "pae", "mce", "cx8", "apic", "sep", "mtrr", "pge", "mca", "cmov", "pat", "pse36", "clflsh", "mmx", "fxsr", "sse", "sse2", "ht", "syscall", "nx", "mmxext", "ffxsr", "page1gb", "rdtscp", "lm", "TopoExt"],
+      "caches": []
+    },
+    {
+      "cpu": 1,
+      "vendor_id": "AuthenticAMD",
+      "family": 26,
+      "model": 36,
+      "stepping": 0,
+      "name": "AMD Zen5/Zen6 Series Processor (Strix Point/Gorgon Point)",
+      "topology": { "package": 0, "core": 0 },
+      "features": ["fpu", "vme", "de", "pse", "tsc", "msr", "pae", "mce", "cx8", "apic", "sep", "mtrr", "pge", "mca", "cmov", "pat", "pse36", "clflsh", "mmx", "fxsr", "sse", "sse2", "ht", "syscall", "nx", "mmxext", "ffxsr", "page1gb", "rdtscp", "lm", "TopoExt"],
+      "caches": []
+    }
+  ]
+}

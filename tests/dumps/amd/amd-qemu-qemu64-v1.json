@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "partial": false,
+  "threads": 1,
+  "sockets": 1,
+  "cores": 1,
+  "cpus": [
+    {
+      "cpu": 0,
+      "vendor_id": "AuthenticAMD",
+      "family": 15,
+      "model": 107,
+      "stepping": 1,
+      "name": "Athlon 64 X2 Dual-Core (BH-G1)",
+      "topology": { "package": 0, "core": 0 },
+      "features": ["fpu", "de", "pse", "tsc", "msr", "pae", "mce", "cx8", "apic", "sep", "mtrr", "pge", "mca", "cmov", "pat", "pse36", "clflsh", "mmx", "fxsr", "sse", "sse2", "sse3", "cx16", "1:ecx:31", "syscall", "nx", "lm", "lahf_lm", "svm"],
+      "caches": []
+    }
+  ]
+}

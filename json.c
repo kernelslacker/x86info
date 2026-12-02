@@ -1,0 +1,129 @@
+/*
+ *  Licensed under the terms of the GNU GPL License version 2.
+ *
+ *  --json output. Bump JSON_SCHEMA_VERSION on any change that removes or
+ *  renames a field; adding fields keeps the version.
+ */
+
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <x86info.h>
+
+#define JSON_SCHEMA_VERSION 1
+
+static void json_string(const char *s)
+{
+	putchar('"');
+	for (; *s; s++) {
+		unsigned char ch = *s;
+
+		if (ch == '"' || ch == '\\')
+			printf("\\%c", ch);
+		else if (ch < 0x20 || ch >= 0x7f)
+			printf("\\u%04x", ch);
+		else
+			putchar(ch);
+	}
+	putchar('"');
+}
+
+static const char *cache_type_name(unsigned int type)
+{
+	switch (type) {
+	case 1:
+		return "data";
+	case 2:
+		return "instruction";
+	case 3:
+		return "unified";
+	default:
+		return "unknown";
+	}
+}
+
+/* The 12 character vendor string from CPUID leaf 0. */
+static void get_vendor_string(const struct cpudata *cpu, char *buf)
+{
+	unsigned int ebx = 0, ecx = 0, edx = 0;
+
+	cpuid(cpu->number, 0, NULL, &ebx, &ecx, &edx);
+	memcpy(buf, &ebx, 4);
+	memcpy(buf + 4, &edx, 4);
+	memcpy(buf + 8, &ecx, 4);
+	buf[12] = '\0';
+}
+
+static void json_caches(const struct cpudata *cpu)
+{
+	struct cache_info c[32];
+	unsigned int n = enum_caches(cpu, c, ARRAY_SIZE(c)), i;
+
+	printf("      \"caches\": [");
+	for (i = 0; i < n; i++)
+		printf("%s\n        { \"level\": %u, \"type\": \"%s\", "
+		       "\"size_kb\": %llu, \"ways\": %u, \"line_size\": %u, "
+		       "\"shared_by_threads\": %u }",
+		       i ? "," : "", c[i].level, cache_type_name(c[i].type),
+		       c[i].kb, c[i].ways, c[i].line, c[i].sharing);
+	printf("%s]", n ? "\n      " : "");
+}
+
+static void json_cpu(const struct cpudata *cpu)
+{
+	char vendor[13];
+	struct flag_list flags = collect_feature_flags(cpu);
+	size_t i;
+
+	get_vendor_string(cpu, vendor);
+	printf("    {\n      \"cpu\": %u,\n      \"vendor_id\": ", cpu->number);
+	json_string(vendor);
+	printf(",\n      \"family\": %u,\n      \"model\": %u,\n"
+	       "      \"stepping\": %u,\n      \"name\": ",
+	       cpu->efamily + cpu->family, model(cpu), cpu->stepping);
+	json_string(cpu->name);
+	if (cpu->microcode)
+		printf(",\n      \"microcode\": \"0x%llx\"", cpu->microcode);
+	if (cpu->hypervisor_vendor[0]) {
+		printf(",\n      \"hypervisor\": ");
+		json_string(cpu->hypervisor_vendor);
+	}
+	if (cpu->core_type) {
+		printf(",\n      \"core_type\": ");
+		json_string(core_type_name(cpu));
+	}
+	if (cpu->topology != TOPOLOGY_NONE)
+		printf(",\n      \"topology\": { \"package\": %u, \"core\": %u }",
+		       cpu->phys_proc_id, cpu->cpu_core_id);
+	printf(",\n      \"features\": [");
+	for (i = 0; i < flags.count; i++) {
+		printf("%s", i ? ", " : "");
+		json_string(flags.names[i]);
+	}
+	printf("],\n");
+	json_caches(cpu);
+	printf("\n    }");
+	free_flag_list(&flags);
+}
+
+void print_json(const struct cpudata *cpus, unsigned int n, bool partial)
+{
+	unsigned int i;
+
+	printf("{\n  \"schema_version\": %d,\n  \"x86info_version\": ",
+	       JSON_SCHEMA_VERSION);
+	json_string(__stringify(VERSION));
+	printf(",\n  \"partial\": %s,\n  \"threads\": %u", partial ? "true" : "false", n);
+	if (cpus[0].topology != TOPOLOGY_NONE) {
+		unsigned int sockets, cores;
+
+		topology_counts(cpus, n, &sockets, &cores);
+		printf(",\n  \"sockets\": %u,\n  \"cores\": %u", sockets, cores);
+	}
+	printf(",\n  \"cpus\": [\n");
+	for (i = 0; i < n; i++) {
+		json_cpu(&cpus[i]);
+		printf("%s\n", i + 1 < n ? "," : "");
+	}
+	printf("  ]\n}\n");
+}

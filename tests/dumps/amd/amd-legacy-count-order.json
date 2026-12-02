@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "partial": false,
+  "threads": 3,
+  "sockets": 2,
+  "cores": 3,
+  "cpus": [
+    {
+      "cpu": 0,
+      "vendor_id": "AuthenticAMD",
+      "family": 16,
+      "model": 2,
+      "stepping": 2,
+      "name": "Phenom/Athlon/Sempron/Turion (II)/Opteron (DR-B2)",
+      "topology": { "package": 0, "core": 0 },
+      "features": ["fpu", "vme", "de", "pse", "tsc", "msr", "pae", "mce", "cx8", "apic", "sep", "mtrr", "pge", "mca", "cmov", "pat", "pse36", "clflsh", "mmx", "fxsr", "sse", "sse2", "ht", "syscall", "nx", "mmxext", "ffxsr", "page1gb", "rdtscp", "lm"],
+      "caches": []
+    },
+    {
+      "cpu": 1,
+      "vendor_id": "AuthenticAMD",
+      "family": 16,
+      "model": 2,
+      "stepping": 2,
+      "name": "Phenom/Athlon/Sempron/Turion (II)/Opteron (DR-B2)",
+      "topology": { "package": 0, "core": 3 },
+      "features": ["fpu", "vme", "de", "pse", "tsc", "msr", "pae", "mce", "cx8", "apic", "sep", "mtrr", "pge", "mca", "cmov", "pat", "pse36", "clflsh", "mmx", "fxsr", "sse", "sse2", "ht", "syscall", "nx", "mmxext", "ffxsr", "page1gb", "rdtscp", "lm"],
+      "caches": []
+    },
+    {
+      "cpu": 2,
+      "vendor_id": "AuthenticAMD",
+      "family": 16,
+      "model": 2,
+      "stepping": 2,
+      "name": "Phenom/Athlon/Sempron/Turion (II)/Opteron (DR-B2)",
+      "topology": { "package": 1, "core": 0 },
+      "features": ["fpu", "vme", "de", "pse", "tsc", "msr", "pae", "mce", "cx8", "apic", "sep", "mtrr", "pge", "mca", "cmov", "pat", "pse36", "clflsh", "mmx", "fxsr", "sse", "sse2", "ht", "syscall", "nx", "mmxext", "ffxsr", "page1gb", "rdtscp", "lm"],
+      "caches": []
+    }
+  ]
+}

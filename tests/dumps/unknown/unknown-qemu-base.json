@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "partial": false,
+  "threads": 1,
+  "cpus": [
+    {
+      "cpu": 0,
+      "vendor_id": "",
+      "family": 0,
+      "model": 0,
+      "stepping": 0,
+      "name": "",
+      "features": [],
+      "caches": []
+    }
+  ]
+}

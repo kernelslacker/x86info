@@ -173,6 +173,12 @@ struct flag_info {
 };
 
 extern const struct flag_info cpuid_80000007_edx_flags[32];
+struct flag_list {
+	char **names;
+	size_t count;
+};
+struct flag_list collect_feature_flags(const struct cpudata *cpu);
+void free_flag_list(struct flag_list *list);
 void get_feature_flags(struct cpudata *cpu);
 void display_feature_flags(const struct cpudata *cpu, FILE *out);
 
@@ -208,6 +214,17 @@ unsigned int *read_cpu_list_file(const char *path, unsigned int *count);
 int get_cpu_info_basics(struct cpudata *cpu);
 void identify(struct cpudata *cpu);
 void show_cache_info(struct cpudata *cpu);
+struct cache_info {
+	unsigned int level;
+	unsigned int type;		/* CPUID cache type: 1 data, 2 instruction, 3 unified */
+	unsigned int ways;
+	unsigned int line;
+	unsigned int sharing;		/* logical CPUs that can share it */
+	unsigned long long kb;
+};
+unsigned int enum_caches(const struct cpudata *cpu, struct cache_info *c,
+			 unsigned int max);
+void print_json(const struct cpudata *cpus, unsigned int n, bool partial);
 void show_cache_sharing(const struct cpudata *cpus, unsigned int n);
 const char *format_cache_size(unsigned long long kb, char *buf, size_t len);
 void show_header(struct cpudata *cpu);
@@ -248,6 +265,8 @@ void decode_connector(enum connector type);
 
 unsigned int get_count_order(unsigned int count);
 void get_topology(struct cpudata *head);
+void topology_counts(const struct cpudata *cpus, unsigned int n,
+		     unsigned int *sockets, unsigned int *cores);
 
 struct amd_threads {
 	unsigned int threads;		/* implemented logical CPUs */
@@ -296,6 +315,7 @@ struct options {
 	unsigned int show_MHz;
 	unsigned int show_addr_sizes;
 	unsigned int all_cpus;
+	unsigned int json;
 	unsigned int debug;
 	unsigned int verbose;
 	unsigned int need_root;

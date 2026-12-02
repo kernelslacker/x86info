@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "partial": false,
+  "threads": 1,
+  "sockets": 1,
+  "cores": 1,
+  "cpus": [
+    {
+      "cpu": 0,
+      "vendor_id": "CentaurHauls",
+      "family": 7,
+      "model": 11,
+      "stepping": 3,
+      "name": "Unknown Zhaoxin CPU",
+      "topology": { "package": 0, "core": 0 },
+      "features": ["fpu", "de", "pse", "tsc", "msr", "pae", "mce", "cx8", "apic", "sep", "mtrr", "pge", "mca", "cmov", "pat", "pse36", "clflsh", "acpi", "mmx", "fxsr", "sse", "sse2", "ss", "sse3", "pclmulqdq", "monitor", "ssse3", "fma", "cx16", "sse4_1", "sse4_2", "x2apic", "movbe", "popcnt", "aes", "xsave", "avx", "f16c", "rdrnd", "1:ecx:31", "syscall", "nx", "page1gb", "rdtscp", "lm", "fsgsbase", "bmi1", "avx2", "smep", "bmi2", "rdseed", "adx", "smap", "sha", "umip", "pku", "rdpid", "xsaveopt"],
+      "caches": []
+    }
+  ]
+}

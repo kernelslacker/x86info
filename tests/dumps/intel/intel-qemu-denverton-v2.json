@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "partial": false,
+  "threads": 1,
+  "sockets": 1,
+  "cores": 1,
+  "cpus": [
+    {
+      "cpu": 0,
+      "vendor_id": "GenuineIntel",
+      "family": 6,
+      "model": 95,
+      "stepping": 1,
+      "name": "Atom [Denverton]",
+      "topology": { "package": 0, "core": 0 },
+      "features": ["fpu", "de", "pse", "tsc", "msr", "pae", "mce", "cx8", "apic", "sep", "mtrr", "pge", "mca", "cmov", "pat", "pse36", "clflsh", "mmx", "fxsr", "sse", "sse2", "sse3", "pclmulqdq", "ssse3", "cx16", "sse4_1", "sse4_2", "x2apic", "movbe", "popcnt", "aes", "xsave", "rdrnd", "1:ecx:31", "nx", "page1gb", "rdtscp", "lm", "lahf_lm", "3dnowprefetch", "arat", "fsgsbase", "smep", "erms", "rdseed", "smap", "clflushopt", "sha", "xsaveopt", "xgetbv1"],
+      "caches": [
+        { "level": 1, "type": "data", "size_kb": 32, "ways": 8, "line_size": 64, "shared_by_threads": 1 },
+        { "level": 1, "type": "instruction", "size_kb": 32, "ways": 8, "line_size": 64, "shared_by_threads": 1 },
+        { "level": 2, "type": "unified", "size_kb": 4096, "ways": 16, "line_size": 64, "shared_by_threads": 1 },
+        { "level": 3, "type": "unified", "size_kb": 16384, "ways": 16, "line_size": 64, "shared_by_threads": 1 }
+      ]
+    }
+  ]
+}

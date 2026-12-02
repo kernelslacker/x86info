@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "partial": false,
+  "threads": 1,
+  "sockets": 1,
+  "cores": 1,
+  "cpus": [
+    {
+      "cpu": 0,
+      "vendor_id": "GenuineIntel",
+      "family": 6,
+      "model": 61,
+      "stepping": 4,
+      "name": "Core M/i3/i5/i7 [Broadwell-U/Y]",
+      "topology": { "package": 0, "core": 0 },
+      "features": ["fpu", "vme", "de", "pse", "tsc", "msr", "pae", "mce", "cx8", "apic", "sep", "mtrr", "pge", "mca", "cmov", "pat", "pse36", "clflsh", "ds", "acpi", "mmx", "fxsr", "sse", "sse2", "ss", "ht", "tm", "pbe", "sse3", "pclmulqdq", "dtes64", "monitor", "ds-cpl", "vmx", "est", "tm2", "ssse3", "sdbg", "fma", "cx16", "xTPR", "pdcm", "pcid", "sse4_1", "sse4_2", "x2apic", "movbe", "popcnt", "tsc-deadline", "aes", "xsave", "osxsave", "avx", "f16c", "rdrnd", "syscall", "nx", "page1gb", "rdtscp", "lm", "lahf_lm", "abm", "3dnowprefetch", "dts", "ida", "arat", "pln", "ecmd", "ptm", "fsgsbase", "tsc_adj", "bmi1", "avx2", "smep", "bmi2", "erms", "invpcid", "nofpucs", "rdseed", "adx", "smap", "ipt", "srbds_ctrl", "md_clear", "ibrs_ibpb", "stibp", "l1d_flush", "ssbd", "xsaveopt", "nonstop_tsc"],
+      "caches": [
+        { "level": 1, "type": "data", "size_kb": 32, "ways": 8, "line_size": 64, "shared_by_threads": 2 },
+        { "level": 1, "type": "instruction", "size_kb": 32, "ways": 8, "line_size": 64, "shared_by_threads": 2 },
+        { "level": 2, "type": "unified", "size_kb": 256, "ways": 8, "line_size": 64, "shared_by_threads": 2 },
+        { "level": 3, "type": "unified", "size_kb": 3072, "ways": 12, "line_size": 64, "shared_by_threads": 16 }
+      ]
+    }
+  ]
+}

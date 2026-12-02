@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "partial": false,
+  "threads": 3,
+  "sockets": 2,
+  "cores": 2,
+  "cpus": [
+    {
+      "cpu": 0,
+      "vendor_id": "GenuineIntel",
+      "family": 15,
+      "model": 4,
+      "stepping": 3,
+      "name": "Pentium 4 (Prescott) [N0]",
+      "topology": { "package": 0, "core": 0 },
+      "features": ["fpu", "vme", "de", "pse", "tsc", "msr", "pae", "mce", "cx8", "apic", "sep", "mtrr", "pge", "mca", "cmov", "pat", "pse36", "clflsh", "ds", "acpi", "mmx", "fxsr", "sse", "sse2", "ss", "ht"],
+      "caches": []
+    },
+    {
+      "cpu": 1,
+      "vendor_id": "GenuineIntel",
+      "family": 15,
+      "model": 4,
+      "stepping": 3,
+      "name": "Pentium 4 (Prescott) [N0]",
+      "topology": { "package": 0, "core": 0 },
+      "features": ["fpu", "vme", "de", "pse", "tsc", "msr", "pae", "mce", "cx8", "apic", "sep", "mtrr", "pge", "mca", "cmov", "pat", "pse36", "clflsh", "ds", "acpi", "mmx", "fxsr", "sse", "sse2", "ss", "ht"],
+      "caches": []
+    },
+    {
+      "cpu": 2,
+      "vendor_id": "GenuineIntel",
+      "family": 15,
+      "model": 4,
+      "stepping": 3,
+      "name": "Pentium 4 (Prescott) [N0]",
+      "topology": { "package": 1, "core": 0 },
+      "features": ["fpu", "vme", "de", "pse", "tsc", "msr", "pae", "mce", "cx8", "apic", "sep", "mtrr", "pge", "mca", "cmov", "pat", "pse36", "clflsh", "ds", "acpi", "mmx", "fxsr", "sse", "sse2", "ss", "ht"],
+      "caches": []
+    }
+  ]
+}

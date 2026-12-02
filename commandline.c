@@ -20,6 +20,7 @@ enum {
 	OPT_CONNECTOR,
 	OPT_CPU_LIST,
 	OPT_DEBUG,
+	OPT_JSON,
 	OPT_SHOW_MACHINE_CHECK,
 	OPT_MHZ,
 	OPT_MICROCODE,
@@ -41,6 +42,7 @@ static struct option long_options[] = {
 	{ "debug",              no_argument, NULL, OPT_DEBUG },
 	{ "flags",              no_argument, NULL, 'f' },
 	{ "help",               no_argument, NULL, 'h' },
+	{ "json",               no_argument, NULL, OPT_JSON },
 	{ "mhz",                no_argument, NULL, OPT_MHZ },
 	{ "microcode",          no_argument, NULL, OPT_MICROCODE },
 	{ "mptable",            no_argument, NULL, OPT_MPTABLE },
@@ -70,6 +72,7 @@ static const char *const help_text[] = {
 	[OPT_CONNECTOR] = "Show the CPU socket or slot type",
 	[OPT_CPU_LIST] = "Query only the specified CPU IDs or ranges (e.g. 0,4-7)",
 	[OPT_DEBUG] = "Show extra debugging output",
+	[OPT_JSON] = "Print identity, topology, features and caches as JSON; other output options are ignored",
 	[OPT_SHOW_MACHINE_CHECK] = "Show machine check exception information (root)",
 	[OPT_MHZ] = "Measure the TSC rate and, with readable APERF/MPERF, the core clock after a 6-second warm-up",
 	[OPT_MICROCODE] = "Show the microcode revision (root)",
@@ -176,6 +179,10 @@ void parse_command_line(int argc, char **argv)
 				break;
 			case OPT_DEBUG:  /* --debug */
 				opts.debug = 1;
+				break;
+			case OPT_JSON:  /* --json */
+				opts.json = 1;
+				opts.show_microcode = 1;
 				break;
 			case OPT_SHOW_MACHINE_CHECK:  /* --show-machine-check */
 				opts.need_root = 1;

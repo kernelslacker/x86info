@@ -68,6 +68,13 @@ when advertised.
 .BR \-h ", " \-\-help
 Show a summary of options.
 .TP
+.B \-\-json
+Print CPU identity, topology, feature flags and caches as one JSON document
+instead of the text report; other output options are ignored.
+The top-level
+.I schema_version
+field changes only when a field is removed or renamed.
+.TP
 .B \-\-mhz
 Measure the TSC rate, which is the CPU clock on older CPUs, over a tenth of a
 second.  Where the APERF/MPERF counters can be read (as root, or through the

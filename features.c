@@ -5,13 +5,60 @@
  */
 
 #include <stdio.h>
+#include <stdlib.h>
 #include <string.h>
 #include <x86info.h>
+
+/* When set, flag_decode() collects names instead of printing them. */
+static struct flag_list *collector;
+
+static void flag_list_add(struct flag_list *list, const char *name)
+{
+	size_t i;
+	char **names;
+	char *copy;
+
+	for (i = 0; i < list->count; i++)
+		if (!strcmp(list->names[i], name))
+			return;
+	names = realloc(list->names, (list->count + 1) * sizeof(*names));
+	copy = strdup(name);
+	if (!names || !copy) {
+		perror("malloc");
+		exit(EXIT_FAILURE);
+	}
+	list->names = names;
+	list->names[list->count++] = copy;
+}
+
+static void flag_collect(uint32_t reg, const char *reg_desc,
+			 const struct flag_info flags[])
+{
+	unsigned int i;
+
+	for (i = 0; i < 32; i++) {
+		char buf[48];
+
+		if (!(reg & (UINT32_C(1) << i)))
+			continue;
+		if (flags[i].name) {
+			flag_list_add(collector, flags[i].name);
+		} else {
+			snprintf(buf, sizeof(buf), "%s:%u", reg_desc, i);
+			flag_list_add(collector, buf);
+		}
+	}
+}
 
 static void flag_decode(FILE *out, uint32_t reg, const char *reg_desc,
 			const struct flag_info flags[])
 {
 	unsigned int i;
+
+	if (collector) {
+		flag_collect(reg, reg_desc, flags);
+		return;
+	}
 
 	for (i = 0; i < 32; i++) {
 		const char *name = flags[i].name;
@@ -733,4 +780,36 @@ void display_feature_flags(const struct cpudata *cpu, FILE *out)
 		       longnop < 0 ? "not recorded" : longnop ? "yes" : "no");
 	}
 	fprintf(out, "\n");
+}
+
+/* Every flag name display_feature_flags() would show, without repeats. */
+struct flag_list collect_feature_flags(const struct cpudata *cpu)
+{
+	struct flag_list list = { NULL, 0 };
+	char *text;
+	size_t len;
+	FILE *sink = open_memstream(&text, &len);
+
+	if (!sink) {
+		perror("open_memstream");
+		exit(EXIT_FAILURE);
+	}
+	collector = &list;
+	decode_feature_flags(cpu, sink);
+	show_kvm_flags(cpu, sink);
+	collector = NULL;
+	fclose(sink);
+	free(text);
+	return list;
+}
+
+void free_flag_list(struct flag_list *list)
+{
+	size_t i;
+
+	for (i = 0; i < list->count; i++)
+		free(list->names[i]);
+	free(list->names);
+	list->names = NULL;
+	list->count = 0;
 }

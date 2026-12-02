@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "partial": false,
+  "threads": 1,
+  "sockets": 1,
+  "cores": 1,
+  "cpus": [
+    {
+      "cpu": 0,
+      "vendor_id": "AuthenticAMD",
+      "family": 16,
+      "model": 2,
+      "stepping": 3,
+      "name": "Phenom/Athlon/Sempron/Turion (II)/Opteron (DR-B3)",
+      "microcode": "0x10000c8",
+      "topology": { "package": 0, "core": 0 },
+      "features": ["fpu", "de", "pse", "tsc", "msr", "pae", "mce", "cx8", "apic", "sep", "mtrr", "pge", "mca", "cmov", "pat", "pse36", "clflsh", "mmx", "fxsr", "sse", "sse2", "sse3", "monitor", "cx16", "popcnt", "1:ecx:31", "syscall", "nx", "mmxext", "page1gb", "rdtscp", "lm", "3dnowext", "3dnow", "lahf_lm", "svm", "abm", "sse4a", "hwpstate", "nonstop_tsc"],
+      "caches": []
+    }
+  ]
+}

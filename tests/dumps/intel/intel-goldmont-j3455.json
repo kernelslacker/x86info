@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "partial": false,
+  "threads": 1,
+  "sockets": 1,
+  "cores": 1,
+  "cpus": [
+    {
+      "cpu": 0,
+      "vendor_id": "GenuineIntel",
+      "family": 6,
+      "model": 92,
+      "stepping": 9,
+      "name": "Atom [Goldmont/Apollo Lake]",
+      "topology": { "package": 0, "core": 0 },
+      "features": ["fpu", "vme", "de", "pse", "tsc", "msr", "pae", "mce", "cx8", "apic", "sep", "mtrr", "pge", "mca", "cmov", "pat", "pse36", "clflsh", "ds", "acpi", "mmx", "fxsr", "sse", "sse2", "ss", "ht", "tm", "pbe", "sse3", "pclmulqdq", "dtes64", "ds-cpl", "vmx", "est", "tm2", "ssse3", "sdbg", "cx16", "xTPR", "pdcm", "sse4_1", "sse4_2", "x2apic", "movbe", "popcnt", "tsc-deadline", "aes", "xsave", "osxsave", "rdrnd", "syscall", "nx", "page1gb", "rdtscp", "lm", "lahf_lm", "3dnowprefetch", "dts", "ida", "arat", "pln", "ptm", "fsgsbase", "tsc_adj", "smep", "erms", "nofpucs", "mpx", "pqe", "rdseed", "smap", "clflushopt", "ipt", "sha", "md_clear", "ibrs_ibpb", "stibp", "arch_capabilities", "xsaveopt", "xsavec", "xgetbv1", "xsaves", "nonstop_tsc"],
+      "caches": [
+        { "level": 1, "type": "data", "size_kb": 24, "ways": 6, "line_size": 64, "shared_by_threads": 1 },
+        { "level": 1, "type": "instruction", "size_kb": 32, "ways": 8, "line_size": 64, "shared_by_threads": 1 },
+        { "level": 2, "type": "unified", "size_kb": 1024, "ways": 16, "line_size": 64, "shared_by_threads": 4 }
+      ]
+    }
+  ]
+}

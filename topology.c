@@ -340,6 +340,18 @@ static void show_topology_levels(const struct cpudata *cpu)
 	}
 }
 
+/* Distinct packages and cores among the CPUs. */
+void topology_counts(const struct cpudata *cpus, unsigned int n,
+		     unsigned int *sockets, unsigned int *cores)
+{
+	struct group *g;
+
+	g = group_cpus(cpus, n, 0, sockets);
+	free(g);
+	g = group_cpus(cpus, n, 1, cores);
+	free(g);
+}
+
 void display_topology(struct cpudata *cpus, unsigned int n, bool partial)
 {
 	unsigned int i;

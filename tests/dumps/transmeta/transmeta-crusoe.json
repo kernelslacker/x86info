@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "partial": false,
+  "threads": 1,
+  "cpus": [
+    {
+      "cpu": 0,
+      "vendor_id": "TransmetaCPU",
+      "family": 5,
+      "model": 4,
+      "stepping": 3,
+      "name": "",
+      "features": ["fpu", "vme", "de", "pse", "tsc", "msr", "pae", "mce", "cx8", "sep", "mtrr", "pge", "mca", "cmov", "pat", "pse36", "mmx", "fxsr", "sse"],
+      "caches": []
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "partial": false,
+  "threads": 1,
+  "sockets": 1,
+  "cores": 1,
+  "cpus": [
+    {
+      "cpu": 0,
+      "vendor_id": "AuthenticAMD",
+      "family": 21,
+      "model": 2,
+      "stepping": 0,
+      "name": "AMD FX Series Processor (OR-C0)",
+      "topology": { "package": 0, "core": 0 },
+      "features": ["fpu", "de", "pse", "tsc", "msr", "pae", "mce", "cx8", "apic", "sep", "mtrr", "pge", "mca", "cmov", "pat", "pse36", "clflsh", "mmx", "fxsr", "sse", "sse2", "sse3", "pclmulqdq", "ssse3", "fma", "cx16", "sse4_1", "sse4_2", "popcnt", "aes", "xsave", "avx", "f16c", "1:ecx:31", "syscall", "nx", "page1gb", "rdtscp", "lm", "lahf_lm", "svm", "abm", "sse4a", "3dnowprefetch"],
+      "caches": []
+    }
+  ]
+}

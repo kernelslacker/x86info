@@ -1,6 +1,7 @@
 #!/bin/sh
 # Run the replay build of x86info against each dump and diff the output with
-# the matching .out (default options), .v.out (-v) and .msr.out (root) files,
+# the matching .out (default options), .v.out (-v), .json (--json) and
+# .msr.out (root) files,
 # and check that the raw CPUID dump replays to the same dump. Regenerate
 # the goldens with UPDATE=1.
 #
@@ -76,6 +77,35 @@ tidy() {
 	fi
 }
 
+# json <dump>: --json output must parse and match <dump>.json, minus the
+# version line
+json() {
+	dump=$1
+	name=$(basename "$dump")-json
+	golden=${dump%.dump}.json
+
+	if ! raw=$(X86INFO_CPUID_DUMP=$dump "$bin" --json); then
+		echo "FAIL $name: $bin exited unsuccessfully"
+		fail=1
+		return
+	fi
+	if ! printf '%s\n' "$raw" | python3 -m json.tool > /dev/null; then
+		echo "FAIL $name: invalid JSON"
+		fail=1
+		return
+	fi
+	actual=$(printf '%s\n' "$raw" | grep -v '"x86info_version"')
+	if [ -n "$UPDATE" ]; then
+		printf '%s\n' "$actual" > "$golden"
+	elif printf '%s\n' "$actual" | diff -u "$golden" - > /dev/null; then
+		echo "PASS $name"
+	else
+		echo "FAIL $name"
+		printf '%s\n' "$actual" | diff -u "$golden" -
+		fail=1
+	fi
+}
+
 for dump in "$dir"/*/*.dump; do
 	if [ ! -f "$dump" ]; then
 		echo "FAIL: no CPUID dumps found in $dir/<vendor>/"
@@ -86,6 +116,7 @@ for dump in "$dir"/*/*.dump; do
 	if grep -Eq '^root[[:space:]]*$' "$dump"; then
 		golden "$dump" msr.out --mtrr --pm -m --show-machine-check --microcode
 	fi
+	json "$dump"
 	roundtrip "$dump"
 	tidy "$dump"
 done

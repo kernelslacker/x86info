@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "partial": false,
+  "threads": 1,
+  "sockets": 1,
+  "cores": 1,
+  "cpus": [
+    {
+      "cpu": 0,
+      "vendor_id": "GenuineIntel",
+      "family": 4,
+      "model": 8,
+      "stepping": 0,
+      "name": "i486 DX4",
+      "topology": { "package": 0, "core": 0 },
+      "features": ["fpu", "pse", "1:ecx:31"],
+      "caches": []
+    }
+  ]
+}

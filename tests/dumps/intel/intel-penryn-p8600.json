@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "partial": false,
+  "threads": 2,
+  "sockets": 1,
+  "cores": 2,
+  "cpus": [
+    {
+      "cpu": 0,
+      "vendor_id": "GenuineIntel",
+      "family": 6,
+      "model": 23,
+      "stepping": 10,
+      "name": "Core 2 Duo P8600 [Penryn] [R0]",
+      "topology": { "package": 0, "core": 0 },
+      "features": ["fpu", "vme", "de", "pse", "tsc", "msr", "pae", "mce", "cx8", "apic", "sep", "mtrr", "pge", "mca", "cmov", "pat", "pse36", "clflsh", "ds", "acpi", "mmx", "fxsr", "sse", "sse2", "ss", "ht", "tm", "pbe", "sse3", "dtes64", "monitor", "ds-cpl", "vmx", "smx", "est", "tm2", "ssse3", "cx16", "xTPR", "pdcm", "sse4_1", "xsave", "osxsave", "syscall", "nx", "lm", "lahf_lm", "dts"],
+      "caches": [
+        { "level": 1, "type": "data", "size_kb": 32, "ways": 8, "line_size": 64, "shared_by_threads": 1 },
+        { "level": 1, "type": "instruction", "size_kb": 32, "ways": 8, "line_size": 64, "shared_by_threads": 1 },
+        { "level": 2, "type": "unified", "size_kb": 3072, "ways": 12, "line_size": 64, "shared_by_threads": 2 }
+      ]
+    },
+    {
+      "cpu": 1,
+      "vendor_id": "GenuineIntel",
+      "family": 6,
+      "model": 23,
+      "stepping": 10,
+      "name": "Core 2 Duo [Wolfdale]",
+      "topology": { "package": 0, "core": 1 },
+      "features": ["fpu", "vme", "de", "pse", "tsc", "msr", "pae", "mce", "cx8", "apic", "sep", "mtrr", "pge", "mca", "cmov", "pat", "pse36", "clflsh", "ds", "acpi", "mmx", "fxsr", "sse", "sse2", "ss", "ht", "tm", "pbe", "sse3", "dtes64", "monitor", "ds-cpl", "vmx", "smx", "est", "tm2", "ssse3", "cx16", "xTPR", "pdcm", "sse4_1", "xsave", "osxsave", "syscall", "nx", "lm", "lahf_lm", "dts"],
+      "caches": [
+        { "level": 1, "type": "data", "size_kb": 32, "ways": 8, "line_size": 64, "shared_by_threads": 1 },
+        { "level": 1, "type": "instruction", "size_kb": 32, "ways": 8, "line_size": 64, "shared_by_threads": 1 },
+        { "level": 2, "type": "unified", "size_kb": 3072, "ways": 12, "line_size": 64, "shared_by_threads": 2 }
+      ]
+    }
+  ]
+}

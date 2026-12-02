@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "partial": false,
+  "threads": 1,
+  "sockets": 1,
+  "cores": 1,
+  "cpus": [
+    {
+      "cpu": 0,
+      "vendor_id": "GenuineIntel",
+      "family": 5,
+      "model": 4,
+      "stepping": 3,
+      "name": "Pentium MMX",
+      "topology": { "package": 0, "core": 0 },
+      "features": ["fpu", "de", "pse", "tsc", "msr", "mce", "cx8", "apic", "mmx", "1:ecx:31"],
+      "caches": []
+    }
+  ]
+}

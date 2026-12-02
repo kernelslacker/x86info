@@ -19,6 +19,44 @@ const char *format_cache_size(unsigned long long kb, char *buf, size_t len)
 	return buf;
 }
 
+/* Cache leaf for the vendor, or 0 if none enumerates caches. */
+static unsigned int cache_leaf(const struct cpudata *cpu)
+{
+	if (cpu->vendor == VENDOR_INTEL && cpu->cpuid_level >= 4)
+		return 4;
+	if (cpu->vendor == VENDOR_AMD && family(cpu) >= 0x17 &&
+	    cpu->maxei >= 0x8000001d)
+		return 0x8000001d;
+	return 0;
+}
+
+/* Fill c[] from leaf 4 / 0x8000001D; returns the number of caches. */
+unsigned int enum_caches(const struct cpudata *cpu, struct cache_info *c,
+			 unsigned int max)
+{
+	unsigned int leaf = cache_leaf(cpu), n = 0, sub;
+
+	if (!leaf)
+		return 0;
+	for (sub = 0; sub < max; sub++) {
+		unsigned int eax, ebx, ecx, edx;
+
+		cpuid_count(cpu->number, leaf, sub, &eax, &ebx, &ecx, &edx);
+		if ((eax & 0x1f) == 0)
+			break;
+		c[n].type = eax & 0x1f;
+		c[n].level = (eax >> 5) & 7;
+		c[n].sharing = ((eax >> 14) & 0xfff) + 1;
+		c[n].ways = ((ebx >> 22) & 0x3ff) + 1;
+		c[n].line = (ebx & 0xfff) + 1;
+		c[n].kb = (unsigned long long)c[n].ways *
+			  (((ebx >> 12) & 0x3ff) + 1) * c[n].line *
+			  ((unsigned long long)ecx + 1) / 1024;
+		n++;
+	}
+	return n;
+}
+
 struct llc {
 	unsigned int level;
 	unsigned int shift;	/* APIC ID bits below the sharing domain */
@@ -29,33 +67,17 @@ struct llc {
 /* Find the last-level data/unified cache and the APIC ID of this CPU. */
 static int get_llc(const struct cpudata *cpu, struct llc *llc)
 {
-	unsigned int leaf, sub, eax, ebx, ecx, edx;
-	unsigned int share = 0;
-
-	if (cpu->vendor == VENDOR_INTEL && cpu->cpuid_level >= 4)
-		leaf = 4;
-	else if (cpu->vendor == VENDOR_AMD && family(cpu) >= 0x17 &&
-		 cpu->maxei >= 0x8000001d)
-		leaf = 0x8000001d;
-	else
-		return 0;
+	struct cache_info c[32];
+	unsigned int n = enum_caches(cpu, c, ARRAY_SIZE(c)), i;
+	unsigned int share = 0, ebx, edx;
 
 	memset(llc, 0, sizeof(*llc));
-	for (sub = 0; sub < 32; sub++) {
-		unsigned int type, level;
-
-		cpuid_count(cpu->number, leaf, sub, &eax, &ebx, &ecx, &edx);
-		type = eax & 0x1f;
-		if (type == 0)
-			break;
-		level = (eax >> 5) & 7;
-		if (type == 2 || level < llc->level)
+	for (i = 0; i < n; i++) {
+		if (c[i].type == 2 || c[i].level < llc->level)
 			continue;
-		llc->level = level;
-		share = ((eax >> 14) & 0xfff) + 1;
-		llc->kb = ((unsigned long long)(((ebx >> 22) & 0x3ff) + 1) *
-			   (((ebx >> 12) & 0x3ff) + 1) * ((ebx & 0xfff) + 1) *
-			   ((unsigned long long)ecx + 1)) / 1024;
+		llc->level = c[i].level;
+		llc->kb = c[i].kb;
+		share = c[i].sharing;
 	}
 	if (!llc->level)
 		return 0;
