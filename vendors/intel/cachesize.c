@@ -463,14 +463,14 @@ void show_intel_caches(struct cpudata *cpu)
 	print_kind(cpu, bytes, count, K_L1D);
 	print_kind(cpu, bytes, count, K_L2);
 	print_kind(cpu, bytes, count, K_L3);
-	if (!use_leaf4)
-		print_cache_totals(cpu);
 	/* The cache descriptor 0xff means the CPU doesn't provide any
 	 * cache information in cpuid.2. It is instead provided in
 	 * cpuid.4.
 	 */
 	if (use_leaf4)
 		show_leaf4_caches(cpu);
+	else
+		print_cache_totals(cpu);
 	print_kind(cpu, bytes, count, K_PREFETCH);
 	printf("TLB info\n");
 	if (use_leaf18)
