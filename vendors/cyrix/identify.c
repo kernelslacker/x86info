@@ -26,43 +26,39 @@ static void decode_cyrix_tlb(int x)
 /* Cyrix-specific information */
 void identify_cyrix(struct cpudata *cpu)
 {
-	unsigned int eax, ebx, ecx, edx;
-	int known = 1;
+	unsigned int eax;
+	const char *name = NULL;
 
 	switch (tuple(cpu) & 0xff0) {
-		case 0x450:	add_to_cpuname("MediaGX");
-				break;
-
-		case 0x520:	if (cpu->stepping == 4)
-					add_to_cpuname("GXm");
-				else
-					add_to_cpuname("6x86");
-				break;
-
-		case 0x600:	add_to_cpuname("6x86/MX");
-				break;
-		case 0x620:	add_to_cpuname("MII");
-				break;
-		default:	add_to_cpuname("Unknown CPU");
-				known = 0;
-				break;
+	case 0x450:
+		name = "MediaGX";
+		break;
+	case 0x520:
+		name = cpu->stepping == 4 ? "GXm" : "6x86";
+		break;
+	case 0x600:
+		name = "6x86/MX";
+		break;
+	case 0x620:
+		name = "MII";
+		break;
 	}
 
-	/* The extended family only refines an unrecognised tuple */
-	if (known)
-		return;
-
-	if (cpu->maxei >= 0x80000001) {
-		cpuid (cpu->number, 0x80000001, &eax, &ebx, &ecx, &edx);
+	if (!name && cpu->maxei >= 0x80000001) {
+		cpuid(cpu->number, 0x80000001, &eax, NULL, NULL, NULL);
 		switch ((eax >> 8) & 0xf) {
-			case 4:	add_to_cpuname("MediaGX");
-					break;
-			case 5:	add_to_cpuname("6x86/GXm");
-					break;
-			case 6:	add_to_cpuname("6x86/MX");
-					break;
+		case 4:
+			name = "MediaGX";
+			break;
+		case 5:
+			name = "6x86/GXm";
+			break;
+		case 6:
+			name = "6x86/MX";
+			break;
 		}
 	}
+	add_to_cpuname(name ? name : "Unknown CPU");
 }
 
 void show_cyrix_cache(struct cpudata *cpu)
