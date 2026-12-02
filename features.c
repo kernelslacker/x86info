@@ -9,9 +9,6 @@
 #include <string.h>
 #include <x86info.h>
 
-/* When set, flag_decode() collects names instead of printing them. */
-static struct flag_list *collector;
-
 static void flag_list_add(struct flag_list *list, const char *name)
 {
 	size_t i;
@@ -29,7 +26,7 @@ static void flag_list_add(struct flag_list *list, const char *name)
 	list->names[list->count++] = copy;
 }
 
-static void flag_collect(uint32_t reg, const char *reg_desc,
+static void flag_collect(struct flag_list *collector, uint32_t reg, const char *reg_desc,
 			 const struct flag_info flags[])
 {
 	unsigned int i;
@@ -48,13 +45,13 @@ static void flag_collect(uint32_t reg, const char *reg_desc,
 	}
 }
 
-static void flag_decode(FILE *out, uint32_t reg, const char *reg_desc,
+static void flag_decode(FILE *out, struct flag_list *collector, uint32_t reg, const char *reg_desc,
 			const struct flag_info flags[])
 {
 	unsigned int i;
 
 	if (collector) {
-		flag_collect(reg, reg_desc, flags);
+		flag_collect(collector, reg, reg_desc, flags);
 		return;
 	}
 
@@ -436,75 +433,77 @@ static const struct flag_info cpuid_80000022_eax_flags[32] = {
 	[2] = { "lbr_pmc_freeze", NULL },
 };
 
-static void show_extra_flags(const struct cpudata *cpu, FILE *out)
+static void show_extra_flags(const struct cpudata *cpu, FILE *out,
+			    struct flag_list *collector)
 {
 	unsigned int eax = 0, ebx = 0, ecx = 0, edx = 0;
 
 	if (cpu->cpuid_level < 0x06 && cpu->maxei < 0x80000007)
 		return;
-	fprintf(out, "\nAdditional feature flags:\n");
+	if (out)
+		fprintf(out, "\nAdditional feature flags:\n");
 
 	if (cpu->cpuid_level >= 0x06) {
 		cpuid(cpu->number, 0x06, &eax, &ebx, &ecx, &edx);
-		flag_decode(out, eax, "6:eax", cpuid_06_eax_flags);
+		flag_decode(out, collector, eax, "6:eax", cpuid_06_eax_flags);
 	}
 
 	if (cpu->cpuid_level >= 0x07) {
 		unsigned int max_subleaf;
 		cpuid_count(cpu->number, 0x07, 0, &eax, &ebx, &ecx, &edx);
 		max_subleaf = eax;
-		flag_decode(out, ebx, "7:ebx", cpuid_07_ebx_flags);
-		flag_decode(out, ecx, "7:ecx", cpuid_07_ecx_flags);
-		flag_decode(out, edx, "7:edx", cpuid_07_edx_flags);
+		flag_decode(out, collector, ebx, "7:ebx", cpuid_07_ebx_flags);
+		flag_decode(out, collector, ecx, "7:ecx", cpuid_07_ecx_flags);
+		flag_decode(out, collector, edx, "7:edx", cpuid_07_edx_flags);
 
 		if (max_subleaf >= 1) {
 			cpuid_count(cpu->number, 0x07, 1, &eax, &ebx, &ecx, &edx);
-			flag_decode(out, eax, "7.1:eax", cpuid_07_1_eax_flags);
-			flag_decode(out, ebx, "7.1:ebx", cpuid_07_1_ebx_flags);
-			flag_decode(out, edx, "7.1:edx", cpuid_07_1_edx_flags);
+			flag_decode(out, collector, eax, "7.1:eax", cpuid_07_1_eax_flags);
+			flag_decode(out, collector, ebx, "7.1:ebx", cpuid_07_1_ebx_flags);
+			flag_decode(out, collector, edx, "7.1:edx", cpuid_07_1_edx_flags);
 		}
 
 		if (max_subleaf >= 2) {
 			cpuid_count(cpu->number, 0x07, 2, &eax, &ebx, &ecx, &edx);
-			flag_decode(out, edx, "7.2:edx", cpuid_07_2_edx_flags);
+			flag_decode(out, collector, edx, "7.2:edx", cpuid_07_2_edx_flags);
 		}
 	}
 
 	if (cpu->cpuid_level >= 0x0d) {
 		cpuid_count(cpu->number, 0x0d, 1, &eax, &ebx, &ecx, &edx);
-		flag_decode(out, eax, "d.1:eax", cpuid_0d_1_eax_flags);
+		flag_decode(out, collector, eax, "d.1:eax", cpuid_0d_1_eax_flags);
 	}
 
 	if (cpu->maxei >= 0x80000007)
-		flag_decode(out, cpu->apm_edx, "80000007:edx", cpuid_80000007_edx_flags);
+		flag_decode(out, collector, cpu->apm_edx, "80000007:edx", cpuid_80000007_edx_flags);
 
 	if (cpu->vendor != VENDOR_AMD)
 		return;
 
 	if (cpu->maxei >= 0x80000007) {
 		cpuid(cpu->number, 0x80000007, NULL, &ebx, NULL, NULL);
-		flag_decode(out, ebx, "80000007:ebx", cpuid_80000007_ebx_flags);
+		flag_decode(out, collector, ebx, "80000007:ebx", cpuid_80000007_ebx_flags);
 	}
 	if (cpu->maxei >= 0x80000008) {
 		cpuid(cpu->number, 0x80000008, NULL, &ebx, NULL, NULL);
-		flag_decode(out, ebx, "80000008:ebx", cpuid_80000008_ebx_flags);
+		flag_decode(out, collector, ebx, "80000008:ebx", cpuid_80000008_ebx_flags);
 	}
 	if (cpu->maxei >= 0x8000001f) {
 		cpuid(cpu->number, 0x8000001f, &eax, NULL, NULL, NULL);
-		flag_decode(out, eax, "8000001f:eax", cpuid_8000001f_eax_flags);
+		flag_decode(out, collector, eax, "8000001f:eax", cpuid_8000001f_eax_flags);
 	}
 	if (cpu->maxei >= 0x80000020) {
 		cpuid_count(cpu->number, 0x80000020, 0, NULL, &ebx, NULL, NULL);
-		flag_decode(out, ebx, "80000020:ebx", cpuid_80000020_ebx_flags);
+		flag_decode(out, collector, ebx, "80000020:ebx", cpuid_80000020_ebx_flags);
 	}
 	if (cpu->maxei >= 0x80000021) {
 		cpuid(cpu->number, 0x80000021, &eax, NULL, &ecx, NULL);
-		flag_decode(out, eax, "80000021:eax", cpuid_80000021_eax_flags);
-		flag_decode(out, ecx, "80000021:ecx", cpuid_80000021_ecx_flags);
+		flag_decode(out, collector, eax, "80000021:eax", cpuid_80000021_eax_flags);
+		flag_decode(out, collector, ecx, "80000021:ecx", cpuid_80000021_ecx_flags);
 	}
 	if (cpu->maxei >= 0x80000022) {
 		cpuid_count(cpu->number, 0x80000022, 0, &eax, NULL, NULL, NULL);
-		flag_decode(out, eax, "80000022:eax", cpuid_80000022_eax_flags);
+		flag_decode(out, collector, eax, "80000022:eax", cpuid_80000022_eax_flags);
 	}
 }
 
@@ -658,49 +657,58 @@ static const struct flag_info transmeta_cap_flags[32] = {
 };
 
 
-static void decode_feature_flags(const struct cpudata *cpu, FILE *out)
+static void decode_feature_flags(const struct cpudata *cpu, FILE *out,
+			    struct flag_list *collector)
 {
 	unsigned int eax, ebx, ecx, edx;
 
-	fprintf(out, "Feature flags:\n");
-	flag_decode(out, cpu->flags_edx, "1:edx", generic_cap_flags);
+	if (out)
+		fprintf(out, "Feature flags:\n");
+	flag_decode(out, collector, cpu->flags_edx, "1:edx", generic_cap_flags);
 
 	/* Vendor specific extensions. */
 	switch (cpu->vendor) {
 		case VENDOR_AMD:
 		case VENDOR_INTEL:
-			flag_decode(out, cpu->flags_ecx, "1:ecx", cap_generic_ecx_flags);
-			fprintf(out, "\n");
+			flag_decode(out, collector, cpu->flags_ecx, "1:ecx", cap_generic_ecx_flags);
+			if (out)
+				fprintf(out, "\n");
 			if (cpu->maxei < 0x80000001)
 				break;
-			fprintf(out, "Extended feature flags:\n");
-			flag_decode(out, cpu->eflags_edx, "80000001:edx", cap_extended_edx_flags);
-			flag_decode(out, cpu->eflags_ecx, "80000001:ecx", cap_extended_ecx_flags);
+			if (out)
+				fprintf(out, "Extended feature flags:\n");
+			flag_decode(out, collector, cpu->eflags_edx, "80000001:edx", cap_extended_edx_flags);
+			flag_decode(out, collector, cpu->eflags_ecx, "80000001:ecx", cap_extended_ecx_flags);
 			break;
 
 		case VENDOR_CENTAUR:
-			flag_decode(out, cpu->flags_ecx, "1:ecx", cap_generic_ecx_flags);
-			fprintf(out, "\n");
-			fprintf(out, "Extended feature flags:\n");
+			flag_decode(out, collector, cpu->flags_ecx, "1:ecx", cap_generic_ecx_flags);
+			if (out)
+				fprintf(out, "\n");
+			if (out)
+				fprintf(out, "Extended feature flags:\n");
 			if (cpu->maxei >= 0x80000001)
-				flag_decode(out, cpu->eflags_edx, "80000001:edx", cap_extended_edx_flags);
+				flag_decode(out, collector, cpu->eflags_edx, "80000001:edx", cap_extended_edx_flags);
 			if (cpu->maxei2 >= 0xc0000001) {
 				cpuid(cpu->number, 0xc0000001, &eax, &ebx, &ecx, &edx);
-				flag_decode(out, edx, "c0000001:edx", centaur_cap_extended_edx_flags);
+				flag_decode(out, collector, edx, "c0000001:edx", centaur_cap_extended_edx_flags);
 			}
 			break;
 
 		case VENDOR_TRANSMETA:
-			fprintf(out, "\n");
+			if (out)
+				fprintf(out, "\n");
 			if (cpu->transmeta_max_leaf > CPUID_TRANSMETA_BASE) {
-				fprintf(out, "Extended feature flags:\n");
+				if (out)
+					fprintf(out, "Extended feature flags:\n");
 				cpuid(cpu->number, CPUID_TRANSMETA_BASE + 1, NULL, NULL, NULL, &edx);
-				flag_decode(out, edx, "80860001:edx", transmeta_cap_flags);
+				flag_decode(out, collector, edx, "80860001:edx", transmeta_cap_flags);
 			}
 			break;
 
 		case VENDOR_CYRIX:
-			fprintf(out, "\n");
+			if (out)
+				fprintf(out, "\n");
 			break;
 
 		case VENDOR_NATSEMI:
@@ -711,13 +719,14 @@ static void decode_feature_flags(const struct cpudata *cpu, FILE *out)
 		case VENDOR_UNKNOWN:
 		default:
 			/* Unknown manufacturer: use the architectural ECX bits */
-			flag_decode(out, cpu->flags_ecx, "1:ecx", cap_generic_ecx_flags);
+			flag_decode(out, collector, cpu->flags_ecx, "1:ecx", cap_generic_ecx_flags);
 			break;
 	}
 
-	show_extra_flags(cpu, out);
+	show_extra_flags(cpu, out, collector);
 
-	fprintf(out, "\n");
+	if (out)
+		fprintf(out, "\n");
 }
 
 /* CPUID 0x40000001 under KVM (Linux KVM CPUID ABI). */
@@ -746,7 +755,8 @@ static const struct flag_info kvm_hints[32] = {
 	[0] = { "kvm_realtime", "Bounded virtual CPU preemption" },
 };
 
-static void show_kvm_flags(const struct cpudata *cpu, FILE *out)
+static void show_kvm_flags(const struct cpudata *cpu, FILE *out,
+			    struct flag_list *collector)
 {
 	const unsigned int leaf = CPUID_HYPERVISOR_BASE + 1;
 	unsigned int eax, edx;
@@ -757,23 +767,25 @@ static void show_kvm_flags(const struct cpudata *cpu, FILE *out)
 		return;
 
 	if (eax) {
-		fputs("KVM features:\n", out);
-		flag_decode(out, eax, "40000001:eax", kvm_features);
-		if (!opts.verbose)
+		if (out)
+			fputs("KVM features:\n", out);
+		flag_decode(out, collector, eax, "40000001:eax", kvm_features);
+		if (out && !opts.verbose)
 			fputc('\n', out);
 	}
 	if (edx) {
-		fputs("KVM performance hints:\n", out);
-		flag_decode(out, edx, "40000001:edx", kvm_hints);
-		if (!opts.verbose)
+		if (out)
+			fputs("KVM performance hints:\n", out);
+		flag_decode(out, collector, edx, "40000001:edx", kvm_hints);
+		if (out && !opts.verbose)
 			fputc('\n', out);
 	}
 }
 
 void display_feature_flags(const struct cpudata *cpu, FILE *out)
 {
-	decode_feature_flags(cpu, out);
-	show_kvm_flags(cpu, out);
+	decode_feature_flags(cpu, out, NULL);
+	show_kvm_flags(cpu, out, NULL);
 	if (!bind_cpu(cpu->number)) {
 		int longnop = host_longnop();
 
@@ -787,20 +799,9 @@ void display_feature_flags(const struct cpudata *cpu, FILE *out)
 struct flag_list collect_feature_flags(const struct cpudata *cpu)
 {
 	struct flag_list list = { NULL, 0 };
-	char *text;
-	size_t len;
-	FILE *sink = open_memstream(&text, &len);
 
-	if (!sink) {
-		perror("open_memstream");
-		exit(EXIT_FAILURE);
-	}
-	collector = &list;
-	decode_feature_flags(cpu, sink);
-	show_kvm_flags(cpu, sink);
-	collector = NULL;
-	fclose(sink);
-	free(text);
+	decode_feature_flags(cpu, NULL, &list);
+	show_kvm_flags(cpu, NULL, &list);
 	return list;
 }
 

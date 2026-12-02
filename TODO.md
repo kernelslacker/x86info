@@ -24,12 +24,6 @@ use the existing fixtures unless an item specifies a synthetic input.
 
 ## 🟡 Maintainability
 
-- D6. `features.c:787` — Collecting JSON flag names depends on a global
-  collector pointer and a throwaway memory stream for text headings.
-  Pass the output destination or flag visitor explicitly through the
-  decoder so JSON can consume flags directly. Keep unknown-bit names,
-  ordering and duplicate suppression covered by existing goldens. **Sonnet**
-
 ## 🟡 Clean-ups / Style
 
 ## 🟡 Tests & docs
