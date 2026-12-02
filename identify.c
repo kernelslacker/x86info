@@ -58,6 +58,10 @@ int get_cpu_info_basics(struct cpudata *cpu)
 	maxi &= 0xffff;		/* The high-order word is non-zero on some Cyrix CPUs */
 	cpu->cpuid_level = sane_max_leaf(maxi, 0);
 
+	memcpy(cpu->vendor_id, &vendor, 4);
+	memcpy(cpu->vendor_id + 4, &vendor_edx, 4);
+	memcpy(cpu->vendor_id + 8, &vendor_ecx, 4);
+	cpu->vendor_id[12] = '\0';
 	cpu->vendor = vendor_from_cpuid(vendor, vendor_edx);
 	if (cpu->vendor == VENDOR_UNKNOWN && !unknown_vendor_reported) {
 		fprintf(opts.json || opts.capture ? stderr : stdout, "Unknown vendor (%.4s%.4s%.4s)\n",

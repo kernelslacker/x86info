@@ -7,7 +7,6 @@
 
 #include <stdio.h>
 #include <stdlib.h>
-#include <string.h>
 #include <x86info.h>
 
 #define JSON_SCHEMA_VERSION 1
@@ -42,18 +41,6 @@ static const char *cache_type_name(unsigned int type)
 	}
 }
 
-/* The 12 character vendor string from CPUID leaf 0. */
-static void get_vendor_string(const struct cpudata *cpu, char *buf)
-{
-	unsigned int ebx = 0, ecx = 0, edx = 0;
-
-	cpuid(cpu->number, 0, NULL, &ebx, &ecx, &edx);
-	memcpy(buf, &ebx, 4);
-	memcpy(buf + 4, &edx, 4);
-	memcpy(buf + 8, &ecx, 4);
-	buf[12] = '\0';
-}
-
 static void json_caches(const struct cpudata *cpu)
 {
 	struct cache_info c[MAX_DETERMINISTIC_CACHES];
@@ -71,13 +58,11 @@ static void json_caches(const struct cpudata *cpu)
 
 static void json_cpu(const struct cpudata *cpu)
 {
-	char vendor[13];
 	struct flag_list flags = collect_feature_flags(cpu);
 	size_t i;
 
-	get_vendor_string(cpu, vendor);
 	printf("    {\n      \"cpu\": %u,\n      \"vendor_id\": ", cpu->number);
-	json_string(vendor);
+	json_string(cpu->vendor_id);
 	printf(",\n      \"family\": %u,\n      \"model\": %u,\n"
 	       "      \"stepping\": %u,\n      \"name\": ",
 	       cpu->efamily + cpu->family, model(cpu), cpu->stepping);

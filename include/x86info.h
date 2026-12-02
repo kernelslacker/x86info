@@ -91,6 +91,7 @@ struct cpudata {
 	unsigned int cpuid_level, maxei, maxei2;
 	unsigned int hypervisor_max_leaf, transmeta_max_leaf;
 	char hypervisor_vendor[13];
+	char vendor_id[13];
 	char name[CPU_NAME_LEN];
 	char brand_string[49];
 	enum connector connector;
