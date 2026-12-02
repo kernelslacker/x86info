@@ -312,9 +312,9 @@ void identify_intel_family6pentium(struct cpudata *cpu)
 				add_to_cpuname("[B2]");
 				ensure_MHz(cpu);
 				if (MHz_matches(cpu->MHz, 1860))
-					add_to_cpuname("[SL9SA] E6300");
+					add_to_cpuname(" [SL9SA] E6300");
 				if (MHz_matches(cpu->MHz, 2130))
-					add_to_cpuname("[SL9S9] E6400");
+					add_to_cpuname(" [SL9S9] E6400");
 			}
 			break;
 		case 7:
