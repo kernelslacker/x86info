@@ -91,6 +91,7 @@ struct cpudata {
 	unsigned int hypervisor_max_leaf;
 	char hypervisor_vendor[13];
 	char name[CPU_NAME_LEN];
+	char brand_string[49];
 	enum connector connector;
 	unsigned int flags_ecx;
 	unsigned int flags_edx;
@@ -264,7 +265,8 @@ unsigned int *replay_cpu_ids(unsigned int *count);
 int enumerate_cpus(void);
 void get_microcode(struct cpudata *cpu);
 void display_microcode(const struct cpudata *cpu);
-void display_model_name(struct cpudata *cpu);
+void get_brand_string(struct cpudata *cpu);
+void display_model_name(const struct cpudata *cpu);
 void decode_connector(enum connector type);
 
 unsigned int get_count_order(unsigned int count);

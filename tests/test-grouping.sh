@@ -44,3 +44,10 @@ run --cache
 grep -qx 'Last-level cache: 2 instances' "$tmp/out"
 grep -q 'L3 16MB shared by CPUs 0$' "$tmp/out"
 grep -q 'L2 1MB shared by CPUs 2$' "$tmp/out"
+
+# Change only the CPUID brand string on CPU #2.
+sed '/^CPU #2:$/,$s/eax = 37342058/eax = 38342058/' "$fixture" > "$tmp/pair.dump"
+run
+grep -qx 'Found 2 CPUs of 2 kinds\.' "$tmp/out"
+grep -q '^Processor name string .* HX 470 ' "$tmp/out"
+grep -q '^Processor name string .* HX 480 ' "$tmp/out"

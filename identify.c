@@ -174,6 +174,7 @@ void identify(struct cpudata *cpu)
 	len = strlen(cpu->name);
 	while (len > 0 && cpu->name[len - 1] == ' ')
 		cpu->name[--len] = '\0';
+	get_brand_string(cpu);
 }
 
 void show_cache_info(struct cpudata *cpu)
