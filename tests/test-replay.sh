@@ -77,3 +77,14 @@ done
 X86INFO_CPUID_DUMP=$tmp/banks.dump "$bin" --show-machine-check > "$tmp/banks.out"
 grep -qx 'CPU reports 33 banks; displaying the first 32\.' "$tmp/banks.out"
 test "$(grep -c '^Bank:' "$tmp/banks.out")" -eq 32
+
+# Transmeta's private range survives capture and retains its LongRun flag.
+{
+	cat "$dir/dumps/transmeta/transmeta-crusoe.dump"
+	printf '%s\n' 'eax in: 0x80860000, eax = 80860001 ebx = 0 ecx = 0 edx = 0'
+	printf '%s\n' 'eax in: 0x80860001, eax = 0 ebx = 0 ecx = 0 edx = 2'
+} > "$tmp/transmeta.dump"
+X86INFO_CPUID_DUMP=$tmp/transmeta.dump "$bin" --capture > "$tmp/transmeta-capture.dump"
+X86INFO_CPUID_DUMP=$tmp/transmeta-capture.dump "$bin" -f -r > "$tmp/transmeta.out"
+grep -q '^eax in: 0x80860001,' "$tmp/transmeta.out"
+grep -qw longrun "$tmp/transmeta.out"

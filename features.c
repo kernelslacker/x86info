@@ -694,10 +694,9 @@ static void decode_feature_flags(const struct cpudata *cpu, FILE *out)
 
 		case VENDOR_TRANSMETA:
 			fprintf(out, "\n");
-			fprintf(out, "Extended feature flags:\n");
-			cpuid(cpu->number, 0x80860000, &eax, &ebx, &ecx, &edx);
-			if (eax >= 0x80860001) {
-				cpuid(cpu->number, 0x80860001, &eax, &ebx, &ecx, &edx);
+			if (cpu->transmeta_max_leaf > CPUID_TRANSMETA_BASE) {
+				fprintf(out, "Extended feature flags:\n");
+				cpuid(cpu->number, CPUID_TRANSMETA_BASE + 1, NULL, NULL, NULL, &edx);
 				flag_decode(out, edx, "80860001:edx", transmeta_cap_flags);
 			}
 			break;

@@ -86,6 +86,10 @@ int get_cpu_info_basics(struct cpudata *cpu)
 	cpuid(cpu->number, 0xC0000000, &maxei, NULL, NULL, NULL);
 	cpu->maxei2 = sane_max_leaf(maxei, 0xC0000000);
 
+	if (cpu->vendor == VENDOR_TRANSMETA &&
+	    !cpuid(cpu->number, CPUID_TRANSMETA_BASE, &maxei, NULL, NULL, NULL))
+		cpu->transmeta_max_leaf = sane_max_leaf(maxei, CPUID_TRANSMETA_BASE);
+
 	if (cpu->maxei >= 0x80000008) {
 		cpuid(cpu->number, 0x80000008, &address_bits, NULL, NULL, NULL);
 		cpu->phyaddr_bits = address_bits & 0xFF;

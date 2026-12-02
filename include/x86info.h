@@ -68,6 +68,7 @@ enum connector {
 
 #define CPU_NAME_LEN 80
 #define CPUID_HYPERVISOR_BASE 0x40000000u
+#define CPUID_TRANSMETA_BASE 0x80860000u
 #define CPUID_KVM_SIGNATURE "KVMKVMKVM"
 #define TOPOLOGY_NONE	0
 #define TOPOLOGY_LEGACY	1	/* CPUID 1 / 4 derived */
@@ -88,7 +89,7 @@ struct cpudata {
 	unsigned int phyaddr_bits;
 	unsigned int viraddr_bits;
 	unsigned int cpuid_level, maxei, maxei2;
-	unsigned int hypervisor_max_leaf;
+	unsigned int hypervisor_max_leaf, transmeta_max_leaf;
 	char hypervisor_vendor[13];
 	char name[CPU_NAME_LEN];
 	char brand_string[49];

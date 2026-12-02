@@ -95,6 +95,9 @@ static int dump_all_cpuid(const struct cpudata *cpu)
 					 cpu->hypervisor_max_leaf);
 	if (cpu->maxei >= 0x80000000)
 		status |= dump_raw_cpuid(cpu->number, 0x80000000, cpu->maxei);
+	if (cpu->transmeta_max_leaf)
+		status |= dump_raw_cpuid(cpu->number, CPUID_TRANSMETA_BASE,
+					 cpu->transmeta_max_leaf);
 	if (cpu->maxei2 >= 0xC0000000)
 		status |= dump_raw_cpuid(cpu->number, 0xC0000000, cpu->maxei2);
 	return status;
@@ -147,7 +150,8 @@ static int same_cpu(const struct cpudata *a, const struct cpudata *b)
 	       a->core_type == b->core_type &&
 	       !strcmp(a->brand_string, b->brand_string) &&
 	       !strcmp(a->hypervisor_vendor, b->hypervisor_vendor) &&
-	       (!opts.show_cpuid || a->hypervisor_max_leaf == b->hypervisor_max_leaf);
+	       (!opts.show_cpuid || (a->hypervisor_max_leaf == b->hypervisor_max_leaf &&
+				    a->transmeta_max_leaf == b->transmeta_max_leaf));
 }
 
 /*
