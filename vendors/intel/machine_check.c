@@ -35,5 +35,5 @@ void decode_intel_machine_check(unsigned int cpunum, int family)
 			printf("Erk, MCG_EXT not present! :%016llx:\n", val);
 	}
 
-	dump_mc_banks(cpunum, nr_msr_banks);
+	dump_mc_banks(cpunum, nr_msr_banks, false);
 }

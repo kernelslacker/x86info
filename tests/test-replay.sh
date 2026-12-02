@@ -131,3 +131,17 @@ X86INFO_CPUID_DUMP=$tmp/cap.dump "$bin" --show-machine-check > "$tmp/out"
 
 # Linux lets fopen open a directory, then fails when it is read.
 expect_reject "$tmp" "$tmp"
+
+# SMCA bank 32 is outside the legacy bank range.
+cat > "$tmp/smca.dump" <<'DUMP'
+root
+eax in: 0x00000000, eax = 1 ebx = 68747541 ecx = 444d4163 edx = 69746e65
+eax in: 0x00000001, eax = a60f12 ebx = 0 ecx = 0 edx = 4080
+eax in: 0x80000000, eax = 80000007 ebx = 0 ecx = 0 edx = 0
+eax in: 0x80000007, eax = 0 ebx = 8 ecx = 0 edx = 0
+MSR 0x179: 0x21
+MSR 0xc0002201: 0x8000000000000000
+DUMP
+X86INFO_CPUID_DUMP=$tmp/smca.dump "$bin" --show-machine-check > "$tmp/out"
+grep -qx 'Bank: 32 (0xc0002200)' "$tmp/out"
+grep -q '^MC32STATUS: 10000000' "$tmp/out"

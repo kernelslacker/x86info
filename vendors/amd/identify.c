@@ -567,7 +567,7 @@ void display_amd_info(struct cpudata *cpu)
 	}
 
 	if (opts.show_machine_check)
-		decode_athlon_machine_check(cpu->number, family(cpu));
+		decode_athlon_machine_check(cpu);
 
 	display_microcode(cpu);
 

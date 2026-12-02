@@ -5,14 +5,6 @@ use the existing fixtures unless an item specifies a synthetic input.
 
 ## 🔴 Correctness
 
-- A7. `machine_check.c:23` — The AMD path recognizes the SMCA feature but
-  reads banks using the legacy 0x400 base and four-MSR stride. With SMCA
-  advertised and a recorded status at 0xc0002001, bank 0 prints a failed
-  read of 0x401. Select bank addresses using CPUID 0x80000007 EBX bit 3.
-  Linux's `mca_msr_reg()` uses base 0xc0002000 and stride 0x10 for SMCA.
-  Apply the legacy VMX-overlap limit only to the legacy address range and
-  cover an SMCA status register above bank 31. **Sonnet**
-
 - A10. `cpudev-linux.c:96` — The transient-descriptor fallback immediately
   repeats the open that failed with EMFILE. Cached descriptors remain open
   until exit. Once the hard limit is full, later CPUs with readable devices

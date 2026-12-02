@@ -119,10 +119,12 @@ static void print_legacy_mcg_ctl(unsigned int cpunum, unsigned long long ctl,
 	}
 }
 
-void decode_athlon_machine_check(unsigned int cpunum, unsigned int family)
+void decode_athlon_machine_check(const struct cpudata *cpu)
 {
 	unsigned long long val;
-	unsigned int banks, ctlp = 0;
+	unsigned int banks, ctlp = 0, apm_ebx = 0;
+	unsigned int cpunum = cpu->number;
+	unsigned int amd_family = family(cpu);
 
 	if (!read_msr(cpunum, MCG_CAP, &val))
 		return;
@@ -144,12 +146,14 @@ void decode_athlon_machine_check(unsigned int cpunum, unsigned int family)
 
 	/* The per-unit MCG_CTL bits below are the K7/K8 layout. */
 	if (ctlp && read_msr(cpunum, MCG_CTL, &val)) {
-		if (family >= 0x10)
+		if (amd_family >= 0x10)
 			printf("MCG_CTL: 0x%016llx\n", val);
 		else
-			print_legacy_mcg_ctl(cpunum, val, banks, family);
+			print_legacy_mcg_ctl(cpunum, val, banks, amd_family);
 	}
 	printf("\n");
 
-	dump_mc_banks(cpunum, banks);
+	if (cpu->maxei >= 0x80000007)
+		cpuid(cpunum, 0x80000007, NULL, &apm_ebx, NULL, NULL);
+	dump_mc_banks(cpunum, banks, apm_ebx & (1u << 3));
 }
