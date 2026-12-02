@@ -107,7 +107,10 @@ record: x86info
 	@test -n "$(VENDOR)" -a -n "$(NAME)" || { echo "usage: make record VENDOR=<vendor> NAME=<dump name>"; exit 1; }
 	@test ! -e $(RECORD_DUMP).dump || { echo "$(RECORD_DUMP).dump exists"; exit 1; }
 	@mkdir -p tests/dumps/$(VENDOR)
-	@./x86info --capture $(RECORD_OPTS) > $(RECORD_DUMP).dump || { rm -f $(RECORD_DUMP).dump; exit 1; }
+	@tmp=$$(mktemp "$(RECORD_DUMP).dump.XXXXXX") || exit 1; \
+		trap 'rm -f "$$tmp"' EXIT; trap 'exit 1' HUP INT TERM; \
+		./x86info --capture $(RECORD_OPTS) > "$$tmp" && \
+		ln -T -- "$$tmp" "$(RECORD_DUMP).dump"
 	@echo "recorded $(RECORD_DUMP).dump: $$(grep -c '^CPU #' $(RECORD_DUMP).dump) CPUs"
 
 # The unit tests and goldens again, built with ASan and UBSan.

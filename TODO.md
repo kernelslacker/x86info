@@ -13,12 +13,6 @@ use the existing fixtures unless an item specifies a synthetic input.
   Extend `test_emfile()` to read another CPU while the limit stays low.
   **Sonnet**
 
-- A11. `Makefile:109` — Two concurrent `make record` runs for the same
-  fixture can both pass the existence check, truncate the same file, and
-  remove the other run's capture on failure. Capture into a temporary file
-  in the destination directory and publish it with a no-overwrite operation
-  only after success. Test two writers and one failing capture. **Sonnet**
-
 - A12. `cpuid.c:119` — Raw output silently drops indexed PCONFIG targets.
   A synthetic Intel dump with valid type-1 records at leaf 0x1b, subleaves
   0 and 1, retains only the first in `--capture`. Enumerate until the
