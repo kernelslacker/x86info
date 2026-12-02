@@ -17,6 +17,23 @@ const char *cpudev_dir = "/dev/cpu";
 
 #define CPUDEV_PATH_MAX	256
 
+/* True if sysfs says the CPU exists but is offline, as after a hot-unplug. */
+static bool cpu_is_offline(unsigned int cpu)
+{
+	char path[CPUDEV_PATH_MAX];
+	FILE *f;
+	int c = EOF;
+
+	(void)snprintf(path, sizeof(path),
+		       "/sys/devices/system/cpu/cpu%u/online", cpu);
+	f = fopen(path, "r");
+	if (f) {
+		c = fgetc(f);
+		fclose(f);
+	}
+	return c == '0';
+}
+
 /*
  * Open or fetch the cached descriptor. Returns -1 if there is none, which
  * leaves the slot CPUDEV_CLOSED when only descriptors ran out.
@@ -49,7 +66,8 @@ static int cpudev_fd(int *fds, unsigned int cpu, const char *node)
 	fds[cpu] = CPUDEV_FAILED;
 	if (err == ENOENT) {
 		/* Called from the MHz measuring threads too; test-and-set once. */
-		if (!(__atomic_fetch_or(&reported, bit, __ATOMIC_RELAXED) & bit))
+		if (!cpu_is_offline(cpu) &&
+		    !(__atomic_fetch_or(&reported, bit, __ATOMIC_RELAXED) & bit))
 			fprintf(stderr, "%s: %s. Try 'modprobe %s'.\n", path,
 				strerror(err), node);
 	} else if (err != EACCES && err != EPERM) {

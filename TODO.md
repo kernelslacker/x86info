@@ -33,5 +33,3 @@ Findings come from reading the code.
 
 ## 🟢 Minor
 
-- G6. `cpudev-linux.c:53` — The "Try 'modprobe cpuid'" hint also prints when a
-  CPU went offline after the scan.
