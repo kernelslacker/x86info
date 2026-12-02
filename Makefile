@@ -17,6 +17,10 @@ ifneq ($(strip $(LIBPCI)),)
 CFLAGS += -DHAVE_LIBPCI $(shell pkg-config --cflags libpci 2>/dev/null)
 endif
 
+DEPDIR = .deps
+BUILD_FLAGS = $(DEPDIR)/build-flags
+quote = '$(subst ','"'"',$(1))'
+
 SHELL = /bin/sh
 
 V	= @
@@ -24,6 +28,18 @@ Q	= $(V:1=)
 QUIET_CC = $(Q:@=@echo    '  CC '$@;)
 
 all: x86info lsmsr
+
+.PHONY: FORCE
+FORCE:
+
+# Preserve the stamp's timestamp when the effective build options match.
+$(BUILD_FLAGS): FORCE
+	@mkdir -p $(@D)
+	@tmp=$@.$$$$; trap 'rm -f "$$tmp"' EXIT; \
+		printf '%s\n' $(call quote,$(CC)) $(call quote,$(CFLAGS)) \
+		    $(call quote,$(SAN_FLAGS)) $(call quote,$(LDFLAGS)) \
+		    $(call quote,$(LIBPCI)) > "$$tmp" && \
+		{ cmp -s "$$tmp" $@ || mv -f "$$tmp" $@; }
 
 .PHONY: lsmsr check check-asan check-qemu record clean tarball sparse cscope scan tags coverity
 
@@ -60,7 +76,7 @@ UNIT_SRC_vendor = tests/test-vendor.c vendor.c
 
 # unit_test(name, build directory, extra flags)
 define unit_test
-$(2)/test-$(1): $$(UNIT_SRC_$(1)) $$(X86INFO_HEADERS)
+$(2)/test-$(1): $$(UNIT_SRC_$(1)) $$(X86INFO_HEADERS) $$(BUILD_FLAGS)
 	@mkdir -p $(2)
 	$$(QUIET_CC)$$(CC) $$(CFLAGS) $(3) -o $$@ $$(UNIT_SRC_$(1))
 endef
@@ -107,7 +123,7 @@ $(1): $$(REPLAY_SRC:%.c=$(2)/%.o)
 	$$(QUIET_CC)$$(CC) $$(CFLAGS) -DCPUID_REPLAY $(3) $$(LDFLAGS) -o $$@ \
 	    $$^ $$(LIBPCI)
 
-$(2)/%.o: %.c
+$(2)/%.o: %.c $$(BUILD_FLAGS)
 	@mkdir -p $$(@D)
 	$$(QUIET_CC)$$(CC) $$(CFLAGS) -DCPUID_REPLAY $(3) -MMD -MP -MF $$(@:.o=.d) \
 	    -o $$@ -c $$<
@@ -144,11 +160,10 @@ check-asan: $(ASAN_BIN) $(UNIT_TESTS:%=tests/build-asan/test-%)
 lsmsr:
 	$(Q)$(MAKE) --no-print-directory -C lsmsr
 
-DEPDIR= .deps
 -include $(X86INFO_SRC:%.c=$(DEPDIR)/%.d)
 df = $(DEPDIR)/$(*D)/$(*F)
 
-%.o : %.c
+%.o : %.c $(BUILD_FLAGS)
 	@mkdir -p $(DEPDIR)/$(*D)
 	$(QUIET_CC)$(CC) $(CFLAGS) -MMD -MP -MF $(df).d -o $@ -c $<
 
