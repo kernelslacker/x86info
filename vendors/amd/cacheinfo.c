@@ -8,6 +8,9 @@
 #include <x86info.h>
 #include <amd.h>
 
+/* CPUID 0x80000001 EDX: 1GB pages. */
+#define EXT_EDX_PAGE1GB	(1u << 26)
+
 /* Associativity as text; empty if the field says nothing. */
 typedef const char *(*assoc_fn_t)(unsigned long assoc, char *buf, size_t size);
 
@@ -84,8 +87,8 @@ void decode_amd_cacheinfo(struct cpudata *cpu)
 	unsigned int shift = 0;
 	int have_1g = 0;
 
-	if ((cpu->eflags_edx & 1<<26) && cpu->maxei >= 0x80000019) {
-		cpuid(cpu->number, 0x80000019, &tlb1g_eax, &tlb1g_ebx, &ecx, &edx);
+	if ((cpu->eflags_edx & EXT_EDX_PAGE1GB) && cpu->maxei >= 0x80000019) {
+		cpuid(cpu->number, 0x80000019, &tlb1g_eax, &tlb1g_ebx, NULL, NULL);
 		have_1g = 1;
 
 		print_tlb("L1 Data TLB (1G):", do_l2assoc, tlb1g_eax >> 28,
@@ -126,9 +129,9 @@ void decode_amd_cacheinfo(struct cpudata *cpu)
 
 		/* L2TlbSizeX32: L2 TLB sizes are multiples of 32 */
 		if (cpu->maxei >= 0x80000021) {
-			unsigned int ext2_eax, d1, d2, d3;
+			unsigned int ext2_eax;
 
-			cpuid(cpu->number, 0x80000021, &ext2_eax, &d1, &d2, &d3);
+			cpuid(cpu->number, 0x80000021, &ext2_eax, NULL, NULL, NULL);
 			if (ext2_eax & (1 << 14))
 				shift = 5;
 		}

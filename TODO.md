@@ -22,13 +22,6 @@ Findings come from reading the code.
   if cpudata gains the descriptor bytes for another reason. Fix: sonnet.
 ## 🟡 Clean-ups / Style
 
-- E1. `vendors/amd/cacheinfo.c:86,128-131` — `eflags_edx & 1<<26` needs a
-  named constant (`1u`). The leaf 0x80000021 call has dummy `d1`, `d2`, `d3`
-  outputs; `cpuid()` accepts NULL. Same for the unused `ecx`/`edx` in the
-  0x80000019 call. Fix: haiku.
-- E2. `vendors/intel/cachesize.c:250-257` — `decode_general_tlb()` builds the
-  64-bit index by hand; use `cpuid_count()`. Fix: haiku.
-
 ## 🟡 Tests & docs
 
 - F1. Add a replayable capture mode. Export CPUID data, the measured TSC

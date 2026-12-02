@@ -245,14 +245,11 @@ static void decode_general_tlb(struct cpudata *cpu)
 	}
 
 	while (i <= max) {
-		unsigned long long idx = i;
 		unsigned int page_size, ways, type, level, entries;
 		const char *typename;
 		char assoc[32];
 
-		idx <<= 32;
-		idx |= 0x18;
-		cpuid(cpu->number, idx, &a, &b, &c, &d);
+		cpuid_count(cpu->number, 0x18, i, &a, &b, &c, &d);
 
 		if (i++ == 0) {
 			max = a;
