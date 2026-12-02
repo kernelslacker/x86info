@@ -32,8 +32,6 @@ Findings come from reading the code.
   without matching hardware.
 ## 🟢 Minor
 
-- G2. `microcode.c:3` — Comment says "else from MSR 0x8b", but only AMD as
-  root reads the MSR; Intel uses sysfs only.
 - G3. `vendors/intel/topology.c:19` — Comment typo ("intel.has"); `ebx`, `ecx`
   and `edx` are unused.
 - G4. `x86info.c:53-60` — `separator()` calls `printf("-")` 74 times; use one

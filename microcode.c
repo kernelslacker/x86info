@@ -1,7 +1,7 @@
 /*
  *  Licensed under the terms of the GNU GPL License version 2.
  *
- *  Microcode revision: from sysfs if available, else from MSR 0x8b.
+ *  Microcode revision from sysfs; AMD falls back to MSR 0x8b as root.
  */
 
 #include <stdio.h>
