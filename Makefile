@@ -175,7 +175,7 @@ tarball:
 clean:
 	@find . -name "*.o" -exec rm {} \;
 	@find . -name "*~" -exec rm {} \;
-	@rm -f x86info
+	@rm -f x86info $(X86INFO_OBJS:.o=.d)
 	@$(MAKE) --no-print-directory -C lsmsr clean
 	@rm -f core.*
 	@rm -rf $(DEPDIR)/*

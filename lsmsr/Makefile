@@ -21,17 +21,14 @@ LSMSR_TMP_HEADERS=AMD_k8.h \
 %.h: %.regs createheader.py
 	@python3 createheader.py $< `basename $< .regs` >$@
 
-LSMSR_SRC = \
-	lsmsr.c \
-	lsmsr-opts.c \
-	../cpuid.c \
-	../signature.c \
-	../vendor.c \
-	../cpuid-linux.c \
-	../cpudev-linux.c \
-	../havecpuid.c
+LSMSR_LOCAL_OBJS = lsmsr.o lsmsr-opts.o
+LSMSR_OBJS = $(LSMSR_LOCAL_OBJS) \
+	obj/cpuid.o obj/signature.o obj/vendor.o \
+	obj/cpuid-linux.o obj/cpudev-linux.o obj/havecpuid.o
 
-LSMSR_OBJS = $(LSMSR_SRC:%.c=%.o)
+obj/%.o: ../%.c
+	@mkdir -p $(@D)
+	$(CC) $(CFLAGS) -c -o $@ $<
 
 -include $(LSMSR_OBJS:%.o=%.d)
 
@@ -44,7 +41,8 @@ lsmsr: $(LSMSR_TMP_HEADERS) $(LSMSR_OBJS)
 
 
 clean:
-	@find . -name "*.o" -o -name "*.d" | xargs rm -f
+	@rm -rf obj
+	@rm -f $(LSMSR_LOCAL_OBJS) $(LSMSR_LOCAL_OBJS:.o=.d)
 	@find . -name "*~" -exec rm {} \;
 	@rm -f lsmsr $(LSMSR_TMP_HEADERS)
 	@rm -f core.*
