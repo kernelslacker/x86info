@@ -108,6 +108,7 @@ static void replay_load(void)
 	const char *path = getenv("X86INFO_CPUID_DUMP");
 	char line[256];
 	int current = ALL_CPUS;
+	unsigned int lineno = 0;
 	FILE *f;
 
 	if (loaded)
@@ -130,6 +131,15 @@ static void replay_load(void)
 		struct replay_msr msr = { .cpu = current };
 		unsigned int cpu, mhz;
 		int len = 0;
+
+		lineno++;
+		if (!strchr(line, '\n') && !feof(f)) {
+			fprintf(stderr, "%s:%u: line is too long\n", path, lineno);
+			exit(EXIT_FAILURE);
+		}
+
+		if (line[strspn(line, " \t\r\n\v\f")] == '\0')
+			continue;
 
 		if (sscanf(line, "CPU #%u:%n", &cpu, &len) >= 1 && len) {
 			current = cpu;
@@ -173,8 +183,10 @@ static void replay_load(void)
 		if (sscanf(line, "eax in: 0x%x, ecx in: 0x%x, eax = %x ebx = %x ecx = %x edx = %x",
 			   &e.leaf, &e.sub, &e.regs[0], &e.regs[1], &e.regs[2], &e.regs[3]) != 6 &&
 		    sscanf(line, "eax in: 0x%x, eax = %x ebx = %x ecx = %x edx = %x",
-			   &e.leaf, &e.regs[0], &e.regs[1], &e.regs[2], &e.regs[3]) != 5)
-			continue;
+			   &e.leaf, &e.regs[0], &e.regs[1], &e.regs[2], &e.regs[3]) != 5) {
+			fprintf(stderr, "%s:%u: unrecognized line\n", path, lineno);
+			exit(EXIT_FAILURE);
+		}
 
 		tmp = realloc(entries, (nr_entries + 1) * sizeof(*entries));
 		if (!tmp) {

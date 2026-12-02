@@ -79,6 +79,7 @@ check: $(CHECK_BIN) $(UNIT_TESTS:%=tests/build/test-%)
 	@sh tests/test-grouping.sh $(CHECK_BIN)
 	@sh tests/test-hypervisor.sh $(CHECK_BIN)
 	@sh tests/test-cpu-selection.sh $(CHECK_BIN)
+	@sh tests/test-replay.sh $(CHECK_BIN)
 	@tests/run-tests.sh $(CHECK_BIN)
 
 # Record this machine's CPUID leaves, one section per CPU, as
@@ -138,6 +139,7 @@ check-asan: $(ASAN_BIN) $(UNIT_TESTS:%=tests/build-asan/test-%)
 	@sh tests/test-grouping.sh $(ASAN_BIN)
 	@sh tests/test-hypervisor.sh $(ASAN_BIN)
 	@sh tests/test-cpu-selection.sh $(ASAN_BIN)
+	@sh tests/test-replay.sh $(ASAN_BIN)
 	@tests/run-tests.sh $(ASAN_BIN)
 
 lsmsr:

@@ -30,10 +30,6 @@ Findings come from reading the code.
   rate, and optionally the MSRs read by selected diagnostics in the existing
   replay format. Prioritize this for bug reports that need to be reproduced
   without matching hardware.
-- F3. `cpuid-replay.c:127-177` — A dump line that does not parse is skipped
-  without a message, and lines over 255 characters are split by `fgets()`.
-  A typo in a fixture can pass silently. Fix: haiku. Fail with the line
-  number on any non-blank line that no parser accepts.
 - F4. `x86info.c:19-51` — `get_online_cpus()` has a fixed sysfs path and no
   test. Make the path injectable, as `cpudev_dir` is, so
   a long sparse online list can be tested.
