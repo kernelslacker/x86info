@@ -45,11 +45,7 @@ static unsigned int *get_online_cpus(unsigned int *count)
 
 static void separator(void)
 {
-	int j;
-
-	for (j = 0; j < 74; j++)
-		printf("-");
-	printf("\n");
+	puts("--------------------------------------------------------------------------");
 }
 
 
@@ -103,10 +99,10 @@ static void display_detailed_info(struct cpudata *cpu, int header,
 		if (cpu->hypervisor_max_leaf)
 			dump_raw_cpuid(cpu->number, CPUID_HYPERVISOR_BASE,
 				       cpu->hypervisor_max_leaf);
-		if (cpu->maxei >=0x80000000)
+		if (cpu->maxei >= 0x80000000)
 			dump_raw_cpuid(cpu->number, 0x80000000, cpu->maxei);
 
-		if (cpu->maxei2 >=0xC0000000)
+		if (cpu->maxei2 >= 0xC0000000)
 			dump_raw_cpuid(cpu->number, 0xC0000000, cpu->maxei2);
 	}
 
