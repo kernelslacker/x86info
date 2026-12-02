@@ -36,8 +36,9 @@ class Result(TypedDict):
 
 
 def replay(binary: Path, dump: Path, args: list[str], output: Path) -> bytes:
+    """Run one replay and save its standard output and diagnostics."""
     env: dict[str, str] = dict(os.environ, X86INFO_CPUID_DUMP=str(dump))
-    result = subprocess.run(
+    result: subprocess.CompletedProcess[bytes] = subprocess.run(
         [str(binary), *args], env=env, capture_output=True, timeout=30
     )
     output.write_bytes(result.stdout)
@@ -56,7 +57,7 @@ def collect_cpuid(
     serial: Path = path / "serial.log"
     serial.unlink(missing_ok=True)
     with (path / "qemu.err").open("wb") as err:
-        proc = subprocess.Popen(
+        proc: subprocess.Popen[bytes] = subprocess.Popen(
             [
                 qemu,
                 "-machine",
@@ -157,6 +158,7 @@ def check_roundtrip(path: Path, outputs: list[bytes]) -> None:
 def test_model(
     qemu: str, accel: str, model: str, directory: Path, timeout: float
 ) -> Result:
+    """Collect and verify replay results for one QEMU CPU model."""
     path: Path = directory / model
     path.mkdir(parents=True, exist_ok=True)
     try:
@@ -173,7 +175,7 @@ def test_model(
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser: argparse.ArgumentParser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--qemu", default="qemu-system-x86_64")
     parser.add_argument("--accel", choices=("tcg", "kvm"), default="tcg")
     parser.add_argument(
@@ -182,7 +184,7 @@ def main() -> int:
     parser.add_argument("--jobs", type=int, default=4)
     parser.add_argument("--timeout", type=float, default=20)
     parser.add_argument("--output", type=Path, default=ROOT / "tests/build/qemu")
-    args = parser.parse_args()
+    args: argparse.Namespace = parser.parse_args()
     if args.jobs < 1 or args.timeout <= 0:
         parser.error("jobs and timeout must be positive")
     help_text: str = subprocess.check_output([args.qemu, "-cpu", "help"], text=True)
@@ -211,6 +213,7 @@ def main() -> int:
     if args.accel == "tcg" and "host" in models:
         models = [model for model in models if model != "host"]
         results.append({"model": "host", "status": "SKIP", "reason": "requires KVM"})
+    result: Result
     with ThreadPoolExecutor(max_workers=args.jobs) as pool:
         for result in pool.map(
             lambda model: test_model(
