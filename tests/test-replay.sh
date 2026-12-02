@@ -31,3 +31,14 @@ expect_reject "$tmp/mhz.dump" 'unrecognized line'
 
 { cat "$fixture"; printf '# %0300d\n' 0; } > "$tmp/long.dump"
 expect_reject "$tmp/long.dump" 'line is too long'
+
+for line in \
+	'eax in: 0x1, eax = 0 ebx = 0 ecx = 0 edx = 078bfbfg' \
+	'eax in: 0x1, ecx in: 0x2, eax = 0 ebx = 0 ecx = 0 edx = 100000000' \
+	'MHz: 12abc' 'MHz: 4294967296' \
+	'MSR 0x8b: 0x123 junk' 'MSR 0x8b: 0x10000000000000000' \
+	'CPU #0: bogus' 'CPU #-1:' 'CPU #8192:'
+do
+	{ cat "$fixture"; printf '%s\n' "$line"; } > "$tmp/malformed.dump"
+	expect_reject "$tmp/malformed.dump" 'unrecognized line'
+done

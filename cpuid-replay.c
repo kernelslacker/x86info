@@ -13,6 +13,9 @@
 
 #ifdef CPUID_REPLAY
 
+#include <ctype.h>
+#include <errno.h>
+#include <limits.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -102,6 +105,72 @@ static unsigned int entry_lower_bound(unsigned int leaf, unsigned int sub, int c
 	return lo;
 }
 
+static bool consume(const char **p, const char *literal)
+{
+	size_t len = strlen(literal);
+
+	if (strncmp(*p, literal, len))
+		return false;
+	*p += len;
+	return true;
+}
+
+static bool parse_number(const char **p, int base, unsigned long long max,
+			 unsigned long long *value)
+{
+	char *end;
+	unsigned long long n;
+
+	*p += strspn(*p, " \t\r\n\v\f");
+	if (!isxdigit((unsigned char)**p))
+		return false;
+	errno = 0;
+	n = strtoull(*p, &end, base);
+	if (end == *p || errno == ERANGE || n > max)
+		return false;
+	*p = end;
+	*value = n;
+	return true;
+}
+
+static bool parse_uint(const char **p, int base, unsigned int max,
+		       unsigned int *value)
+{
+	unsigned long long n;
+
+	if (!parse_number(p, base, max, &n))
+		return false;
+	*value = n;
+	return true;
+}
+
+static bool at_end(const char *p)
+{
+	return p[strspn(p, " \t\r\n\v\f")] == '\0';
+}
+
+static bool parse_cpuid_entry(const char *p, struct replay_entry *e)
+{
+	static const char * const labels[] = { "eax =", "ebx =", "ecx =", "edx =" };
+	unsigned int i;
+
+	if (!consume(&p, "eax in: 0x") || !parse_uint(&p, 16, UINT_MAX, &e->leaf))
+		return false;
+	if (consume(&p, ", ecx in: 0x") && !parse_uint(&p, 16, UINT_MAX, &e->sub))
+		return false;
+	if (!consume(&p, ","))
+		return false;
+
+	for (i = 0; i < ARRAY_SIZE(labels); i++) {
+		if (*p != ' ' && *p != '\t')
+			return false;
+		p += strspn(p, " \t");
+		if (!consume(&p, labels[i]) || !parse_uint(&p, 16, UINT_MAX, &e->regs[i]))
+			return false;
+	}
+	return at_end(p);
+}
+
 static void replay_load(void)
 {
 	static int loaded;
@@ -130,7 +199,7 @@ static void replay_load(void)
 		struct replay_entry *tmp;
 		struct replay_msr msr = { .cpu = current };
 		unsigned int cpu, mhz;
-		int len = 0;
+		const char *p = line;
 
 		lineno++;
 		if (!strchr(line, '\n') && !feof(f)) {
@@ -138,22 +207,26 @@ static void replay_load(void)
 			exit(EXIT_FAILURE);
 		}
 
-		if (line[strspn(line, " \t\r\n\v\f")] == '\0')
+		if (at_end(line))
 			continue;
 
-		if (sscanf(line, "CPU #%u:%n", &cpu, &len) >= 1 && len) {
+		if (consume(&p, "CPU #") && parse_uint(&p, 10, MAX_CPUS - 1, &cpu) &&
+		    consume(&p, ":") && at_end(p)) {
 			current = cpu;
 			replay_add_cpu(cpu);
 			continue;
 		}
 
-		if (!strncmp(line, "root", 4) &&
-		    line[4 + strspn(line + 4, " \t\r\n\v\f")] == '\0') {
+		p = line;
+		if (consume(&p, "root") && at_end(p)) {
 			replay_root = true;
 			continue;
 		}
 
-		if (sscanf(line, "MSR 0x%x: 0x%llx", &msr.idx, &msr.val) == 2) {
+		p = line;
+		if (consume(&p, "MSR 0x") && parse_uint(&p, 16, UINT_MAX, &msr.idx) &&
+		    consume(&p, ": 0x") && parse_number(&p, 16, ULLONG_MAX, &msr.val) &&
+		    at_end(p)) {
 			struct replay_msr *m;
 
 			m = realloc(msrs, (nr_msrs + 1) * sizeof(*msrs));
@@ -166,7 +239,8 @@ static void replay_load(void)
 			continue;
 		}
 
-		if (sscanf(line, "MHz: %u", &mhz) == 1) {
+		p = line;
+		if (consume(&p, "MHz:") && parse_uint(&p, 10, UINT_MAX, &mhz) && at_end(p)) {
 			struct replay_mhz *r;
 
 			r = realloc(rates, (nr_rates + 1) * sizeof(*rates));
@@ -180,10 +254,7 @@ static void replay_load(void)
 			continue;
 		}
 
-		if (sscanf(line, "eax in: 0x%x, ecx in: 0x%x, eax = %x ebx = %x ecx = %x edx = %x",
-			   &e.leaf, &e.sub, &e.regs[0], &e.regs[1], &e.regs[2], &e.regs[3]) != 6 &&
-		    sscanf(line, "eax in: 0x%x, eax = %x ebx = %x ecx = %x edx = %x",
-			   &e.leaf, &e.regs[0], &e.regs[1], &e.regs[2], &e.regs[3]) != 5) {
+		if (!parse_cpuid_entry(line, &e)) {
 			fprintf(stderr, "%s:%u: unrecognized line\n", path, lineno);
 			exit(EXIT_FAILURE);
 		}
