@@ -46,7 +46,7 @@ _Static_assert(sizeof(struct pst_s) == 8, "pst_s layout");
  * was read from physical address base. Returns the number of PSTs printed,
  * or -1 if the image holds no usable PSB.
  */
-int decode_psb(struct cpudata *cpu, unsigned int maxfid, unsigned int startvid,
+int decode_psb(unsigned int signature, unsigned int maxfid, unsigned int startvid,
 	       const char *rom, size_t len, unsigned long base)
 {
 	const char *p = rom, *end = rom + len;
@@ -98,7 +98,7 @@ int decode_psb(struct cpudata *cpu, unsigned int maxfid, unsigned int startvid,
 		}
 
 		p += sizeof (struct pst_s);
-		if (tuple(cpu) == pst.cpuid && maxfid == pst.maxfid &&
+		if (signature == pst.cpuid && maxfid == pst.maxfid &&
 		    startvid == pst.startvid) {
 			matched++;
 			printf(" PST:%d (@0x%lx)\n", t, base +
@@ -127,10 +127,10 @@ int decode_psb(struct cpudata *cpu, unsigned int maxfid, unsigned int startvid,
 	return matched;
 }
 
-void dump_PSB(struct cpudata *cpu, unsigned int maxfid, unsigned int startvid)
+void dump_PSB(unsigned int signature, unsigned int maxfid, unsigned int startvid)
 {
 #ifdef CPUID_REPLAY
-	(void)cpu;
+	(void)signature;
 	(void)maxfid;
 	(void)startvid;
 #else
@@ -151,7 +151,7 @@ void dump_PSB(struct cpudata *cpu, unsigned int maxfid, unsigned int startvid)
 		return;
 	}
 
-	decode_psb(cpu, maxfid, startvid, map, ROMSIZE, START);
+	decode_psb(signature, maxfid, startvid, map, ROMSIZE, START);
 
 	if (munmap(map, ROMSIZE) == -1)
 		perror("munmap");

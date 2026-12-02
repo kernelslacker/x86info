@@ -13,8 +13,8 @@ void dump_athlon_MSR(struct cpudata *cpu);
 void dump_k6_MSR (struct cpudata *cpu);
 void decode_powernow (struct cpudata *cpu);
 void show_amd_bugs(struct cpudata *cpu);
-void dump_PSB(struct cpudata *cpu, unsigned int maxfid, unsigned int startvid);
-int decode_psb(struct cpudata *cpu, unsigned int maxfid, unsigned int startvid,
+void dump_PSB(unsigned int signature, unsigned int maxfid, unsigned int startvid);
+int decode_psb(unsigned int signature, unsigned int maxfid, unsigned int startvid,
 	       const char *rom, size_t len, unsigned long base);
 
 void identify_amd(struct cpudata *cpu);

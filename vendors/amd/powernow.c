@@ -19,7 +19,7 @@ const double mobile_vid_table[32] = {
 	2.000, 1.950, 1.900, 1.850, 1.800, 1.750, 1.700, 1.650,
 	1.600, 1.550, 1.500, 1.450, 1.400, 1.350, 1.300, 0.000,
 	1.275, 1.250, 1.225, 1.200, 1.175, 1.150, 1.125, 1.100,
-	1.075, 1.050, 1.024, 1.000, 0.975, 0.950, 0.925, 0.000,
+	1.075, 1.050, 1.025, 1.000, 0.975, 0.950, 0.925, 0.000,
 };
 
 const double fid_codes[32] = {
@@ -80,39 +80,45 @@ static void decode_fidvid(struct cpudata *cpu)
 		fid_text(fidvidstatus.bits.SFID, startfid, sizeof(startfid)),
 		fid_text(fidvidstatus.bits.CFID, curfid, sizeof(curfid)));
 
-	if (opts.show_bios) {
+	if (opts.show_bios && cpu->maxei >= 0x80000001) {
+		unsigned int signature;
+
+		if (cpuid(cpu->number, 0x80000001, &signature, NULL, NULL, NULL))
+			return;
 		printf("Decoding BIOS PST tables (maxfid=%x, startvid=%x)\n",
 			fidvidstatus.bits.MFID, fidvidstatus.bits.SVID);
-		dump_PSB(cpu, fidvidstatus.bits.MFID, fidvidstatus.bits.SVID);
+		dump_PSB(signature, fidvidstatus.bits.MFID, fidvidstatus.bits.SVID);
 	}
 }
 
-static const double k8_vid_table[32] = {
-	1.550, 1.525, 1.500, 1.475, 1.450, 1.425, 1.400, 1.375,
-	1.350, 1.325, 1.300, 1.275, 1.250, 1.225, 1.200, 1.175,
-	1.150, 1.125, 1.100, 1.075, 1.050, 1.025, 1.000, 0.975,
-	0.950, 0.925, 0.900, 0.875, 0.850, 0.825, 0.800, 0.000,
-};
-
-/* FID code to multiplier; -1 for reserved codes. */
-static int k8_fid_code(unsigned int fid)
+/* AMD BKDG 32559: NPT adds a 6-bit VID range in 12.5 mV steps. */
+static double k8_vid_voltage(unsigned int vid, bool npt)
 {
-	return (fid & 1 || fid > 42) ? -1 : 4 + (int)(fid / 2);
+	if (!npt) {
+		vid &= 0x1f;
+		if (vid == 0x1f)
+			return 0;
+	}
+	if (vid < 32)
+		return (1550 - 25 * vid) / 1000.0;
+	return (1550 - 25 * (vid - 31)) / 2000.0;
 }
 
-static const char *k8_fid_text(unsigned int fid, char *buf, size_t len)
+static const char *k8_fid_text(unsigned int fid, bool fractional,
+			       char *buf, size_t len)
 {
-	int mult = k8_fid_code(fid);
-
-	if (mult < 0)
+	if (fid > 42 || ((fid & 1) && !fractional))
 		return "reserved";
-	snprintf(buf, len, "%dx", mult);
+	snprintf(buf, len, "%u%sx", 4 + fid / 2, (fid & 1) ? ".5" : "");
 	return buf;
 }
 
 static void k8_decode_fidvid(struct cpudata *cpu)
 {
 	union k8_msr_fidvidstatus fidvidstatus;
+	bool npt = model(cpu) >= 0x40;
+	bool fractional = npt && (cpu->apm_edx & (1U << 6));
+	int precision = npt ? 4 : 3;
 	char maxfid[16], startfid[16], curfid[16];
 
 	dumpmsr(cpu->number, MSR_FID_VID_CTL, 64, true);
@@ -124,24 +130,28 @@ static void k8_decode_fidvid(struct cpudata *cpu)
 		return;
 	}
 
-	printf("Voltage ID codes: Maximum=%0.3fV Startup=%0.3fV Currently=%0.3fV\n",
-		k8_vid_table[fidvidstatus.bits.maxvid],
-		k8_vid_table[fidvidstatus.bits.svid],
-		k8_vid_table[fidvidstatus.bits.cvid]);
+	printf("Voltage ID codes: Maximum=%.*fV Startup=%.*fV Currently=%.*fV\n",
+		precision, k8_vid_voltage(fidvidstatus.bits.maxvid, npt),
+		precision, k8_vid_voltage(fidvidstatus.bits.svid, npt),
+		precision, k8_vid_voltage(fidvidstatus.bits.cvid, npt));
 
 	printf("Frequency ID codes: Maximum=%s Startup=%s Currently=%s\n",
-		k8_fid_text(fidvidstatus.bits.mfid, maxfid, sizeof(maxfid)),
-		k8_fid_text(fidvidstatus.bits.sfid, startfid, sizeof(startfid)),
-		k8_fid_text(fidvidstatus.bits.cfid, curfid, sizeof(curfid)));
+		k8_fid_text(fidvidstatus.bits.mfid, fractional, maxfid, sizeof(maxfid)),
+		k8_fid_text(fidvidstatus.bits.sfid, fractional, startfid, sizeof(startfid)),
+		k8_fid_text(fidvidstatus.bits.cfid, fractional, curfid, sizeof(curfid)));
 }
 
 static int get_did(int family, union msr_pstate pstate)
 {
 	int t;
 
-	if (family == 0x14)
-		t = ((pstate.val >> 2) & 0x1f) + 4 + ((pstate.val & 0x3));
-	else if (family == 0x12)
+	if (family == 0x14) {
+		unsigned int msd = (pstate.val >> 4) & 0x1f;
+		unsigned int lsd = pstate.val & 0xf;
+
+		/* AMD BKDG 43170: the divisor is (MSD + 1) + LSD / 4. */
+		t = lsd <= 3 ? (int)(4 * (msd + 1) + lsd) : -1;
+	} else if (family == 0x12)
 		t = pstate.val & 0xf;
 	else
 		t = pstate.bits.did;
@@ -271,7 +281,7 @@ static int get_cof(int family, union msr_pstate pstate)
 		break;
 	}
 	case 0x14:
-		if (!get_main_pll_fid(&fid) || !did)
+		if (did <= 0 || !get_main_pll_fid(&fid))
 			return -1;
 		return ((fid + 0x10) * 100) * 4 / did;
 	default:
@@ -286,8 +296,10 @@ static int get_zen_cof(struct cpudata *cpu, unsigned long long val)
 {
 	unsigned int fid, did;
 
-	if (family(cpu) >= 0x1a || (family(cpu) == 0x19 && model(cpu) >= 0xa0))
-		return (val & 0xfff) * 5;
+	if (family(cpu) >= 0x1a) {
+		fid = val & 0xfff;
+		return fid > 0xf ? fid * 5 : 0;
+	}
 
 	fid = val & 0xff;
 	did = (val >> 8) & 0x3f;
@@ -413,10 +425,10 @@ void decode_powernow(struct cpudata *cpu)
 	if (!is_root())
 		return;
 
-	if (family(cpu) < 0xf)
+	if (family(cpu) == 6)
 		decode_fidvid(cpu);
 	else if (family(cpu) == 0xf)
 		k8_decode_fidvid(cpu);
-	else
+	else if (family(cpu) >= 0x10)
 		decode_pstates(cpu, has_cpb);
 }

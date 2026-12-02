@@ -15,12 +15,15 @@ void dump_k6_MSR (struct cpudata *cpu)
 {
 	unsigned long long val=0;
 
+	if (cpu->model < 6)
+		return;
+
 	dumpmsr(cpu->number, 0xC0000082, 32, true);
 
 	/* Original K6 or K6-2 (old core). */
 	if ((cpu->model < 8) || ((cpu->model == 8) && (cpu->stepping < 8))) {
 		if (read_msr (cpu->number, 0xC0000082, &val)) {
-			printf("Write allocate enable limit: %dMbytes\n", (int) ((val & 0x7e) >>1) * 4);
+			printf("Write allocate enable limit: %dMbytes\n", (int) ((val & 0xfe) >>1) * 4);
 			printf("Write allocate 15-16M bytes: %s\n", val & 1 ? "enabled" : "disabled");
 		} else {
 			printf("Couldn't read WHCR register.\n");
