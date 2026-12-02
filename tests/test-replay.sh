@@ -99,3 +99,10 @@ X86INFO_CPUID_DUMP=$fixture "$bin" --json --all --msr > "$tmp/out" 2> "$tmp/err"
 X86INFO_CPUID_DUMP=$fixture "$bin" --json > "$tmp/json"
 cmp "$tmp/out" "$tmp/json"
 test ! -s "$tmp/err"
+
+if X86INFO_CPUID_DUMP=$fixture "$bin" --json unexpected > "$tmp/out" 2> "$tmp/err"; then
+	echo 'Accepted an unexpected positional argument' >&2
+	exit 1
+fi
+grep -q '^Usage:' "$tmp/err"
+test ! -s "$tmp/out"

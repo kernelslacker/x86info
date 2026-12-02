@@ -211,6 +211,9 @@ void parse_command_line(int argc, char **argv)
 		}
 	}
 
+	if (optind < argc)
+		usage(argv[0], EXIT_FAILURE);
+
 	if (opts.json && opts.capture) {
 		fprintf(stderr, "--json and --capture cannot be used together.\n");
 		exit(EXIT_FAILURE);
