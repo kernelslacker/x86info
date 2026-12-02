@@ -150,6 +150,15 @@ static void test_emfile(int *fds)
 	       errno == EMFILE, "descriptor exhaustion is not EMFILE");
 	expect(fds[1] == CPUDEV_CLOSED, "EMFILE marked the slot");
 
+	lim.rlim_cur = next + 1;
+	if (setrlimit(RLIMIT_NOFILE, &lim) == 0) {
+		expect(cpudev_pread(fds, 1, "msr", buf, 4, 0) == 4 &&
+		       memcmp(buf, "wxyz", 4) == 0, "last descriptor read failed");
+		expect(fds[1] == CPUDEV_CLOSED, "last descriptor was cached");
+		expect(cpudev_pread(fds, 3, "msr", buf, 4, 0) == 4 &&
+		       memcmp(buf, "ijkl", 4) == 0, "next CPU could not use reserved descriptor");
+	}
+
 	if (setrlimit(RLIMIT_NOFILE, &old)) {
 		fprintf(stderr, "cpudev: can't restore RLIMIT_NOFILE\n");
 		fail = 1;
@@ -178,7 +187,8 @@ int main(void)
 	cpudev_dir = root;
 
 	if (make_node(0, "cpuid", "abcdefgh") ||
-	    make_node(1, "msr", "wxyz1234")) {
+	    make_node(1, "msr", "wxyz1234") ||
+	    make_node(3, "msr", "ijkl")) {
 		perror("cpudev: fixture");
 		cleanup();
 		return 1;

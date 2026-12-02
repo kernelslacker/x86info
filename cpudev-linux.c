@@ -11,6 +11,8 @@
 #include <fcntl.h>
 #include <unistd.h>
 #include <errno.h>
+#include <pthread.h>
+#include <sys/resource.h>
 #include <x86info.h>
 
 const char *cpudev_dir = "/dev/cpu";
@@ -34,28 +36,30 @@ static bool cpu_is_offline(unsigned int cpu)
 	return c == '0';
 }
 
-/*
- * Open or fetch the cached descriptor. Returns -1 if there is none, which
- * leaves the slot CPUDEV_CLOSED when only descriptors ran out.
- */
+static pthread_mutex_t fd_lock = PTHREAD_MUTEX_INITIALIZER;
+
+/* Called with fd_lock held. */
 static int cpudev_fd(int *fds, unsigned int cpu, const char *node)
 {
 	static unsigned int reported;
 	unsigned int bit = strcmp(node, "msr") == 0 ? 2 : 1;
 	char path[CPUDEV_PATH_MAX];
+	struct rlimit limit;
 	int fh, err;
 
-	if (cpu >= MAX_CPUS)
-		return -1;
 	if (fds[cpu] > CPUDEV_CLOSED)
 		return fds[cpu] - 1;
-	if (fds[cpu] == CPUDEV_FAILED)
+	if (fds[cpu] == CPUDEV_FAILED) {
+		errno = ENODEV;
 		return -1;
+	}
 
 	(void)snprintf(path, sizeof(path), "%s/%u/%s", cpudev_dir, cpu, node);
-	fh = open(path, O_RDONLY);
+	fh = open(path, O_RDONLY | O_CLOEXEC);
 	if (fh != -1) {
-		fds[cpu] = fh + 1;
+		if (getrlimit(RLIMIT_NOFILE, &limit) == 0 &&
+		    (rlim_t)fh + 1 < limit.rlim_cur)
+			fds[cpu] = fh + 1;
 		return fh;
 	}
 
@@ -65,42 +69,43 @@ static int cpudev_fd(int *fds, unsigned int cpu, const char *node)
 
 	fds[cpu] = CPUDEV_FAILED;
 	if (err == ENOENT) {
-		/* Called from the MHz measuring threads too; test-and-set once. */
 		if (!cpu_is_offline(cpu) &&
-		    !(__atomic_fetch_or(&reported, bit, __ATOMIC_RELAXED) & bit))
+		    !(reported & bit)) {
+			reported |= bit;
 			fprintf(stderr, "%s: %s. Try 'modprobe %s'.\n", path,
 				strerror(err), node);
+		}
 	} else if (err != EACCES && err != EPERM) {
 		errno = err;
 		perror(path);
 	}
+	errno = ENODEV;
 	return -1;
 }
 
 ssize_t cpudev_pread(int *fds, unsigned int cpu, const char *node,
 		     void *buf, size_t len, off_t off)
 {
-	char path[CPUDEV_PATH_MAX];
 	ssize_t ret;
 	int fh, err;
 
-	fh = cpudev_fd(fds, cpu, node);
-	if (fh >= 0)
-		return pread(fh, buf, len, off);
-
-	if (cpu >= MAX_CPUS || fds[cpu] == CPUDEV_FAILED) {
+	if (cpu >= MAX_CPUS) {
 		errno = ENODEV;
 		return -1;
 	}
 
-	/* Out of descriptors: use a transient one rather than evict another. */
-	(void)snprintf(path, sizeof(path), "%s/%u/%s", cpudev_dir, cpu, node);
-	fh = open(path, O_RDONLY);
-	if (fh == -1)
-		return -1;
+	pthread_mutex_lock(&fd_lock);
+	fh = cpudev_fd(fds, cpu, node);
+	if (fh < 0 || fds[cpu] > CPUDEV_CLOSED) {
+		pthread_mutex_unlock(&fd_lock);
+		return fh < 0 ? -1 : pread(fh, buf, len, off);
+	}
+
+	/* Keep the final descriptor slot available for the next device read. */
 	ret = pread(fh, buf, len, off);
 	err = errno;
 	close(fh);
+	pthread_mutex_unlock(&fd_lock);
 	errno = err;
 	return ret;
 }
