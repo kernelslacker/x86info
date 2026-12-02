@@ -67,3 +67,18 @@ test ! -s "$tmp/out"
 
 run --cpu-list 4 --cache
 grep -q "^Selected CPUs' last-level cache:" "$tmp/out"
+
+# Family 15h reports two cores in a compute unit, with distinct APIC IDs.
+cat > "$tmp/fam15.dump" <<'DUMP'
+eax in: 0x00000000, eax = 00000001 ebx = 68747541 ecx = 444d4163 edx = 69746e65
+eax in: 0x00000001, eax = 00600f12 ebx = 00020800 ecx = 00000000 edx = 10000000
+eax in: 0x80000000, eax = 8000001e ebx = 68747541 ecx = 444d4163 edx = 69746e65
+eax in: 0x80000001, eax = 00600f12 ebx = 00000000 ecx = 00400000 edx = 00000000
+eax in: 0x80000008, eax = 00003030 ebx = 00000000 ecx = 00001001 edx = 00000000
+CPU #0:
+eax in: 0x8000001e, eax = 00000000 ebx = 00000100 ecx = 00000000 edx = 00000000
+CPU #1:
+eax in: 0x8000001e, eax = 00000001 ebx = 00000100 ecx = 00000000 edx = 00000000
+DUMP
+X86INFO_CPUID_DUMP=$tmp/fam15.dump "$bin" > "$tmp/out"
+grep -qx 'This system has 1 socket, 2 cores, 2 threads' "$tmp/out"

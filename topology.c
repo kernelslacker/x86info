@@ -189,10 +189,13 @@ int amd_thread_info(const struct cpudata *cpu, struct amd_threads *t)
 			cpuid(cpu->number, 0x8000001e, &eax, &ebx, NULL, NULL);
 			t->topoext = 1;
 			t->ext_apic_id = eax;
-			t->core_id = ebx & 0xff;
-			t->per_core = ((ebx >> 8) & 0xff) + 1;
-			if (t->per_core > t->threads)
-				t->per_core = t->threads;
+			/* Family 15h reports compute units in EBX. */
+			if (family(cpu) >= 0x17) {
+				t->core_id = ebx & 0xff;
+				t->per_core = ((ebx >> 8) & 0xff) + 1;
+				if (t->per_core > t->threads)
+					t->per_core = t->threads;
+			}
 		}
 	}
 	return 1;
@@ -213,12 +216,10 @@ static int get_amd_topology(struct cpudata *cpu)
 
 	cpuid(cpu->number, 1, NULL, &ebx, NULL, NULL);
 	apicid = ebx >> 24;
-	cpu->cpu_core_id = apicid & low_mask(bits);
-
-	if (t.topoext) {
+	if (t.topoext)
 		apicid = t.ext_apic_id;
-		cpu->cpu_core_id = t.core_id;
-	}
+	cpu->cpu_core_id = t.topoext && family(cpu) >= 0x17 ?
+			   t.core_id : apicid & low_mask(bits);
 
 	cpu->num_siblings = t.per_core;
 	cpu->x86_max_cores = t.threads / t.per_core;
