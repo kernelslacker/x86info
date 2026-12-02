@@ -305,6 +305,11 @@ static void replay_load(void)
 		e.seq = nr_entries;
 		entries[nr_entries++] = e;
 	}
+	if (ferror(f)) {
+		perror(path);
+		(void)fclose(f);
+		exit(EXIT_FAILURE);
+	}
 	fclose(f);
 
 	if (nr_entries)

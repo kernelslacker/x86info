@@ -128,3 +128,6 @@ sed '/^MSR /d' "$dir/dumps/amd/amd-replay-msr-scopes.dump" > "$tmp/root.dump"
 X86INFO_CPUID_DUMP=$tmp/root.dump "$bin" --capture --show-machine-check > "$tmp/cap.dump"
 grep -qx root "$tmp/cap.dump"
 X86INFO_CPUID_DUMP=$tmp/cap.dump "$bin" --show-machine-check > "$tmp/out"
+
+# Linux lets fopen open a directory, then fails when it is read.
+expect_reject "$tmp" "$tmp"

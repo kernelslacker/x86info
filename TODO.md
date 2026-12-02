@@ -13,12 +13,6 @@ use the existing fixtures unless an item specifies a synthetic input.
   Apply the legacy VMX-overlap limit only to the legacy address range and
   cover an SMCA status register above bank 31. **Sonnet**
 
-- A9. `cpuid-replay.c:308` — A stream read error looks like end-of-file.
-  On Linux, setting `X86INFO_CPUID_DUMP=tests/dumps` opens the directory,
-  then `--json` exits successfully with a fictitious CPU and `partial=false`.
-  Check `ferror(f)` before accepting the input, report the path, and test
-  both initial and mid-stream failures. **Haiku**
-
 - A10. `cpudev-linux.c:96` — The transient-descriptor fallback immediately
   repeats the open that failed with EMFILE. Cached descriptors remain open
   until exit. Once the hard limit is full, later CPUs with readable devices
