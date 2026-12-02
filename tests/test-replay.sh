@@ -145,3 +145,15 @@ DUMP
 X86INFO_CPUID_DUMP=$tmp/smca.dump "$bin" --show-machine-check > "$tmp/out"
 grep -qx 'Bank: 32 (0xc0002200)' "$tmp/out"
 grep -q '^MC32STATUS: 10000000' "$tmp/out"
+
+# Verify the original targets survive the first export.
+cat > "$tmp/pconfig.dump" <<'DUMP'
+eax in: 0x00000000, eax = 0000001b ebx = 756e6547 ecx = 6c65746e edx = 49656e69
+eax in: 0x00000001, eax = 00050657 ebx = 00000000 ecx = 00000000 edx = 00000000
+eax in: 0x0000001b, eax = 00000001 ebx = 00000001 ecx = 00000000 edx = 00000000
+eax in: 0x0000001b, ecx in: 0x1, eax = 00000001 ebx = 00000002 ecx = 00000000 edx = 00000000
+eax in: 0x0000001b, ecx in: 0x2, eax = 00000000 ebx = 00000000 ecx = 00000000 edx = 00000000
+DUMP
+X86INFO_CPUID_DUMP=$tmp/pconfig.dump "$bin" --capture > "$tmp/cap.dump"
+grep '^eax in: 0x0000001b,' "$tmp/cap.dump" > "$tmp/targets"
+sed -n '3,4p' "$tmp/pconfig.dump" | diff -u - "$tmp/targets"

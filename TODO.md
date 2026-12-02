@@ -85,12 +85,6 @@ use the existing fixtures unless an item specifies a synthetic input.
 
 ## 🟡 Tests & docs
 
-- F5. `tests/run-tests.sh:50` — Raw roundtrip compares the first export to
-  the second export. A subleaf dropped by the first export is absent from
-  both and the test passes. Keep the idempotence check and add independent
-  expected records for inputs with distinct indexed data, including 0x1b.
-  Assert preservation of those records from the original fixture. **Sonnet**
-
 - F6. `tests/qemu/run.py:217` — Repeating a model in `--models` schedules
   concurrent workers writing the same serial log, dump and reports. One
   worker can unlink the other's active log. Deduplicate requested names
