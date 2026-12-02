@@ -14,7 +14,12 @@
       "name": "Pentium III (Katmai) [kC0]",
       "topology": { "package": 0, "core": 0 },
       "features": ["fpu", "de", "pse", "tsc", "msr", "pae", "mce", "cx8", "apic", "sep", "mtrr", "pge", "mca", "cmov", "pat", "pse36", "mmx", "fxsr", "sse", "hypervisor"],
-      "caches": []
+      "caches": [
+        { "level": 3, "type": "unified", "size_kb": 16384, "ways": 16, "line_size": 64, "shared_by_threads": null },
+        { "level": 2, "type": "unified", "size_kb": 2048, "ways": 8, "line_size": 64, "shared_by_threads": null },
+        { "level": 1, "type": "instruction", "size_kb": 32, "ways": 8, "line_size": 64, "shared_by_threads": null },
+        { "level": 1, "type": "data", "size_kb": 32, "ways": 8, "line_size": 64, "shared_by_threads": null }
+      ]
     }
   ]
 }

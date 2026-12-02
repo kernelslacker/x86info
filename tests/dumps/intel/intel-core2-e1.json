@@ -14,7 +14,11 @@
       "name": "Core 2 [E1]",
       "topology": { "package": 0, "core": 0 },
       "features": ["fpu", "vme", "de", "pse", "tsc", "msr", "pae", "mce", "cx8", "apic", "sep", "mtrr", "pge", "mca", "cmov", "pat", "pse36", "clflsh", "ds", "acpi", "mmx", "fxsr", "sse", "sse2", "ss", "ht", "tm", "pbe", "sse3", "dtes64", "monitor", "ds-cpl", "vmx", "est", "tm2", "ssse3", "cx16", "xTPR", "pdcm"],
-      "caches": []
+      "caches": [
+        { "level": 2, "type": "unified", "size_kb": 4096, "ways": 16, "line_size": 64, "shared_by_threads": null },
+        { "level": 1, "type": "instruction", "size_kb": 32, "ways": 8, "line_size": 64, "shared_by_threads": null },
+        { "level": 1, "type": "data", "size_kb": 32, "ways": 8, "line_size": 64, "shared_by_threads": null }
+      ]
     }
   ]
 }

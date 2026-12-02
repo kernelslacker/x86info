@@ -222,6 +222,8 @@ struct cache_info {
 };
 unsigned int enum_caches(const struct cpudata *cpu, struct cache_info *c,
 			 unsigned int max);
+unsigned int enum_legacy_caches(const struct cpudata *cpu, struct cache_info *c,
+				unsigned int max);
 void print_json(const struct cpudata *cpus, unsigned int n, bool partial);
 void show_cache_sharing(const struct cpudata *cpus, unsigned int n);
 const char *format_cache_size(unsigned long long kb, char *buf, size_t len);

@@ -33,3 +33,6 @@ int intel_num_cpu_cores(struct cpudata *cpu);
 #define MSR_IA32_THERM_STATUS		0x19c
 #define MSR_PM_THERM2_CTL		0x19d
 #define MSR_IA32_MISC_ENABLE		0x1a0
+
+unsigned int enum_intel_legacy_caches(const struct cpudata *cpu,
+				      struct cache_info *c, unsigned int max);

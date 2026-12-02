@@ -9,6 +9,7 @@
 #include <string.h>
 #include <x86info.h>
 #include <amd.h>
+#include <intel.h>
 
 /* "32KB", or "2MB" when the size is a whole number of megabytes. */
 const char *format_cache_size(unsigned long long kb, char *buf, size_t len)
@@ -199,4 +200,14 @@ void show_cache_sharing(const struct cpudata *cpus, unsigned int n)
 	}
 	free(info);
 	free(group);
+}
+
+unsigned int enum_legacy_caches(const struct cpudata *cpu, struct cache_info *c,
+				unsigned int max)
+{
+	if (cpu->vendor == VENDOR_INTEL)
+		return enum_intel_legacy_caches(cpu, c, max);
+	if (cpu->vendor == VENDOR_AMD || cpu->vendor == VENDOR_CENTAUR)
+		return enum_legacy_extended_caches(cpu, c, max);
+	return 0;
 }

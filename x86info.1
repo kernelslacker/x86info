@@ -136,6 +136,8 @@ Each cache object has
 .IR line_size ,
 and
 .IR shared_by_threads .
+Legacy cache records use null for geometry or sharing values that CPUID
+does not report.
 The schema version changes only when a field is removed or renamed.
 .TP
 .B \-\-mhz

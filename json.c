@@ -71,18 +71,33 @@ static const char *cache_type_name(unsigned int type)
 	}
 }
 
+static void json_cache_value(unsigned int value)
+{
+	if (value)
+		printf("%u", value);
+	else
+		fputs("null", stdout);
+}
+
 static void json_caches(const struct cpudata *cpu)
 {
 	struct cache_info c[MAX_DETERMINISTIC_CACHES];
 	unsigned int n = enum_caches(cpu, c, ARRAY_SIZE(c)), i;
 
+	if (!n)
+		n = enum_legacy_caches(cpu, c, ARRAY_SIZE(c));
 	printf("      \"caches\": [");
-	for (i = 0; i < n; i++)
+	for (i = 0; i < n; i++) {
 		printf("%s\n        { \"level\": %u, \"type\": \"%s\", "
-		       "\"size_kb\": %llu, \"ways\": %u, \"line_size\": %u, "
-		       "\"shared_by_threads\": %u }",
-		       i ? "," : "", c[i].level, cache_type_name(c[i].type),
-		       c[i].kb, c[i].ways, c[i].line, c[i].sharing);
+		       "\"size_kb\": %llu, \"ways\": ",
+		       i ? "," : "", c[i].level, cache_type_name(c[i].type), c[i].kb);
+		json_cache_value(c[i].ways);
+		printf(", \"line_size\": ");
+		json_cache_value(c[i].line);
+		printf(", \"shared_by_threads\": ");
+		json_cache_value(c[i].sharing);
+		printf(" }");
+	}
 	printf("%s]", n ? "\n      " : "");
 }
 

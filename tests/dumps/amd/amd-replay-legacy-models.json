@@ -51,7 +51,9 @@
       "stepping": 0,
       "name": "K6-III",
       "features": [],
-      "caches": []
+      "caches": [
+        { "level": 2, "type": "unified", "size_kb": 256, "ways": 8, "line_size": 64, "shared_by_threads": null }
+      ]
     },
     {
       "cpu": 5,
@@ -61,7 +63,9 @@
       "stepping": 0,
       "name": "AMD Geode LX",
       "features": [],
-      "caches": []
+      "caches": [
+        { "level": 2, "type": "unified", "size_kb": 128, "ways": 8, "line_size": 64, "shared_by_threads": null }
+      ]
     },
     {
       "cpu": 6,
@@ -71,7 +75,9 @@
       "stepping": 0,
       "name": "K6-2+ (0.18um)",
       "features": [],
-      "caches": []
+      "caches": [
+        { "level": 2, "type": "unified", "size_kb": 128, "ways": 8, "line_size": 64, "shared_by_threads": null }
+      ]
     },
     {
       "cpu": 7,
@@ -81,7 +87,9 @@
       "stepping": 0,
       "name": "K6-3+ (0.18um)",
       "features": [],
-      "caches": []
+      "caches": [
+        { "level": 2, "type": "unified", "size_kb": 256, "ways": 8, "line_size": 64, "shared_by_threads": null }
+      ]
     },
     {
       "cpu": 8,
@@ -91,7 +99,9 @@
       "stepping": 1,
       "name": "Athlon (0.25um) [C1]",
       "features": [],
-      "caches": []
+      "caches": [
+        { "level": 2, "type": "unified", "size_kb": 512, "ways": 8, "line_size": 64, "shared_by_threads": null }
+      ]
     },
     {
       "cpu": 9,
@@ -101,7 +111,9 @@
       "stepping": 1,
       "name": "Duron (spitfire) [A2]",
       "features": [],
-      "caches": []
+      "caches": [
+        { "level": 2, "type": "unified", "size_kb": 64, "ways": 8, "line_size": 64, "shared_by_threads": null }
+      ]
     },
     {
       "cpu": 10,
@@ -111,7 +123,9 @@
       "stepping": 2,
       "name": "Athlon (Thunderbird) [A4-A8]",
       "features": [],
-      "caches": []
+      "caches": [
+        { "level": 2, "type": "unified", "size_kb": 256, "ways": 8, "line_size": 64, "shared_by_threads": null }
+      ]
     },
     {
       "cpu": 11,
@@ -121,7 +135,9 @@
       "stepping": 0,
       "name": "Athlon MP (Palomino) [A0-A1]",
       "features": ["mp"],
-      "caches": []
+      "caches": [
+        { "level": 2, "type": "unified", "size_kb": 256, "ways": 8, "line_size": 64, "shared_by_threads": null }
+      ]
     },
     {
       "cpu": 12,
@@ -131,7 +147,9 @@
       "stepping": 1,
       "name": "Mobile Duron (Morgan core) [A1]",
       "features": ["fid", "vid"],
-      "caches": []
+      "caches": [
+        { "level": 2, "type": "unified", "size_kb": 64, "ways": 8, "line_size": 64, "shared_by_threads": null }
+      ]
     },
     {
       "cpu": 13,
@@ -141,7 +159,9 @@
       "stepping": 1,
       "name": "Duron (Thoroughbred) [B0]",
       "features": [],
-      "caches": []
+      "caches": [
+        { "level": 2, "type": "unified", "size_kb": 64, "ways": 8, "line_size": 64, "shared_by_threads": null }
+      ]
     },
     {
       "cpu": 14,
@@ -151,7 +171,9 @@
       "stepping": 0,
       "name": "Athlon XP (Barton)",
       "features": [],
-      "caches": []
+      "caches": [
+        { "level": 2, "type": "unified", "size_kb": 512, "ways": 8, "line_size": 64, "shared_by_threads": null }
+      ]
     }
   ]
 }

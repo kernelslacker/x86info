@@ -17,7 +17,11 @@
       "virt_addr_bits": 48,
       "topology": { "package": 0, "core": 0 },
       "features": ["fpu", "de", "pse", "tsc", "msr", "pae", "mce", "cx8", "apic", "sep", "mtrr", "pge", "mca", "cmov", "pat", "pse36", "clflsh", "mmx", "fxsr", "sse", "sse2", "sse3", "cx16", "hypervisor", "syscall", "nx", "lm", "lahf_lm", "svm"],
-      "caches": []
+      "caches": [
+        { "level": 1, "type": "data", "size_kb": 64, "ways": 2, "line_size": 64, "shared_by_threads": null },
+        { "level": 1, "type": "instruction", "size_kb": 64, "ways": 2, "line_size": 64, "shared_by_threads": null },
+        { "level": 2, "type": "unified", "size_kb": 512, "ways": 16, "line_size": 64, "shared_by_threads": null }
+      ]
     }
   ]
 }

@@ -79,6 +79,47 @@ void print_legacy_cache(const char *label, unsigned int size_kb,
 	       lines_per_tag, line_size);
 }
 
+/* AMD and Centaur share the legacy extended cache formats. */
+unsigned int enum_legacy_extended_caches(const struct cpudata *cpu, struct cache_info *c,
+				unsigned int max)
+{
+	struct cache_info caches[4] = { { 0 } };
+	unsigned int ecx, edx, i, n = 0;
+
+
+	if (cpu->maxei >= 0x80000005 &&
+	    !cpuid(cpu->number, 0x80000005, NULL, NULL, &ecx, &edx)) {
+		caches[0] = (struct cache_info){ .level = 1, .type = 1,
+			.kb = ecx >> 24, .ways = (ecx >> 16) & 0xff, .line = ecx & 0xff };
+		caches[1] = (struct cache_info){ .level = 1, .type = 2,
+			.kb = edx >> 24, .ways = (edx >> 16) & 0xff, .line = edx & 0xff };
+	}
+	if (cpu->maxei >= 0x80000006 &&
+	    !cpuid(cpu->number, 0x80000006, NULL, NULL, &ecx, &edx)) {
+		bool c3 = cpu->vendor == VENDOR_CENTAUR && cpu->family == 6 &&
+			  (cpu->model == 7 || cpu->model == 8);
+		unsigned int assoc = (ecx >> (c3 ? 16 : 12)) & 0xf;
+
+		caches[2] = (struct cache_info){ .level = 2, .type = 3,
+			.kb = ecx >> (c3 ? 24 : 16),
+			.ways = assoc == 1 ? 1 : l2assoc_ways[assoc], .line = ecx & 0xff };
+		if (cpu->vendor == VENDOR_AMD && family(cpu) >= 0x10) {
+			assoc = (edx >> 12) & 0xf;
+			caches[3] = (struct cache_info){ .level = 3, .type = 3,
+				.kb = (edx >> 18) * 512,
+				.ways = assoc == 1 ? 1 : l2assoc_ways[assoc], .line = edx & 0xff };
+		}
+	}
+	for (i = 0; i < ARRAY_SIZE(caches) && n < max; i++) {
+		if (!caches[i].kb)
+			continue;
+		if (caches[i].level == 1 && caches[i].ways == 0xff)
+			caches[i].ways = 0;
+		c[n++] = caches[i];
+	}
+	return n;
+}
+
 static void show_deterministic_caches(const struct cpudata *cpu)
 {
 	static const char * const types[] = { "", "data", "instruction", "unified" };

@@ -11,7 +11,10 @@
       "stepping": 0,
       "name": "VIA Cyrix 3 (Samuel) [C5A]",
       "features": [],
-      "caches": []
+      "caches": [
+        { "level": 1, "type": "data", "size_kb": 64, "ways": 4, "line_size": 64, "shared_by_threads": null },
+        { "level": 1, "type": "instruction", "size_kb": 64, "ways": 4, "line_size": 64, "shared_by_threads": null }
+      ]
     },
     {
       "cpu": 1,
@@ -21,7 +24,11 @@
       "stepping": 0,
       "name": "VIA C3 (Samuel 2) [C5B]",
       "features": [],
-      "caches": []
+      "caches": [
+        { "level": 1, "type": "data", "size_kb": 64, "ways": 4, "line_size": 64, "shared_by_threads": null },
+        { "level": 1, "type": "instruction", "size_kb": 64, "ways": 4, "line_size": 64, "shared_by_threads": null },
+        { "level": 2, "type": "unified", "size_kb": 64, "ways": 4, "line_size": 32, "shared_by_threads": null }
+      ]
     },
     {
       "cpu": 2,
@@ -31,7 +38,11 @@
       "stepping": 8,
       "name": "VIA C3 (Ezra) [C5C]",
       "features": [],
-      "caches": []
+      "caches": [
+        { "level": 1, "type": "data", "size_kb": 64, "ways": 4, "line_size": 64, "shared_by_threads": null },
+        { "level": 1, "type": "instruction", "size_kb": 64, "ways": 4, "line_size": 64, "shared_by_threads": null },
+        { "level": 2, "type": "unified", "size_kb": 64, "ways": 4, "line_size": 32, "shared_by_threads": null }
+      ]
     },
     {
       "cpu": 3,
@@ -41,7 +52,11 @@
       "stepping": 0,
       "name": "VIA C3 (Ezra-T) [C5M/C5N]",
       "features": [],
-      "caches": []
+      "caches": [
+        { "level": 1, "type": "data", "size_kb": 64, "ways": 4, "line_size": 64, "shared_by_threads": null },
+        { "level": 1, "type": "instruction", "size_kb": 64, "ways": 4, "line_size": 64, "shared_by_threads": null },
+        { "level": 2, "type": "unified", "size_kb": 64, "ways": 4, "line_size": 32, "shared_by_threads": null }
+      ]
     },
     {
       "cpu": 4,
@@ -51,7 +66,11 @@
       "stepping": 0,
       "name": "VIA C3 (Nehemiah) [C5XL]",
       "features": [],
-      "caches": []
+      "caches": [
+        { "level": 1, "type": "data", "size_kb": 64, "ways": 4, "line_size": 64, "shared_by_threads": null },
+        { "level": 1, "type": "instruction", "size_kb": 64, "ways": 4, "line_size": 64, "shared_by_threads": null },
+        { "level": 2, "type": "unified", "size_kb": 64, "ways": 4, "line_size": 32, "shared_by_threads": null }
+      ]
     },
     {
       "cpu": 5,
@@ -61,7 +80,11 @@
       "stepping": 0,
       "name": "VIA C7/Eden (Esther)",
       "features": [],
-      "caches": []
+      "caches": [
+        { "level": 1, "type": "data", "size_kb": 64, "ways": 4, "line_size": 64, "shared_by_threads": null },
+        { "level": 1, "type": "instruction", "size_kb": 64, "ways": 4, "line_size": 64, "shared_by_threads": null },
+        { "level": 2, "type": "unified", "size_kb": 128, "ways": 4, "line_size": 64, "shared_by_threads": null }
+      ]
     },
     {
       "cpu": 6,
@@ -71,7 +94,11 @@
       "stepping": 0,
       "name": "VIA C7/Eden (Esther)",
       "features": [],
-      "caches": []
+      "caches": [
+        { "level": 1, "type": "data", "size_kb": 64, "ways": 4, "line_size": 64, "shared_by_threads": null },
+        { "level": 1, "type": "instruction", "size_kb": 64, "ways": 4, "line_size": 64, "shared_by_threads": null },
+        { "level": 2, "type": "unified", "size_kb": 128, "ways": 4, "line_size": 64, "shared_by_threads": null }
+      ]
     },
     {
       "cpu": 7,
@@ -81,7 +108,11 @@
       "stepping": 2,
       "name": "VIA Nano (Isaiah)",
       "features": [],
-      "caches": []
+      "caches": [
+        { "level": 1, "type": "data", "size_kb": 64, "ways": 4, "line_size": 64, "shared_by_threads": null },
+        { "level": 1, "type": "instruction", "size_kb": 64, "ways": 4, "line_size": 64, "shared_by_threads": null },
+        { "level": 2, "type": "unified", "size_kb": 1024, "ways": 16, "line_size": 64, "shared_by_threads": null }
+      ]
     }
   ]
 }

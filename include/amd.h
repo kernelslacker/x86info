@@ -35,3 +35,6 @@ void fix_amd_model_name(struct cpudata *cpu, char *cp, size_t len);
 
 /* CPUID 0x80000001 ECX. */
 #define AMD_ECX_TOPOEXT (1U << 22)
+
+unsigned int enum_legacy_extended_caches(const struct cpudata *cpu,
+					 struct cache_info *c, unsigned int max);
