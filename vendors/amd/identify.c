@@ -154,7 +154,6 @@ static const struct {
 	{ 0x11, "AMD Turion X2 Ultra Dual-Core", get_fam11h_revision_name },
 	{ 0x12, "AMD A/E2-Series Processor", get_fam12h_revision_name },
 	{ 0x14, "AMD C/E/G-Series Processor", get_fam14h_revision_name },
-	{ 0x15, "AMD FX Series Processor", get_fam15h_revision_name },
 };
 
 static void set_listed_revinfo(int id, struct cpudata *c)
@@ -175,6 +174,39 @@ static void set_listed_revinfo(int id, struct cpudata *c)
 	}
 
 	set_connector(c);
+}
+
+static void set_fam15h_revinfo(int id, struct cpudata *cpu)
+{
+	const char *revision = get_fam15h_revision_name(id);
+	const char *name;
+
+	if (revision) {
+		snprintf(cpu->name, CPU_NAME_LEN, "AMD FX Series Processor (%s)", revision);
+	} else {
+		switch (model(cpu)) {
+		case 0x00 ... 0x0f:
+			name = "AMD Family 15h Processor (Bulldozer/Piledriver)";
+			break;
+		case 0x10 ... 0x1f:
+			name = "AMD APU (Trinity/Richland)";
+			break;
+		case 0x30 ... 0x3f:
+			name = "AMD APU (Kaveri/Godavari)";
+			break;
+		case 0x60 ... 0x6f:
+			name = "AMD APU (Carrizo/Bristol Ridge)";
+			break;
+		case 0x70 ... 0x7f:
+			name = "AMD APU (Stoney Ridge)";
+			break;
+		default:
+			name = "AMD Family 15h Processor";
+			break;
+		}
+		add_to_cpuname(name);
+	}
+	set_connector(cpu);
 }
 
 static void set_fam16h_revinfo(struct cpudata *c)
@@ -307,8 +339,10 @@ void identify_amd(struct cpudata *cpu)
 		case 0x11:
 		case 0x12:
 		case 0x14:
-		case 0x15:
 			set_listed_revinfo(eax, cpu);
+			break;
+		case 0x15:
+			set_fam15h_revinfo(eax, cpu);
 			break;
 		case 0x16:
 			set_fam16h_revinfo(cpu);
@@ -344,6 +378,9 @@ void identify_amd(struct cpudata *cpu)
 	}
 
 	switch (tuple(cpu) & 0xff0) {
+	case 0x5a0:
+		add_to_cpuname("AMD Geode LX");
+		break;
 	case 0x430:
 		add_to_cpuname("Am486DX2-WT");
 		break;

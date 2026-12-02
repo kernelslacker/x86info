@@ -21,6 +21,12 @@ static void identify_zhaoxin(struct cpudata *cpu)
 	case 0x73b:
 		add_to_cpuname("Zhaoxin ZXE");
 		break;
+	case 0x75b:
+		add_to_cpuname("Zhaoxin Yongfeng");
+		break;
+	case 0x76b:
+		add_to_cpuname("Zhaoxin KX-7000 (Century Avenue)");
+		break;
 	default:
 		add_to_cpuname("Unknown Zhaoxin CPU");
 		break;
@@ -75,18 +81,13 @@ void identify_centaur(struct cpudata *cpu)
 					break;
 		case 0x690:	add_to_cpuname("VIA C3 (Nehemiah) [C5XL]");
 					break;
-		case 0x6A0:	switch (cpu->stepping) {
-					case 0:
-					case 8 ... 0xF:
-						add_to_cpuname("VIA C3 (Esther) [C7-M]");
-						break;
-					case 1 ... 7:
-						add_to_cpuname("VIA C3 (Ruth) [C7-M]");
-						break;
-					}
-					break;
-
-	/* Other models include C5P (introduced hardware AES), C5YL, C5X and CZA. */
+		case 0x6a0:
+		case 0x6d0:
+			add_to_cpuname("VIA C7/Eden (Esther)");
+			break;
+		case 0x6f0:
+			add_to_cpuname("VIA Nano (Isaiah)");
+			break;
 
 		default:
 			add_to_cpuname("Unknown VIA CPU");

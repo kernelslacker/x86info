@@ -21,7 +21,12 @@ static const struct {
 } intel_efamily_names[] = {
 	{ .efamily = 3, .model = 0x1, .str = "[Nova Lake]" },
 	{ .efamily = 3, .model = 0x3, .str = "[Nova Lake L]" },
+	{ .efamily = 3, .model = 0x6, .str = "[Razor Lake]" },
+	{ .efamily = 3, .model = 0x7, .str = "[Razor Lake L]" },
+	{ .efamily = 3, .model = 0x9, .str = "[Razor Lake U]" },
+	{ .efamily = 3, .model = 0xa, .str = "[Razor Lake S]" },
 	{ .efamily = 4, .model = 0x1, .str = "[Diamond Rapids]" },
+	{ .efamily = 4, .model = 0x8, .str = "[Coral Rapids]" },
 };
 
 static const char *extended_family_name(const struct cpudata *cpu)

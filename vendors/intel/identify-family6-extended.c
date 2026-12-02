@@ -114,6 +114,10 @@ static const struct cpu_name_def intel_fam6e_names[] = {
 	{ .model = 0x4e, .flags = ONLYMODEL, .str = "Core i7 [Skylake Mobile]" },
 	{ .model = 0x4f, .flags = ONLYMODEL, .str = "Core i7 [Broadwell-X]" },
 
+	{ .model = 0x55, .stepping = 5, .str = "[Cascade Lake]" },
+	{ .model = 0x55, .stepping = 6, .str = "[Cascade Lake]" },
+	{ .model = 0x55, .stepping = 7, .str = "[Cascade Lake]" },
+	{ .model = 0x55, .stepping = 11, .str = "[Cooper Lake]" },
 	{ .model = 0x55, .flags = ONLYMODEL, .str = "Core i7 (Skylake-X)" },
 	{ .model = 0x56, .flags = ONLYMODEL, .str = "Core i7 (Broadwell Xeon-D)" },
 	{ .model = 0x57, .flags = ONLYMODEL, .str = "Xeon Phi [Knights Landing]" },
