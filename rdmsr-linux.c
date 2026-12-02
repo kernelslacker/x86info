@@ -6,7 +6,6 @@
 
 #if defined(__linux__) && !defined(CPUID_REPLAY)
 
-#define _FILE_OFFSET_BITS 64
 
 #include <stdio.h>
 #include <stdlib.h>

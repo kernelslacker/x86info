@@ -67,8 +67,10 @@ static void cleanup(void)
 
 static void test_cache(int *fds)
 {
+	const off_t indexed_offset = (off_t)(1ULL << 32);
+	char path[300];
 	char buf[8];
-	int slot;
+	int slot, fd;
 
 	memset(buf, 0, sizeof(buf));
 	expect(cpudev_pread(fds, 0, "cpuid", buf, 4, 0) == 4 &&
@@ -80,6 +82,17 @@ static void test_cache(int *fds)
 	expect(cpudev_pread(fds, 0, "cpuid", buf, 4, 2) == 4 &&
 	       memcmp(buf, "cdef", 4) == 0, "offset read");
 	expect(fds[0] == slot, "cached descriptor was replaced");
+
+	node_path(path, sizeof(path), 0, "cpuid");
+	fd = open(path, O_WRONLY);
+	expect(fd >= 0, "opening indexed fixture");
+	if (fd >= 0) {
+		expect(pwrite(fd, "Z", 1, indexed_offset) == 1,
+		       "writing indexed fixture");
+		close(fd);
+		expect(cpudev_pread(fds, 0, "cpuid", buf, 1, indexed_offset) == 1 &&
+		       buf[0] == 'Z', "index was truncated to the first offset word");
+	}
 	close(slot - 1);
 }
 

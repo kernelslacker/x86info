@@ -26,7 +26,7 @@ LSMSR_OBJS = $(LSMSR_LOCAL_OBJS) \
 	obj/cpuid.o obj/signature.o obj/vendor.o \
 	obj/cpuid-linux.o obj/cpudev-linux.o obj/havecpuid.o
 
-obj/%.o: ../%.c
+obj/%.o: ../%.c ../flags.mk
 	@mkdir -p $(@D)
 	$(CC) $(CFLAGS) -c -o $@ $<
 
@@ -35,6 +35,7 @@ obj/%.o: ../%.c
 lsmsr.c: $(LSMSR_TMP_HEADERS)
 
 lsmsr.o: $(LSMSR_TMP_HEADERS)
+$(LSMSR_LOCAL_OBJS): ../flags.mk
 
 lsmsr: $(LSMSR_TMP_HEADERS) $(LSMSR_OBJS)
 	$(CC) $(CFLAGS) $(LDFLAGS) -o lsmsr $(LSMSR_OBJS)
