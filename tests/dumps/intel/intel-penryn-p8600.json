@@ -11,7 +11,7 @@
       "family": 6,
       "model": 23,
       "stepping": 10,
-      "name": "Core 2 Duo P8600 [Penryn] [R0]",
+      "name": "[Penryn]",
       "topology": { "package": 0, "core": 0 },
       "features": ["fpu", "vme", "de", "pse", "tsc", "msr", "pae", "mce", "cx8", "apic", "sep", "mtrr", "pge", "mca", "cmov", "pat", "pse36", "clflsh", "ds", "acpi", "mmx", "fxsr", "sse", "sse2", "ss", "ht", "tm", "pbe", "sse3", "dtes64", "monitor", "ds-cpl", "vmx", "smx", "est", "tm2", "ssse3", "cx16", "xTPR", "pdcm", "sse4_1", "xsave", "osxsave", "syscall", "nx", "lm", "lahf_lm", "dts"],
       "caches": [
@@ -26,7 +26,7 @@
       "family": 6,
       "model": 23,
       "stepping": 10,
-      "name": "Core 2 Duo [Wolfdale]",
+      "name": "[Penryn]",
       "topology": { "package": 0, "core": 1 },
       "features": ["fpu", "vme", "de", "pse", "tsc", "msr", "pae", "mce", "cx8", "apic", "sep", "mtrr", "pge", "mca", "cmov", "pat", "pse36", "clflsh", "ds", "acpi", "mmx", "fxsr", "sse", "sse2", "ss", "ht", "tm", "pbe", "sse3", "dtes64", "monitor", "ds-cpl", "vmx", "smx", "est", "tm2", "ssse3", "cx16", "xTPR", "pdcm", "sse4_1", "xsave", "osxsave", "syscall", "nx", "lm", "lahf_lm", "dts"],
       "caches": [

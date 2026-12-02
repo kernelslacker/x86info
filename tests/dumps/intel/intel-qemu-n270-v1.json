@@ -11,7 +11,7 @@
       "family": 6,
       "model": 28,
       "stepping": 2,
-      "name": "Unknown model.",
+      "name": "Atom [Bonnell]",
       "topology": { "package": 0, "core": 0 },
       "features": ["fpu", "de", "pse", "tsc", "msr", "pae", "mce", "cx8", "apic", "sep", "mtrr", "pge", "mca", "cmov", "pat", "clflsh", "acpi", "mmx", "fxsr", "sse", "sse2", "ss", "sse3", "monitor", "ssse3", "movbe", "1:ecx:31", "nx", "lahf_lm"],
       "caches": [

@@ -1,7 +1,7 @@
 Found 12 identical CPUs
 Extended Family: 0 Extended Model: 3 Family: 6 Model: 63 Stepping: 2
 Type: 0 (Original OEM)
-CPU Model (x86info's best guess): Core i7-5820K [Haswell-X]
+CPU Model (x86info's best guess): [Haswell-E/EP]
 Processor name string (BIOS programmed): Intel(R) Core(TM) i7-5820K CPU @ 3.30GHz
 
 This system has 1 socket, 6 cores, 12 threads (2 threads per core)

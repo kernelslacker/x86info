@@ -1,7 +1,7 @@
 Found 4 identical CPUs
 Extended Family: 0 Extended Model: 3 Family: 6 Model: 60 Stepping: 3
 Type: 0 (Original OEM)
-CPU Model (x86info's best guess): Xeon E3 [Haswell]
+CPU Model (x86info's best guess): [Haswell]
 Processor name string (BIOS programmed): Intel(R) Xeon(R) CPU E3-1225 v3 @ 3.20GHz
 
 This system has 1 socket, 4 cores, 4 threads

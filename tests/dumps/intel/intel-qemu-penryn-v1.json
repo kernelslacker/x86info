@@ -11,7 +11,7 @@
       "family": 6,
       "model": 23,
       "stepping": 3,
-      "name": "Unknown model.",
+      "name": "[Penryn]",
       "topology": { "package": 0, "core": 0 },
       "features": ["fpu", "de", "pse", "tsc", "msr", "pae", "mce", "cx8", "apic", "sep", "mtrr", "pge", "mca", "cmov", "pat", "pse36", "clflsh", "mmx", "fxsr", "sse", "sse2", "sse3", "ssse3", "cx16", "sse4_1", "1:ecx:31", "nx", "lm", "lahf_lm"],
       "caches": [

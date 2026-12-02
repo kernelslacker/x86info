@@ -11,7 +11,7 @@
       "family": 6,
       "model": 60,
       "stepping": 3,
-      "name": "Pentium G3220 [Haswell]",
+      "name": "[Haswell]",
       "topology": { "package": 0, "core": 0 },
       "features": ["fpu", "vme", "de", "pse", "tsc", "msr", "pae", "mce", "cx8", "apic", "sep", "mtrr", "pge", "mca", "cmov", "pat", "pse36", "clflsh", "ds", "acpi", "mmx", "fxsr", "sse", "sse2", "ss", "ht", "tm", "pbe", "sse3", "pclmulqdq", "dtes64", "monitor", "ds-cpl", "vmx", "est", "tm2", "ssse3", "sdbg", "cx16", "xTPR", "pdcm", "pcid", "sse4_1", "sse4_2", "movbe", "popcnt", "tsc-deadline", "xsave", "osxsave", "rdrnd", "syscall", "nx", "page1gb", "rdtscp", "lm", "lahf_lm", "abm", "dts", "arat", "pln", "ecmd", "ptm", "fsgsbase", "tsc_adj", "erms", "invpcid", "nofpucs", "xsaveopt", "nonstop_tsc"],
       "caches": [
@@ -27,7 +27,7 @@
       "family": 6,
       "model": 60,
       "stepping": 3,
-      "name": "Pentium G3220 [Haswell]",
+      "name": "[Haswell]",
       "topology": { "package": 0, "core": 1 },
       "features": ["fpu", "vme", "de", "pse", "tsc", "msr", "pae", "mce", "cx8", "apic", "sep", "mtrr", "pge", "mca", "cmov", "pat", "pse36", "clflsh", "ds", "acpi", "mmx", "fxsr", "sse", "sse2", "ss", "ht", "tm", "pbe", "sse3", "pclmulqdq", "dtes64", "monitor", "ds-cpl", "vmx", "est", "tm2", "ssse3", "sdbg", "cx16", "xTPR", "pdcm", "pcid", "sse4_1", "sse4_2", "movbe", "popcnt", "tsc-deadline", "xsave", "osxsave", "rdrnd", "syscall", "nx", "page1gb", "rdtscp", "lm", "lahf_lm", "abm", "dts", "arat", "pln", "ecmd", "ptm", "fsgsbase", "tsc_adj", "erms", "invpcid", "nofpucs", "xsaveopt", "nonstop_tsc"],
       "caches": [

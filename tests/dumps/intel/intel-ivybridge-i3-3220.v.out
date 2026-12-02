@@ -1,7 +1,7 @@
 Found 4 identical CPUs
 Extended Family: 0 Extended Model: 3 Family: 6 Model: 58 Stepping: 9
 Type: 0 (Original OEM)
-CPU Model (x86info's best guess): Core i3-3220 [IvyBridge]
+CPU Model (x86info's best guess): [IvyBridge]
 Processor name string (BIOS programmed): Intel(R) Core(TM) i3-3220 CPU @ 3.30GHz
 
 This system has 1 socket, 2 cores, 4 threads (2 threads per core)

@@ -1,7 +1,7 @@
 Found 2 identical CPUs
 Extended Family: 0 Extended Model: 3 Family: 6 Model: 60 Stepping: 3
 Type: 0 (Original OEM)
-CPU Model (x86info's best guess): Pentium G3220 [Haswell]
+CPU Model (x86info's best guess): [Haswell]
 Processor name string (BIOS programmed): Intel(R) Pentium(R) CPU G3220 @ 3.00GHz
 
 This system has 1 socket, 2 cores, 2 threads

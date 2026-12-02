@@ -11,7 +11,7 @@
       "family": 6,
       "model": 63,
       "stepping": 2,
-      "name": "Core i7-5820K [Haswell-X]",
+      "name": "[Haswell-E/EP]",
       "topology": { "package": 0, "core": 0 },
       "features": ["fpu", "vme", "de", "pse", "tsc", "msr", "pae", "mce", "cx8", "apic", "sep", "mtrr", "pge", "mca", "cmov", "pat", "pse36", "clflsh", "ds", "acpi", "mmx", "fxsr", "sse", "sse2", "ss", "ht", "tm", "pbe", "sse3", "pclmulqdq", "dtes64", "monitor", "ds-cpl", "vmx", "est", "tm2", "ssse3", "sdbg", "fma", "cx16", "xTPR", "pdcm", "pcid", "dca", "sse4_1", "sse4_2", "x2apic", "movbe", "popcnt", "tsc-deadline", "aes", "xsave", "osxsave", "avx", "f16c", "rdrnd", "syscall", "nx", "page1gb", "rdtscp", "lm", "lahf_lm", "abm", "dts", "ida", "arat", "pln", "ecmd", "ptm", "fsgsbase", "tsc_adj", "bmi1", "avx2", "smep", "bmi2", "erms", "invpcid", "pqm", "nofpucs", "md_clear", "ibrs_ibpb", "stibp", "l1d_flush", "ssbd", "xsaveopt", "nonstop_tsc"],
       "caches": [
@@ -27,7 +27,7 @@
       "family": 6,
       "model": 63,
       "stepping": 2,
-      "name": "Core i7-5820K [Haswell-X]",
+      "name": "[Haswell-E/EP]",
       "topology": { "package": 0, "core": 1 },
       "features": ["fpu", "vme", "de", "pse", "tsc", "msr", "pae", "mce", "cx8", "apic", "sep", "mtrr", "pge", "mca", "cmov", "pat", "pse36", "clflsh", "ds", "acpi", "mmx", "fxsr", "sse", "sse2", "ss", "ht", "tm", "pbe", "sse3", "pclmulqdq", "dtes64", "monitor", "ds-cpl", "vmx", "est", "tm2", "ssse3", "sdbg", "fma", "cx16", "xTPR", "pdcm", "pcid", "dca", "sse4_1", "sse4_2", "x2apic", "movbe", "popcnt", "tsc-deadline", "aes", "xsave", "osxsave", "avx", "f16c", "rdrnd", "syscall", "nx", "page1gb", "rdtscp", "lm", "lahf_lm", "abm", "dts", "ida", "arat", "pln", "ecmd", "ptm", "fsgsbase", "tsc_adj", "bmi1", "avx2", "smep", "bmi2", "erms", "invpcid", "pqm", "nofpucs", "md_clear", "ibrs_ibpb", "stibp", "l1d_flush", "ssbd", "xsaveopt", "nonstop_tsc"],
       "caches": [
@@ -43,7 +43,7 @@
       "family": 6,
       "model": 63,
       "stepping": 2,
-      "name": "Core i7-5820K [Haswell-X]",
+      "name": "[Haswell-E/EP]",
       "topology": { "package": 0, "core": 2 },
       "features": ["fpu", "vme", "de", "pse", "tsc", "msr", "pae", "mce", "cx8", "apic", "sep", "mtrr", "pge", "mca", "cmov", "pat", "pse36", "clflsh", "ds", "acpi", "mmx", "fxsr", "sse", "sse2", "ss", "ht", "tm", "pbe", "sse3", "pclmulqdq", "dtes64", "monitor", "ds-cpl", "vmx", "est", "tm2", "ssse3", "sdbg", "fma", "cx16", "xTPR", "pdcm", "pcid", "dca", "sse4_1", "sse4_2", "x2apic", "movbe", "popcnt", "tsc-deadline", "aes", "xsave", "osxsave", "avx", "f16c", "rdrnd", "syscall", "nx", "page1gb", "rdtscp", "lm", "lahf_lm", "abm", "dts", "ida", "arat", "pln", "ecmd", "ptm", "fsgsbase", "tsc_adj", "bmi1", "avx2", "smep", "bmi2", "erms", "invpcid", "pqm", "nofpucs", "md_clear", "ibrs_ibpb", "stibp", "l1d_flush", "ssbd", "xsaveopt", "nonstop_tsc"],
       "caches": [
@@ -59,7 +59,7 @@
       "family": 6,
       "model": 63,
       "stepping": 2,
-      "name": "Core i7-5820K [Haswell-X]",
+      "name": "[Haswell-E/EP]",
       "topology": { "package": 0, "core": 3 },
       "features": ["fpu", "vme", "de", "pse", "tsc", "msr", "pae", "mce", "cx8", "apic", "sep", "mtrr", "pge", "mca", "cmov", "pat", "pse36", "clflsh", "ds", "acpi", "mmx", "fxsr", "sse", "sse2", "ss", "ht", "tm", "pbe", "sse3", "pclmulqdq", "dtes64", "monitor", "ds-cpl", "vmx", "est", "tm2", "ssse3", "sdbg", "fma", "cx16", "xTPR", "pdcm", "pcid", "dca", "sse4_1", "sse4_2", "x2apic", "movbe", "popcnt", "tsc-deadline", "aes", "xsave", "osxsave", "avx", "f16c", "rdrnd", "syscall", "nx", "page1gb", "rdtscp", "lm", "lahf_lm", "abm", "dts", "ida", "arat", "pln", "ecmd", "ptm", "fsgsbase", "tsc_adj", "bmi1", "avx2", "smep", "bmi2", "erms", "invpcid", "pqm", "nofpucs", "md_clear", "ibrs_ibpb", "stibp", "l1d_flush", "ssbd", "xsaveopt", "nonstop_tsc"],
       "caches": [
@@ -75,7 +75,7 @@
       "family": 6,
       "model": 63,
       "stepping": 2,
-      "name": "Core i7-5820K [Haswell-X]",
+      "name": "[Haswell-E/EP]",
       "topology": { "package": 0, "core": 4 },
       "features": ["fpu", "vme", "de", "pse", "tsc", "msr", "pae", "mce", "cx8", "apic", "sep", "mtrr", "pge", "mca", "cmov", "pat", "pse36", "clflsh", "ds", "acpi", "mmx", "fxsr", "sse", "sse2", "ss", "ht", "tm", "pbe", "sse3", "pclmulqdq", "dtes64", "monitor", "ds-cpl", "vmx", "est", "tm2", "ssse3", "sdbg", "fma", "cx16", "xTPR", "pdcm", "pcid", "dca", "sse4_1", "sse4_2", "x2apic", "movbe", "popcnt", "tsc-deadline", "aes", "xsave", "osxsave", "avx", "f16c", "rdrnd", "syscall", "nx", "page1gb", "rdtscp", "lm", "lahf_lm", "abm", "dts", "ida", "arat", "pln", "ecmd", "ptm", "fsgsbase", "tsc_adj", "bmi1", "avx2", "smep", "bmi2", "erms", "invpcid", "pqm", "nofpucs", "md_clear", "ibrs_ibpb", "stibp", "l1d_flush", "ssbd", "xsaveopt", "nonstop_tsc"],
       "caches": [
@@ -91,7 +91,7 @@
       "family": 6,
       "model": 63,
       "stepping": 2,
-      "name": "Core i7-5820K [Haswell-X]",
+      "name": "[Haswell-E/EP]",
       "topology": { "package": 0, "core": 5 },
       "features": ["fpu", "vme", "de", "pse", "tsc", "msr", "pae", "mce", "cx8", "apic", "sep", "mtrr", "pge", "mca", "cmov", "pat", "pse36", "clflsh", "ds", "acpi", "mmx", "fxsr", "sse", "sse2", "ss", "ht", "tm", "pbe", "sse3", "pclmulqdq", "dtes64", "monitor", "ds-cpl", "vmx", "est", "tm2", "ssse3", "sdbg", "fma", "cx16", "xTPR", "pdcm", "pcid", "dca", "sse4_1", "sse4_2", "x2apic", "movbe", "popcnt", "tsc-deadline", "aes", "xsave", "osxsave", "avx", "f16c", "rdrnd", "syscall", "nx", "page1gb", "rdtscp", "lm", "lahf_lm", "abm", "dts", "ida", "arat", "pln", "ecmd", "ptm", "fsgsbase", "tsc_adj", "bmi1", "avx2", "smep", "bmi2", "erms", "invpcid", "pqm", "nofpucs", "md_clear", "ibrs_ibpb", "stibp", "l1d_flush", "ssbd", "xsaveopt", "nonstop_tsc"],
       "caches": [
@@ -107,7 +107,7 @@
       "family": 6,
       "model": 63,
       "stepping": 2,
-      "name": "Core i7-5820K [Haswell-X]",
+      "name": "[Haswell-E/EP]",
       "topology": { "package": 0, "core": 0 },
       "features": ["fpu", "vme", "de", "pse", "tsc", "msr", "pae", "mce", "cx8", "apic", "sep", "mtrr", "pge", "mca", "cmov", "pat", "pse36", "clflsh", "ds", "acpi", "mmx", "fxsr", "sse", "sse2", "ss", "ht", "tm", "pbe", "sse3", "pclmulqdq", "dtes64", "monitor", "ds-cpl", "vmx", "est", "tm2", "ssse3", "sdbg", "fma", "cx16", "xTPR", "pdcm", "pcid", "dca", "sse4_1", "sse4_2", "x2apic", "movbe", "popcnt", "tsc-deadline", "aes", "xsave", "osxsave", "avx", "f16c", "rdrnd", "syscall", "nx", "page1gb", "rdtscp", "lm", "lahf_lm", "abm", "dts", "ida", "arat", "pln", "ecmd", "ptm", "fsgsbase", "tsc_adj", "bmi1", "avx2", "smep", "bmi2", "erms", "invpcid", "pqm", "nofpucs", "md_clear", "ibrs_ibpb", "stibp", "l1d_flush", "ssbd", "xsaveopt", "nonstop_tsc"],
       "caches": [
@@ -123,7 +123,7 @@
       "family": 6,
       "model": 63,
       "stepping": 2,
-      "name": "Core i7-5820K [Haswell-X]",
+      "name": "[Haswell-E/EP]",
       "topology": { "package": 0, "core": 1 },
       "features": ["fpu", "vme", "de", "pse", "tsc", "msr", "pae", "mce", "cx8", "apic", "sep", "mtrr", "pge", "mca", "cmov", "pat", "pse36", "clflsh", "ds", "acpi", "mmx", "fxsr", "sse", "sse2", "ss", "ht", "tm", "pbe", "sse3", "pclmulqdq", "dtes64", "monitor", "ds-cpl", "vmx", "est", "tm2", "ssse3", "sdbg", "fma", "cx16", "xTPR", "pdcm", "pcid", "dca", "sse4_1", "sse4_2", "x2apic", "movbe", "popcnt", "tsc-deadline", "aes", "xsave", "osxsave", "avx", "f16c", "rdrnd", "syscall", "nx", "page1gb", "rdtscp", "lm", "lahf_lm", "abm", "dts", "ida", "arat", "pln", "ecmd", "ptm", "fsgsbase", "tsc_adj", "bmi1", "avx2", "smep", "bmi2", "erms", "invpcid", "pqm", "nofpucs", "md_clear", "ibrs_ibpb", "stibp", "l1d_flush", "ssbd", "xsaveopt", "nonstop_tsc"],
       "caches": [
@@ -139,7 +139,7 @@
       "family": 6,
       "model": 63,
       "stepping": 2,
-      "name": "Core i7-5820K [Haswell-X]",
+      "name": "[Haswell-E/EP]",
       "topology": { "package": 0, "core": 2 },
       "features": ["fpu", "vme", "de", "pse", "tsc", "msr", "pae", "mce", "cx8", "apic", "sep", "mtrr", "pge", "mca", "cmov", "pat", "pse36", "clflsh", "ds", "acpi", "mmx", "fxsr", "sse", "sse2", "ss", "ht", "tm", "pbe", "sse3", "pclmulqdq", "dtes64", "monitor", "ds-cpl", "vmx", "est", "tm2", "ssse3", "sdbg", "fma", "cx16", "xTPR", "pdcm", "pcid", "dca", "sse4_1", "sse4_2", "x2apic", "movbe", "popcnt", "tsc-deadline", "aes", "xsave", "osxsave", "avx", "f16c", "rdrnd", "syscall", "nx", "page1gb", "rdtscp", "lm", "lahf_lm", "abm", "dts", "ida", "arat", "pln", "ecmd", "ptm", "fsgsbase", "tsc_adj", "bmi1", "avx2", "smep", "bmi2", "erms", "invpcid", "pqm", "nofpucs", "md_clear", "ibrs_ibpb", "stibp", "l1d_flush", "ssbd", "xsaveopt", "nonstop_tsc"],
       "caches": [
@@ -155,7 +155,7 @@
       "family": 6,
       "model": 63,
       "stepping": 2,
-      "name": "Core i7-5820K [Haswell-X]",
+      "name": "[Haswell-E/EP]",
       "topology": { "package": 0, "core": 3 },
       "features": ["fpu", "vme", "de", "pse", "tsc", "msr", "pae", "mce", "cx8", "apic", "sep", "mtrr", "pge", "mca", "cmov", "pat", "pse36", "clflsh", "ds", "acpi", "mmx", "fxsr", "sse", "sse2", "ss", "ht", "tm", "pbe", "sse3", "pclmulqdq", "dtes64", "monitor", "ds-cpl", "vmx", "est", "tm2", "ssse3", "sdbg", "fma", "cx16", "xTPR", "pdcm", "pcid", "dca", "sse4_1", "sse4_2", "x2apic", "movbe", "popcnt", "tsc-deadline", "aes", "xsave", "osxsave", "avx", "f16c", "rdrnd", "syscall", "nx", "page1gb", "rdtscp", "lm", "lahf_lm", "abm", "dts", "ida", "arat", "pln", "ecmd", "ptm", "fsgsbase", "tsc_adj", "bmi1", "avx2", "smep", "bmi2", "erms", "invpcid", "pqm", "nofpucs", "md_clear", "ibrs_ibpb", "stibp", "l1d_flush", "ssbd", "xsaveopt", "nonstop_tsc"],
       "caches": [
@@ -171,7 +171,7 @@
       "family": 6,
       "model": 63,
       "stepping": 2,
-      "name": "Core i7-5820K [Haswell-X]",
+      "name": "[Haswell-E/EP]",
       "topology": { "package": 0, "core": 4 },
       "features": ["fpu", "vme", "de", "pse", "tsc", "msr", "pae", "mce", "cx8", "apic", "sep", "mtrr", "pge", "mca", "cmov", "pat", "pse36", "clflsh", "ds", "acpi", "mmx", "fxsr", "sse", "sse2", "ss", "ht", "tm", "pbe", "sse3", "pclmulqdq", "dtes64", "monitor", "ds-cpl", "vmx", "est", "tm2", "ssse3", "sdbg", "fma", "cx16", "xTPR", "pdcm", "pcid", "dca", "sse4_1", "sse4_2", "x2apic", "movbe", "popcnt", "tsc-deadline", "aes", "xsave", "osxsave", "avx", "f16c", "rdrnd", "syscall", "nx", "page1gb", "rdtscp", "lm", "lahf_lm", "abm", "dts", "ida", "arat", "pln", "ecmd", "ptm", "fsgsbase", "tsc_adj", "bmi1", "avx2", "smep", "bmi2", "erms", "invpcid", "pqm", "nofpucs", "md_clear", "ibrs_ibpb", "stibp", "l1d_flush", "ssbd", "xsaveopt", "nonstop_tsc"],
       "caches": [
@@ -187,7 +187,7 @@
       "family": 6,
       "model": 63,
       "stepping": 2,
-      "name": "Core i7-5820K [Haswell-X]",
+      "name": "[Haswell-E/EP]",
       "topology": { "package": 0, "core": 5 },
       "features": ["fpu", "vme", "de", "pse", "tsc", "msr", "pae", "mce", "cx8", "apic", "sep", "mtrr", "pge", "mca", "cmov", "pat", "pse36", "clflsh", "ds", "acpi", "mmx", "fxsr", "sse", "sse2", "ss", "ht", "tm", "pbe", "sse3", "pclmulqdq", "dtes64", "monitor", "ds-cpl", "vmx", "est", "tm2", "ssse3", "sdbg", "fma", "cx16", "xTPR", "pdcm", "pcid", "dca", "sse4_1", "sse4_2", "x2apic", "movbe", "popcnt", "tsc-deadline", "aes", "xsave", "osxsave", "avx", "f16c", "rdrnd", "syscall", "nx", "page1gb", "rdtscp", "lm", "lahf_lm", "abm", "dts", "ida", "arat", "pln", "ecmd", "ptm", "fsgsbase", "tsc_adj", "bmi1", "avx2", "smep", "bmi2", "erms", "invpcid", "pqm", "nofpucs", "md_clear", "ibrs_ibpb", "stibp", "l1d_flush", "ssbd", "xsaveopt", "nonstop_tsc"],
       "caches": [
