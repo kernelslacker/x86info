@@ -485,7 +485,7 @@ int main(int argc, char **argv)
 		exit(EXIT_SUCCESS);
 	}
 
-	if (opts.need_root && !is_root()) {
+	if (!opts.json && opts.need_root && !is_root()) {
 		fprintf(stderr, "Need to be root to use specified options.\n");
 		exit(EXIT_FAILURE);
 	}

@@ -88,3 +88,14 @@ X86INFO_CPUID_DUMP=$tmp/transmeta.dump "$bin" --capture > "$tmp/transmeta-captur
 X86INFO_CPUID_DUMP=$tmp/transmeta-capture.dump "$bin" -f -r > "$tmp/transmeta.out"
 grep -q '^eax in: 0x80860001,' "$tmp/transmeta.out"
 grep -qw longrun "$tmp/transmeta.out"
+
+if X86INFO_CPUID_DUMP=$fixture "$bin" --json --capture > "$tmp/out" 2> "$tmp/err"; then
+	echo 'Accepted simultaneous JSON and capture output' >&2
+	exit 1
+fi
+grep -q 'cannot be used together' "$tmp/err"
+test ! -s "$tmp/out"
+X86INFO_CPUID_DUMP=$fixture "$bin" --json --all --msr > "$tmp/out" 2> "$tmp/err"
+X86INFO_CPUID_DUMP=$fixture "$bin" --json > "$tmp/json"
+cmp "$tmp/out" "$tmp/json"
+test ! -s "$tmp/err"

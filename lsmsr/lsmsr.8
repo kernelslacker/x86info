@@ -24,10 +24,9 @@ lsmsr \- show MSR information for x86 CPUs
 .SH DESCRIPTION
 .PP
 .B lsmsr
-is a tool to display information for machine specific registers
-of x86 CPUs. Following CPUs are supported:
-AMD family 0xf and family 0x10. For Intel and other AMD CPUs just
-a some common MSRs is supported.
+displays model-specific register information on x86 CPUs.
+It has register tables for AMD families 0x0f, 0x10, 0x11, 0x12, 0x14,
+and 0x15. Intel and other AMD processors use a table of common MSRs.
 .SH OPTIONS
 .TP
 .B -a, --all
@@ -38,9 +37,8 @@ Select CPU (by number) for which MSR information should be displayed
 (default: 0).
 .TP
 .B -f fam, --family fam
-Specify CPU family. Normally CPU family is auto-detected. You can
-use this option to disable auto-detection, e.g. for debugging
-purposes.
+Override the AMD CPU family used to select the register table.
+By default, the family is detected automatically.
 .TP
 .B -l, --list
 Show definition (address, field description) of selected MSR(s).
@@ -137,10 +135,12 @@ List all known MSRs for family 0xf
 
 .SH Author
 .B lsmsr
-and this manual page was written by Andreas Herrmann <andreas.herrman3@amd.com>.
+and this manual page were written by Andreas Herrmann.
 .PP
 Permission is granted to copy, distribute and/or modify this 
 document under the terms of the GNU General Public License version 2.
 
 .SH REPORTING BUGS
-Please send bug reports to <andreas.herrmann3@amd.com>.
+.UR https://github.com/kernelslacker/x86info/issues
+Report bugs in the x86info issue tracker.
+.UE

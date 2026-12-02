@@ -60,7 +60,7 @@ static struct option long_options[] = {
 /* Indexed by option value, so entries need not follow long_options order. */
 static const char *const help_text[] = {
 	['a'] = "Show everything (non-root skips root-only output)",
-	['c'] = "Show TLB, cache sizes and associativity",
+	['c'] = "Show TLBs, caches, and last-level cache sharing",
 	['f'] = "Show CPU feature flags",
 	['h'] = "Show a summary of options",
 	['m'] = "Dump model specific registers (root)",
@@ -71,14 +71,14 @@ static const char *const help_text[] = {
 	[OPT_APIC] = "Dump the local APIC registers (root)",
 	[OPT_BIOS] = "Show BIOS information (root)",
 	[OPT_BUGS] = "Show known CPU bugs",
-	[OPT_CAPTURE] = "Write a replayable CPUID, TSC rate and MSR dump instead of the report",
+	[OPT_CAPTURE] = "Write replayable CPUID, TSC rate, microcode, and MSR data",
 	[OPT_CONNECTOR] = "Show the CPU socket or slot type",
 	[OPT_CPU_LIST] = "Query only the specified CPU IDs or ranges (e.g. 0,4-7)",
 	[OPT_DEBUG] = "Show extra debugging output",
 	[OPT_JSON] = "Print identity, topology, features and caches as JSON; other output options are ignored",
 	[OPT_SHOW_MACHINE_CHECK] = "Show machine check exception information (root)",
 	[OPT_MHZ] = "Measure the TSC rate and, with readable APERF/MPERF, the core clock after a 6-second warm-up",
-	[OPT_MICROCODE] = "Show the microcode revision (root)",
+	[OPT_MICROCODE] = "Show the microcode revision (AMD MSR fallback requires root)",
 	[OPT_MPTABLE] = "Dump the MP table of CPUs known to the BIOS (root)",
 	[OPT_MTRR] = "Dump the memory type range registers (root)",
 	[OPT_PM] = "Show power management information",
@@ -108,21 +108,12 @@ static void usage(const char *programname, int exit_code)
 void parse_command_line(int argc, char **argv)
 {
 	int opt;
+	bool all = false;
 
 	while ((opt = getopt_long(argc, argv, "acfhmrv", long_options, NULL)) != -1) {
 		switch (opt) {
 			case 'a':  /* --all */
-				if (is_root()) {
-					opts.show_apic = 1;
-					opts.show_bios = 1;
-					opts.show_msr = 1;
-					opts.need_root = 1;
-					opts.show_mptable = 1;
-					opts.show_mtrr = 1;
-					opts.show_machine_check = 1;
-				} else {
-					fprintf(stderr, "Not root: skipping the APIC, BIOS, MSR, MP table, MTRR and machine check output.\n");
-				}
+				all = true;
 				opts.show_addr_sizes = 1;
 				opts.show_bugs = 1;
 				opts.show_microcode = 1;
@@ -217,6 +208,25 @@ void parse_command_line(int argc, char **argv)
 			default:
 				usage(argv[0], EXIT_FAILURE);
 				break;
+		}
+	}
+
+	if (opts.json && opts.capture) {
+		fprintf(stderr, "--json and --capture cannot be used together.\n");
+		exit(EXIT_FAILURE);
+	}
+
+	if (all && !opts.json) {
+		if (is_root()) {
+			opts.show_apic = 1;
+			opts.show_bios = 1;
+			opts.show_msr = 1;
+			opts.need_root = 1;
+			opts.show_mptable = 1;
+			opts.show_mtrr = 1;
+			opts.show_machine_check = 1;
+		} else {
+			fprintf(stderr, "Not root: skipping the APIC, BIOS, MSR, MP table, MTRR and machine check output.\n");
 		}
 	}
 }

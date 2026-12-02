@@ -158,7 +158,8 @@ void show_cache_sharing(const struct cpudata *cpus, unsigned int n)
 		for (j = 1; j < groups; j++)
 			if (info[group[j]].level != info[group[0]].level)
 				mixed_levels = true;
-		printf("Last-level cache: ");
+		printf("%s: ", opts.nr_cpu_list ? "Selected CPUs' last-level cache" :
+		       "Last-level cache");
 		if (!mixed_levels)
 			printf("L%u, ", info[group[0]].level);
 		printf("%u instance%s\n", groups, groups == 1 ? "" : "s");

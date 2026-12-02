@@ -6,9 +6,8 @@ and quickly got out of date. It also didn't do much more than just
 simple decoding.
 
 x86info was written to succeed Phils work. Initially, it borrowed some bits
-from his code, but the last remnants are now long gone. Additional functionality
-has been added, such as support for SMP, and building on non-Linux platforms.
-The FreeBSD, NetBSD and Solaris backends are lightly tested and incomplete.
+from his code, but the last remnants are now long gone. x86info runs on
+Linux and supports SMP systems.
 
 
 

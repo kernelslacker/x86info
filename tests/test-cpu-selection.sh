@@ -64,3 +64,6 @@ if run --capture --cpu-list 0,3; then
 fi
 grep -qx 'Successfully queried 1 of 2 requested CPUs\.' "$tmp/err"
 test ! -s "$tmp/out"
+
+run --cpu-list 4 --cache
+grep -q "^Selected CPUs' last-level cache:" "$tmp/out"

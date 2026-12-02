@@ -1,5 +1,5 @@
 Run `make check-qemu` to test every CPU model and alias listed by
-`qemu-system-x86_64 -cpu help`. This optional suite needs Python 3.9+, QEMU
+`qemu-system-x86_64 -cpu help`. This optional suite needs Python 3.11+, QEMU
 with TCG and the microvm machine, GCC-compatible compilation with `-m32`,
 and GNU ld/objcopy. It needs neither root nor a guest OS nor 32-bit libc.
 Use `QEMU=/path/to/qemu-system-x86_64` to select another QEMU binary.

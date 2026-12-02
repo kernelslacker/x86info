@@ -44,14 +44,18 @@ Show BIOS information.
 Show known CPU bugs.
 .TP
 .BR \-c ", " \-\-cache
-Show TLB, cache sizes and cache associativity.
+Show TLBs, cache sizes, cache associativity, and the CPUs sharing each
+last-level cache instance. With
+.B \-\-cpu\-list
+the sharing summary covers the selected CPUs.
 .TP
 .B \-\-capture
 Write a dump of every selected CPU in the replay format used by the test
 suite, instead of the report: the raw CPUID leaves, the measured TSC rate
 (as with
 .BR \-\-mhz )
-and the MSRs read by the other options given, such as
+the microcode revision when available, and the MSRs read by the other
+options given, such as
 .BR \-\-pm ", " \-\-mtrr " or " \-m .
 Attach the output to a bug report so the problem can be reproduced without
 the hardware.
@@ -79,11 +83,60 @@ when advertised.
 Show a summary of options.
 .TP
 .B \-\-json
-Print CPU identity, topology, feature flags and caches as one JSON document
-instead of the text report; other output options are ignored.
-The top-level
-.I schema_version
-field changes only when a field is removed or renamed.
+Print one JSON document containing CPU identity, topology, features, and
+caches. CPU selection still applies. Text-report options are ignored.
+.B \-\-json
+and
+.B \-\-capture
+are mutually exclusive.
+.PP
+The top-level fields are
+.IR schema_version ,
+.IR x86info_version ,
+.IR partial ,
+.IR threads ,
+and
+.IR cpus .
+The
+.I partial
+boolean indicates that some requested CPUs could not be queried.
+.I sockets
+and
+.I cores
+are present when topology is available.
+.PP
+Each CPU object includes
+.IR cpu ,
+.IR vendor_id ,
+.IR family ,
+.IR model ,
+.IR stepping ,
+.IR name ,
+.IR features ,
+and
+.IR caches .
+Optional fields are
+.IR brand ,
+.IR phys_addr_bits ,
+.IR virt_addr_bits ,
+.IR microcode ,
+.IR hypervisor ,
+.IR core_type ,
+and
+.IR topology .
+The topology object contains
+.I package
+and
+.IR core .
+Each cache object has
+.IR level ,
+.IR type ,
+.IR size_kb ,
+.IR ways ,
+.IR line_size ,
+and
+.IR shared_by_threads .
+The schema version changes only when a field is removed or renamed.
 .TP
 .B \-\-mhz
 Measure the TSC rate, which is the CPU clock on older CPUs, over a tenth of a
@@ -93,8 +146,7 @@ boost clock, and the core clock is reported as well.  The CPUs are measured
 in parallel.
 .TP
 .B \-\-microcode
-Show the microcode revision.
-.I (root)
+Show the microcode revision from sysfs. The AMD MSR fallback requires root.
 .TP
 .B \-\-mptable
 Dump the MP table showing the CPUs the BIOS knows about.
