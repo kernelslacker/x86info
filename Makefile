@@ -91,7 +91,7 @@ tests/build/test-opts tests/build-asan/test-opts: commandline.c
 # the goldens in tests/dumps.
 check: $(CHECK_BIN) $(UNIT_TESTS:%=tests/build/test-%)
 	@for t in $(UNIT_TESTS); do tests/build/test-$$t > /dev/null || exit 1; done
-	@tests/test-runner.sh
+	@sh tests/test-runner.sh
 	@sh tests/test-grouping.sh $(CHECK_BIN)
 	@sh tests/test-hypervisor.sh $(CHECK_BIN)
 	@sh tests/test-cpu-selection.sh $(CHECK_BIN)

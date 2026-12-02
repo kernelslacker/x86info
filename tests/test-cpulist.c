@@ -1,6 +1,7 @@
 /*
  * Check the kernel CPU list parser.
  */
+#include <limits.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <unistd.h>
@@ -43,14 +44,30 @@ static void check(const char *list, const unsigned int *want, unsigned int n)
 /* Write text to a new temporary file; returns its name, or NULL. */
 static char *write_temp(const char *text)
 {
-	static char path[] = "/tmp/x86info-cpulist-XXXXXX";
-	int fd = mkstemp(path);
-	FILE *f = fd >= 0 ? fdopen(fd, "w") : NULL;
+	static char path[PATH_MAX];
+	const char *tmp = getenv("TMPDIR");
+	int fd, len, written;
+	FILE *f;
 
-	if (!f)
+	if (!tmp || !*tmp)
+		tmp = "/tmp";
+	len = snprintf(path, sizeof(path), "%s/x86info-cpulist-XXXXXX", tmp);
+	if (len < 0 || (size_t)len >= sizeof(path))
 		return NULL;
-	fputs(text, f);
-	fclose(f);
+	fd = mkstemp(path);
+	if (fd < 0)
+		return NULL;
+	f = fdopen(fd, "w");
+	if (!f) {
+		close(fd);
+		unlink(path);
+		return NULL;
+	}
+	written = fputs(text, f);
+	if (fclose(f) == EOF || written == EOF) {
+		unlink(path);
+		return NULL;
+	}
 	return path;
 }
 
