@@ -26,3 +26,6 @@ void decode_amd_cacheinfo(struct cpudata *cpu);
 void fix_amd_model_name(struct cpudata *cpu, char *cp, size_t len);
 
 #define MSR_CLKCTL	0xc001001b
+
+/* CPUID 0x80000001 ECX. */
+#define AMD_ECX_TOPOEXT (1U << 22)

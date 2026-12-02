@@ -8,6 +8,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include <x86info.h>
+#include <amd.h>
 
 /* "32KB", or "2MB" when the size is a whole number of megabytes. */
 const char *format_cache_size(unsigned long long kb, char *buf, size_t len)
@@ -22,10 +23,12 @@ const char *format_cache_size(unsigned long long kb, char *buf, size_t len)
 /* Cache leaf for the vendor, or 0 if none enumerates caches. */
 static unsigned int cache_leaf(const struct cpudata *cpu)
 {
-	if (cpu->vendor == VENDOR_INTEL && cpu->cpuid_level >= 4)
+	if ((cpu->vendor == VENDOR_INTEL || cpu->vendor == VENDOR_CENTAUR) &&
+	    cpu->cpuid_level >= 4)
 		return 4;
-	if (cpu->vendor == VENDOR_AMD && family(cpu) >= 0x17 &&
-	    cpu->maxei >= 0x8000001d)
+	/* Guests can expose the cache leaf with TOPOEXT masked. */
+	if (cpu->vendor == VENDOR_AMD && cpu->maxei >= 0x8000001d &&
+	    (family(cpu) >= 0x17 || (cpu->eflags_ecx & AMD_ECX_TOPOEXT)))
 		return 0x8000001d;
 	return 0;
 }

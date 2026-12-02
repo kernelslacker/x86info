@@ -157,7 +157,8 @@ void decode_amd_cacheinfo(struct cpudata *cpu)
 		}
 	}
 
-	if (family(cpu) >= 0x17 && cpu->maxei >= 0x8000001d) {
+	if (cpu->maxei >= 0x8000001d &&
+	    (family(cpu) >= 0x17 || (cpu->eflags_ecx & AMD_ECX_TOPOEXT))) {
 		static const char * const ctype[] = {
 			"", "data", "instruction", "unified"
 		};
