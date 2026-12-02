@@ -71,3 +71,9 @@ for mode in --json --capture; do
 	cmp "$tmp/plain" "$tmp/debug"
 	grep -qx 'Hyper-Threading is disabled' "$tmp/err"
 done
+
+# MC32 would alias the VMX register range.
+{ printf 'root\nMSR 0x179: 0x21\n'; cat "$fixture"; } > "$tmp/banks.dump"
+X86INFO_CPUID_DUMP=$tmp/banks.dump "$bin" --show-machine-check > "$tmp/banks.out"
+grep -qx 'CPU reports 33 banks; displaying the first 32\.' "$tmp/banks.out"
+test "$(grep -c '^Bank:' "$tmp/banks.out")" -eq 32
