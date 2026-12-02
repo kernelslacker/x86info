@@ -5,11 +5,6 @@ Findings come from reading the code.
 
 ## 🔴 Correctness
 
-- [ ] Propagate raw CPUID read failures to the exit status for `-r`.
-  In `x86info.c`, `display_detailed_info()` discards the error returned by
-  `dump_all_cpuid()`. A device read failure after identification can leave
-  a truncated dump on stdout while the command exits successfully.
-
 - [ ] Require a successful post-warmup counter sample in
   `MHz.c:measure_MHz()`. A failed second read can leave a pre-warmup
   baseline or update only APERF. If the final read succeeds, the reported

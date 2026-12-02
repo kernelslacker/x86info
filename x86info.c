@@ -103,9 +103,11 @@ static int dump_all_cpuid(const struct cpudata *cpu)
 	return status;
 }
 
-static void display_detailed_info(struct cpudata *cpu, int header,
+static int display_detailed_info(struct cpudata *cpu, int header,
 				  const struct feature_output *features)
 {
+	int status = 0;
+
 	show_info(cpu, header);
 	if (features)
 		fwrite(features->text, 1, features->details_len, stdout);
@@ -113,7 +115,7 @@ static void display_detailed_info(struct cpudata *cpu, int header,
 		display_feature_details(cpu, stdout);
 
 	if (opts.show_cpuid)
-		dump_all_cpuid(cpu);
+		status = dump_all_cpuid(cpu);
 
 	if (opts.show_cacheinfo)
 		show_cache_info(cpu);
@@ -139,6 +141,7 @@ static void display_detailed_info(struct cpudata *cpu, int header,
 
 	if (opts.show_MHz)
 		display_MHz_line(cpu);
+	return status;
 }
 
 /* Compare identification and requested per-CPU data. */
@@ -325,13 +328,14 @@ static struct cpudata *collect_cpus(unsigned int *count, bool *partial)
 	return cpus;
 }
 
-static void display_cpus(struct cpudata *cpus, unsigned int n, bool partial)
+static int display_cpus(struct cpudata *cpus, unsigned int n, bool partial)
 {
 	unsigned int *leader, *group_size;
 	struct feature_output *features = NULL;
 	unsigned int i, nr_groups;
 	int display_one_cpu;
 	int nrSMPCPUs;
+	int status = 0;
 
 	leader = malloc(n * sizeof(*leader));
 	group_size = malloc(n * sizeof(*group_size));
@@ -371,7 +375,7 @@ static void display_cpus(struct cpudata *cpus, unsigned int n, bool partial)
 				printf("Found %d CPUs in MPTable!\n", nrSMPCPUs);
 		}
 
-		display_detailed_info(&cpus[0], 1, features);
+		status = display_detailed_info(&cpus[0], 1, features);
 	} else if (!opts.all_cpus) {
 		int common = groups_share_header(cpus, n);
 
@@ -386,14 +390,15 @@ static void display_cpus(struct cpudata *cpus, unsigned int n, bool partial)
 			printf("CPU #%u (%u in this group):\n", cpus[i].number,
 			       group_size[i]);
 
-			display_detailed_info(&cpus[i], !common, features ? &features[i] : NULL);
+			status |= display_detailed_info(&cpus[i], !common,
+							features ? &features[i] : NULL);
 		}
 	} else {
 		printf("Found %u CPUs.\n", n);
 		for (i = 0; i < n; i++) {
 			printf("CPU #%u:\n", cpus[i].number);
 
-			display_detailed_info(&cpus[i], 1, NULL);
+			status |= display_detailed_info(&cpus[i], 1, NULL);
 
 			if (n > 1)
 				separator();
@@ -412,6 +417,7 @@ static void display_cpus(struct cpudata *cpus, unsigned int n, bool partial)
 	}
 	free(leader);
 	free(group_size);
+	return status;
 }
 
 /*
@@ -421,6 +427,7 @@ static void display_cpus(struct cpudata *cpus, unsigned int n, bool partial)
 static int capture_cpus(struct cpudata *cpus, unsigned int n)
 {
 	int saved, null;
+	int status = 0;
 	unsigned int i;
 
 	capture_msr_pause(true);
@@ -436,7 +443,7 @@ static int capture_cpus(struct cpudata *cpus, unsigned int n)
 		exit(EXIT_FAILURE);
 	}
 	for (i = 0; i < n; i++)
-		display_detailed_info(&cpus[i], 1, NULL);
+		status |= display_detailed_info(&cpus[i], 1, NULL);
 	if (fflush(stdout) || ferror(stdout))
 		return -1;
 	if (dup2(saved, STDOUT_FILENO) < 0) {
@@ -445,6 +452,8 @@ static int capture_cpus(struct cpudata *cpus, unsigned int n)
 	}
 	close(saved);
 	close(null);
+	if (status)
+		return status;
 
 	capture_msr_sort();
 	if (capture_msr_any() && is_root())
@@ -510,8 +519,8 @@ int main(int argc, char **argv)
 			status = EXIT_FAILURE;
 	} else if (opts.json)
 		print_json(cpus, nr_cpus, partial);
-	else
-		display_cpus(cpus, nr_cpus, partial);
+	else if (display_cpus(cpus, nr_cpus, partial))
+		status = EXIT_FAILURE;
 	free(cpus);
 	free(opts.cpu_list);
 
