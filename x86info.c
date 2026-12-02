@@ -86,17 +86,18 @@ static struct feature_output capture_features(const struct cpudata *cpu)
 	return output;
 }
 
-static void dump_all_cpuid(const struct cpudata *cpu)
+static int dump_all_cpuid(const struct cpudata *cpu)
 {
-	dump_raw_cpuid(cpu->number, 0, cpu->cpuid_level);
-	if (cpu->hypervisor_max_leaf)
-		dump_raw_cpuid(cpu->number, CPUID_HYPERVISOR_BASE,
-			       cpu->hypervisor_max_leaf);
-	if (cpu->maxei >= 0x80000000)
-		dump_raw_cpuid(cpu->number, 0x80000000, cpu->maxei);
+	int status = dump_raw_cpuid(cpu->number, 0, cpu->cpuid_level);
 
+	if (cpu->hypervisor_max_leaf)
+		status |= dump_raw_cpuid(cpu->number, CPUID_HYPERVISOR_BASE,
+					 cpu->hypervisor_max_leaf);
+	if (cpu->maxei >= 0x80000000)
+		status |= dump_raw_cpuid(cpu->number, 0x80000000, cpu->maxei);
 	if (cpu->maxei2 >= 0xC0000000)
-		dump_raw_cpuid(cpu->number, 0xC0000000, cpu->maxei2);
+		status |= dump_raw_cpuid(cpu->number, 0xC0000000, cpu->maxei2);
+	return status;
 }
 
 static void display_detailed_info(struct cpudata *cpu, int header,
@@ -401,7 +402,7 @@ static void display_cpus(struct cpudata *cpus, unsigned int n, bool partial)
  * Write the replay format the tests read. The selected diagnostics run with
  * stdout hidden so the MSRs they read get recorded.
  */
-static void capture_cpus(struct cpudata *cpus, unsigned int n)
+static int capture_cpus(struct cpudata *cpus, unsigned int n)
 {
 	unsigned int *leader = malloc(n * sizeof(*leader));
 	int saved, null;
@@ -418,7 +419,8 @@ static void capture_cpus(struct cpudata *cpus, unsigned int n)
 	capture_msr_pause(false);
 	free(leader);
 
-	fflush(stdout);
+	if (fflush(stdout) || ferror(stdout))
+		return -1;
 	saved = dup(STDOUT_FILENO);
 	null = open("/dev/null", O_WRONLY);
 	if (saved < 0 || null < 0 || dup2(null, STDOUT_FILENO) < 0) {
@@ -427,8 +429,12 @@ static void capture_cpus(struct cpudata *cpus, unsigned int n)
 	}
 	for (i = 0; i < n; i++)
 		display_detailed_info(&cpus[i], 1, NULL);
-	fflush(stdout);
-	dup2(saved, STDOUT_FILENO);
+	if (fflush(stdout) || ferror(stdout))
+		return -1;
+	if (dup2(saved, STDOUT_FILENO) < 0) {
+		perror("cannot restore stdout");
+		return -1;
+	}
 	close(saved);
 	close(null);
 
@@ -436,13 +442,15 @@ static void capture_cpus(struct cpudata *cpus, unsigned int n)
 		printf("root\n");
 	for (i = 0; i < n; i++) {
 		printf("CPU #%u:\n", cpus[i].number);
-		dump_all_cpuid(&cpus[i]);
+		if (dump_all_cpuid(&cpus[i]))
+			return -1;
 		if (cpus[i].MHz)
 			printf("MHz: %u\n", cpus[i].MHz);
 		if (cpus[i].microcode)
 			printf("Microcode: 0x%llx\n", cpus[i].microcode);
 		capture_msr_emit(cpus[i].number);
 	}
+	return 0;
 }
 
 /*
@@ -464,6 +472,7 @@ int main(int argc, char **argv)
 	struct cpudata *cpus;
 	unsigned int nr_cpus;
 	bool partial;
+	int status = EXIT_SUCCESS;
 
 	raise_nofile_limit();
 	parse_command_line(argc, argv);
@@ -483,14 +492,19 @@ int main(int argc, char **argv)
 	}
 
 	cpus = collect_cpus(&nr_cpus, &partial);
-	if (opts.capture)
-		capture_cpus(cpus, nr_cpus);
-	else if (opts.json)
+	if (opts.capture) {
+		if (partial || capture_cpus(cpus, nr_cpus))
+			status = EXIT_FAILURE;
+	} else if (opts.json)
 		print_json(cpus, nr_cpus, partial);
 	else
 		display_cpus(cpus, nr_cpus, partial);
 	free(cpus);
 	free(opts.cpu_list);
 
-	exit(EXIT_SUCCESS);
+	if (fflush(stdout) || ferror(stdout)) {
+		perror("stdout");
+		status = EXIT_FAILURE;
+	}
+	return status;
 }

@@ -152,7 +152,7 @@ static int dump_subleaves(unsigned int cpunum, unsigned int leaf,
 	return 0;
 }
 
-void dump_raw_cpuid(unsigned int cpunum, unsigned int begin, unsigned int end)
+int dump_raw_cpuid(unsigned int cpunum, unsigned int begin, unsigned int end)
 {
 	unsigned int i;
 	unsigned int eax, ebx, ecx, edx;
@@ -160,12 +160,12 @@ void dump_raw_cpuid(unsigned int cpunum, unsigned int begin, unsigned int end)
 
 	/* Dump all the CPUID results in raw hex */
 	if (end < begin)
-		return;
+		return 0;
 
 	for (i = begin; ; i++) {
 		if (cpuid(cpunum, i, &eax, &ebx, &ecx, &edx)) {
 			report_cpuid_failure(cpunum, i);
-			return;
+			return -1;
 		}
 		printf("eax in: 0x%08x, eax = %08x ebx = %08x ecx = %08x edx = %08x\n", i, eax, ebx, ecx, edx);
 		r0[0] = eax;
@@ -173,9 +173,10 @@ void dump_raw_cpuid(unsigned int cpunum, unsigned int begin, unsigned int end)
 		r0[2] = ecx;
 		r0[3] = edx;
 		if (dump_subleaves(cpunum, i, r0))
-			return;
+			return -1;
 		if (i == end)
 			break;
 	}
 	printf("\n");
+	return 0;
 }

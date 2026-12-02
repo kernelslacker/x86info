@@ -54,3 +54,11 @@ grep -qx 'Microcode: 0x123' "$tmp/recapture.dump"
 X86INFO_CPUID_DUMP=$tmp/recapture.dump "$bin" -v --microcode > "$tmp/microcode.out"
 grep -qx 'Microcode version: 0x456' "$tmp/microcode.out"
 grep -qx 'Microcode version: 0x123' "$tmp/microcode.out"
+
+for mode in --capture --json; do
+	if X86INFO_CPUID_DUMP=$fixture "$bin" "$mode" > /dev/full 2> "$tmp/err"; then
+		echo "$mode succeeded with stdout redirected to /dev/full" >&2
+		exit 1
+	fi
+	grep -q '^stdout:' "$tmp/err"
+done

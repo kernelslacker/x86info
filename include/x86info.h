@@ -246,7 +246,7 @@ struct cpu_signature {
 	unsigned int stepping, model, family, efamily, emodel;
 };
 void decode_cpu_signature(unsigned int eax, bool amd, struct cpu_signature *sig);
-void dump_raw_cpuid(unsigned int cpunum, unsigned int begin, unsigned int end);
+int dump_raw_cpuid(unsigned int cpunum, unsigned int begin, unsigned int end);
 
 void dump_mtrrs(struct cpudata *cpu);
 void dump_apics(const struct cpudata *cpu);

@@ -57,3 +57,10 @@ for invalid in '' '4-0' '0,' '-0' '0--0' '0, 4'; do
 	fi
 	grep -q '^Invalid CPU list:' "$tmp/err"
 done
+
+if run --capture --cpu-list 0,3; then
+	echo 'Capture succeeded with a missing requested CPU' >&2
+	exit 1
+fi
+grep -qx 'Successfully queried 1 of 2 requested CPUs\.' "$tmp/err"
+test ! -s "$tmp/out"
