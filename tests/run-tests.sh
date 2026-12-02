@@ -137,6 +137,23 @@ capture() {
 	fi
 }
 
+for reference in "$dir"/*/*.out "$dir"/*/*.json; do
+	[ -f "$reference" ] || continue
+	case $reference in
+		*.msr.out) stem=${reference%.msr.out} ;;
+		*.v.out) stem=${reference%.v.out} ;;
+		*) stem=${reference%.*} ;;
+	esac
+	if [ ! -f "$stem.dump" ]; then
+		echo "FAIL $reference: missing dump"
+		fail=1
+	elif [ "$reference" = "$stem.msr.out" ] &&
+	     ! grep -Eq '^root[[:space:]]*$' "$stem.dump"; then
+		echo "FAIL $reference: dump has no root line"
+		fail=1
+	fi
+done
+
 for dump in "$dir"/*/*.dump; do
 	if [ ! -f "$dump" ]; then
 		echo "FAIL: no CPUID dumps found in $dir/<vendor>/"

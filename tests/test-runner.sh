@@ -46,3 +46,8 @@ if ! cmp -s "$tmp/golden" "$tmp/dumps/amd/zen5-smt-pair.out"; then
 	echo "UPDATE=1 rewrote a golden from a failed run"
 	exit 1
 fi
+
+touch "$tmp/dumps/amd/orphan.json" "$tmp/dumps/amd/zen5-smt-pair.msr.out"
+"$tmp/run-tests.sh" "$tmp/fake" > "$tmp/log"
+grep -qx "FAIL $tmp/dumps/amd/orphan.json: missing dump" "$tmp/log" &&
+grep -qx "FAIL $tmp/dumps/amd/zen5-smt-pair.msr.out: dump has no root line" "$tmp/log"
