@@ -12,6 +12,9 @@
       "model": 92,
       "stepping": 9,
       "name": "Atom [Goldmont/Apollo Lake]",
+      "brand": "Intel(R) Celeron(R) CPU J3455 @ 1.50GHz",
+      "phys_addr_bits": 39,
+      "virt_addr_bits": 48,
       "topology": { "package": 0, "core": 0 },
       "features": ["fpu", "vme", "de", "pse", "tsc", "msr", "pae", "mce", "cx8", "apic", "sep", "mtrr", "pge", "mca", "cmov", "pat", "pse36", "clflsh", "ds", "acpi", "mmx", "fxsr", "sse", "sse2", "ss", "ht", "tm", "pbe", "sse3", "pclmulqdq", "dtes64", "ds-cpl", "vmx", "est", "tm2", "ssse3", "sdbg", "cx16", "xTPR", "pdcm", "sse4_1", "sse4_2", "x2apic", "movbe", "popcnt", "tsc-deadline", "aes", "xsave", "osxsave", "rdrnd", "syscall", "nx", "page1gb", "rdtscp", "lm", "lahf_lm", "3dnowprefetch", "dts", "ida", "arat", "pln", "ptm", "fsgsbase", "tsc_adj", "smep", "erms", "nofpucs", "mpx", "pqe", "rdseed", "smap", "clflushopt", "ipt", "sha", "md_clear", "ibrs_ibpb", "stibp", "arch_capabilities", "xsaveopt", "xsavec", "xgetbv1", "xsaves", "nonstop_tsc"],
       "caches": [

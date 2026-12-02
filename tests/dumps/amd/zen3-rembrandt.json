@@ -12,6 +12,9 @@
       "model": 68,
       "stepping": 1,
       "name": "AMD Zen3/Zen3+/Zen4 Series Processor (Rembrandt)",
+      "brand": "AMD Ryzen 7 7735HS with Radeon Graphics",
+      "phys_addr_bits": 48,
+      "virt_addr_bits": 48,
       "topology": { "package": 0, "core": 0 },
       "features": ["fpu", "vme", "de", "pse", "tsc", "msr", "pae", "mce", "cx8", "apic", "sep", "mtrr", "pge", "mca", "cmov", "pat", "pse36", "clflsh", "mmx", "fxsr", "sse", "sse2", "ht", "sse3", "pclmulqdq", "monitor", "ssse3", "fma", "cx16", "sse4_1", "sse4_2", "x2apic", "movbe", "popcnt", "aes", "xsave", "osxsave", "avx", "f16c", "rdrnd", "syscall", "nx", "mmxext", "ffxsr", "page1gb", "rdtscp", "lm", "lahf_lm", "CmpLegacy", "svm", "ExtApicSpace", "LockMovCr0", "abm", "sse4a", "misalignsse", "3dnowprefetch", "osvw", "ibs", "skinit", "wdt", "tce", "TopoExt", "PerfCtrExtCore", "PerfCtrExtNB", "DataBPExt", "PerfCtrExtLLC", "MwaitExtended", "AdMskExtn", "arat", "fsgsbase", "bmi1", "avx2", "smep", "bmi2", "erms", "invpcid", "pqm", "pqe", "rdseed", "adx", "smap", "clflushopt", "clwb", "sha", "umip", "pku", "ospke", "cet_ss", "vaes", "vpclmulqdq", "rdpid", "fsrm", "xsaveopt", "xsavec", "xgetbv1", "xsaves", "ts", "ttp", "tm", "hwpstate", "nonstop_tsc", "cpb", "eff_freq_ro", "connected_standby", "rapl", "overflow_recov", "succor", "smca", "80000007:ebx:4", "80000007:ebx:5", "clzero", "irperf", "xsaveerptr", "rdpru", "mba", "wbnoinvd", "80000008:ebx:10", "ibpb", "wbinvd_int", "ibrs", "stibp", "stibp_always_on", "ibrs_fast", "ibrs_same_mode", "no_efer_lmsle", "amd_ssbd", "cppc", "amd_psfd", "sme", "sev", "vm_page_flush", "sev_es", "req_64bit_hypervisor", "restricted_injection", "alternate_injection", "debug_swap", "virt_transparent_enc", "no_nested_data_bp", "lfence_serializing", "smm_page_cfg_lock", "null_sel_clr_base"],
       "caches": [

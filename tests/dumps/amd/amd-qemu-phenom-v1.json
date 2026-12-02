@@ -12,6 +12,9 @@
       "model": 2,
       "stepping": 3,
       "name": "Phenom/Athlon/Sempron/Turion (II)/Opteron (DR-B3)",
+      "brand": "AMD Phenom(tm) 9550 Quad-Core Processor",
+      "phys_addr_bits": 40,
+      "virt_addr_bits": 48,
       "topology": { "package": 0, "core": 0 },
       "features": ["fpu", "de", "pse", "tsc", "msr", "pae", "mce", "cx8", "apic", "sep", "mtrr", "pge", "mca", "cmov", "pat", "pse36", "clflsh", "mmx", "fxsr", "sse", "sse2", "sse3", "monitor", "cx16", "popcnt", "hypervisor", "syscall", "nx", "mmxext", "page1gb", "rdtscp", "lm", "3dnowext", "3dnow", "lahf_lm", "svm", "abm", "sse4a"],
       "caches": []

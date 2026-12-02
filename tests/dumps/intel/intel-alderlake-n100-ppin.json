@@ -12,6 +12,9 @@
       "model": 190,
       "stepping": 0,
       "name": "[Alder Lake N]",
+      "brand": "Intel(R) N100",
+      "phys_addr_bits": 39,
+      "virt_addr_bits": 48,
       "topology": { "package": 0, "core": 0 },
       "features": ["fpu", "vme", "de", "pse", "tsc", "msr", "pae", "mce", "cx8", "apic", "sep", "mtrr", "pge", "mca", "cmov", "pat", "pse36", "clflsh", "ds", "acpi", "mmx", "fxsr", "sse", "sse2", "ss", "ht", "tm", "pbe", "sse3", "pclmulqdq", "dtes64", "monitor", "ds-cpl", "vmx", "est", "tm2", "ssse3", "sdbg", "fma", "cx16", "xTPR", "pdcm", "pcid", "sse4_1", "sse4_2", "x2apic", "movbe", "popcnt", "tsc-deadline", "aes", "xsave", "osxsave", "avx", "f16c", "rdrnd", "syscall", "nx", "page1gb", "rdtscp", "lm", "lahf_lm", "abm", "3dnowprefetch", "dts", "ida", "arat", "pln", "ecmd", "ptm", "fsgsbase", "tsc_adj", "bmi1", "avx2", "fdp_excp", "smep", "bmi2", "erms", "invpcid", "nofpucs", "pqe", "rdseed", "adx", "smap", "clflushopt", "clwb", "ipt", "sha", "umip", "pku", "waitpkg", "cet_ss", "gfni", "vaes", "vpclmulqdq", "rdpid", "kl", "movdiri", "movdir64b", "pks", "fsrm", "md_clear", "serialize", "arch_lbr", "ibt", "ibrs_ibpb", "stibp", "l1d_flush", "arch_capabilities", "core_capabilities", "ssbd", "avx_vnni", "fsrs", "intel_ppin", "cet_sss", "intel_psfd", "ipred_ctrl", "rrsba_ctrl", "bhi_ctrl", "mcdt_no", "monitor_mitg_no", "xsaveopt", "xsavec", "xgetbv1", "xsaves", "nonstop_tsc"],
       "caches": [

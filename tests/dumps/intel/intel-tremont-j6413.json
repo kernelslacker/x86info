@@ -12,6 +12,9 @@
       "model": 150,
       "stepping": 1,
       "name": "[Tremont]",
+      "brand": "Intel(R) Celeron(R) J6413 @ 1.80GHz",
+      "phys_addr_bits": 39,
+      "virt_addr_bits": 48,
       "topology": { "package": 0, "core": 0 },
       "features": ["fpu", "vme", "de", "pse", "tsc", "msr", "pae", "mce", "cx8", "apic", "sep", "mtrr", "pge", "mca", "cmov", "pat", "pse36", "clflsh", "ds", "acpi", "mmx", "fxsr", "sse", "sse2", "ss", "ht", "tm", "pbe", "sse3", "pclmulqdq", "dtes64", "monitor", "ds-cpl", "vmx", "est", "tm2", "ssse3", "sdbg", "cx16", "xTPR", "pdcm", "sse4_1", "sse4_2", "x2apic", "movbe", "popcnt", "tsc-deadline", "aes", "xsave", "osxsave", "rdrnd", "syscall", "nx", "rdtscp", "lm", "lahf_lm", "3dnowprefetch", "dts", "ida", "arat", "pln", "ecmd", "ptm", "hwp", "hwp_notify", "hwp_act_window", "hwp_epp", "hwp_lpr", "hwp_highest_perf_change", "hwp_peci_override", "hwp_flexible", "hwp_fast_access", "hwp_ignore_idle", "fsgsbase", "tsc_adj", "fdp_excp", "smep", "erms", "nofpucs", "pqe", "rdseed", "smap", "clflushopt", "clwb", "ipt", "sha", "umip", "waitpkg", "gfni", "rdpid", "movdiri", "movdir64b", "md_clear", "ibrs_ibpb", "stibp", "l1d_flush", "arch_capabilities", "core_capabilities", "ssbd", "xsaveopt", "xsavec", "xgetbv1", "xsaves", "nonstop_tsc"],
       "caches": [

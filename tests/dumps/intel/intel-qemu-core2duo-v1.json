@@ -12,6 +12,9 @@
       "model": 15,
       "stepping": 11,
       "name": "Core 2 Duo [G0]",
+      "brand": "Intel(R) Core(TM)2 Duo CPU     T7700  @ 2.40GHz",
+      "phys_addr_bits": 40,
+      "virt_addr_bits": 48,
       "topology": { "package": 0, "core": 0 },
       "features": ["fpu", "de", "pse", "tsc", "msr", "pae", "mce", "cx8", "apic", "sep", "mtrr", "pge", "mca", "cmov", "pat", "pse36", "clflsh", "acpi", "mmx", "fxsr", "sse", "sse2", "ss", "sse3", "monitor", "ssse3", "cx16", "hypervisor", "nx", "lm", "lahf_lm"],
       "caches": [

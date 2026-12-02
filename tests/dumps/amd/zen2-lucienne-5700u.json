@@ -12,6 +12,9 @@
       "model": 104,
       "stepping": 1,
       "name": "AMD Zen/Zen+/Zen2 Series Processor (Lucienne)",
+      "brand": "AMD Ryzen 7 5700U with Radeon Graphics",
+      "phys_addr_bits": 48,
+      "virt_addr_bits": 48,
       "topology": { "package": 0, "core": 0 },
       "features": ["fpu", "vme", "de", "pse", "tsc", "msr", "pae", "mce", "cx8", "apic", "sep", "mtrr", "pge", "mca", "cmov", "pat", "pse36", "clflsh", "mmx", "fxsr", "sse", "sse2", "ht", "sse3", "pclmulqdq", "monitor", "ssse3", "fma", "cx16", "sse4_1", "sse4_2", "movbe", "popcnt", "aes", "xsave", "osxsave", "avx", "f16c", "rdrnd", "syscall", "mmxext", "ffxsr", "page1gb", "rdtscp", "lm", "lahf_lm", "CmpLegacy", "svm", "ExtApicSpace", "LockMovCr0", "abm", "sse4a", "misalignsse", "3dnowprefetch", "osvw", "ibs", "skinit", "wdt", "tce", "TopoExt", "PerfCtrExtCore", "PerfCtrExtNB", "DataBPExt", "PerfCtrExtLLC", "MwaitExtended", "AdMskExtn", "arat", "fsgsbase", "bmi1", "avx2", "smep", "bmi2", "pqm", "pqe", "rdseed", "adx", "smap", "clflushopt", "clwb", "sha", "umip", "rdpid", "xsaveopt", "xsavec", "xgetbv1", "xsaves", "ts", "ttp", "tm", "hwpstate", "nonstop_tsc", "cpb", "eff_freq_ro", "connected_standby", "rapl", "overflow_recov", "succor", "smca", "80000007:ebx:4", "clzero", "irperf", "xsaveerptr", "rdpru", "mba", "mcommit", "wbnoinvd", "80000008:ebx:10", "ibpb", "wbinvd_int", "ibrs", "stibp", "ibrs_fast", "ibrs_same_mode", "amd_ssbd", "cppc", "sme", "sev", "vm_page_flush", "sev_es", "virt_transparent_enc"],
       "caches": [
@@ -28,6 +31,9 @@
       "model": 104,
       "stepping": 1,
       "name": "AMD Zen/Zen+/Zen2 Series Processor (Lucienne)",
+      "brand": "AMD Ryzen 7 5700U with Radeon Graphics",
+      "phys_addr_bits": 48,
+      "virt_addr_bits": 48,
       "topology": { "package": 0, "core": 0 },
       "features": ["fpu", "vme", "de", "pse", "tsc", "msr", "pae", "mce", "cx8", "apic", "sep", "mtrr", "pge", "mca", "cmov", "pat", "pse36", "clflsh", "mmx", "fxsr", "sse", "sse2", "ht", "sse3", "pclmulqdq", "monitor", "ssse3", "fma", "cx16", "sse4_1", "sse4_2", "movbe", "popcnt", "aes", "xsave", "osxsave", "avx", "f16c", "rdrnd", "syscall", "mmxext", "ffxsr", "page1gb", "rdtscp", "lm", "lahf_lm", "CmpLegacy", "svm", "ExtApicSpace", "LockMovCr0", "abm", "sse4a", "misalignsse", "3dnowprefetch", "osvw", "ibs", "skinit", "wdt", "tce", "TopoExt", "PerfCtrExtCore", "PerfCtrExtNB", "DataBPExt", "PerfCtrExtLLC", "MwaitExtended", "AdMskExtn", "arat", "fsgsbase", "bmi1", "avx2", "smep", "bmi2", "pqm", "pqe", "rdseed", "adx", "smap", "clflushopt", "clwb", "sha", "umip", "rdpid", "xsaveopt", "xsavec", "xgetbv1", "xsaves", "ts", "ttp", "tm", "hwpstate", "nonstop_tsc", "cpb", "eff_freq_ro", "connected_standby", "rapl", "overflow_recov", "succor", "smca", "80000007:ebx:4", "clzero", "irperf", "xsaveerptr", "rdpru", "mba", "mcommit", "wbnoinvd", "80000008:ebx:10", "ibpb", "wbinvd_int", "ibrs", "stibp", "ibrs_fast", "ibrs_same_mode", "amd_ssbd", "cppc", "sme", "sev", "vm_page_flush", "sev_es", "virt_transparent_enc"],
       "caches": [
@@ -44,6 +50,9 @@
       "model": 104,
       "stepping": 1,
       "name": "AMD Zen/Zen+/Zen2 Series Processor (Lucienne)",
+      "brand": "AMD Ryzen 7 5700U with Radeon Graphics",
+      "phys_addr_bits": 48,
+      "virt_addr_bits": 48,
       "topology": { "package": 0, "core": 1 },
       "features": ["fpu", "vme", "de", "pse", "tsc", "msr", "pae", "mce", "cx8", "apic", "sep", "mtrr", "pge", "mca", "cmov", "pat", "pse36", "clflsh", "mmx", "fxsr", "sse", "sse2", "ht", "sse3", "pclmulqdq", "monitor", "ssse3", "fma", "cx16", "sse4_1", "sse4_2", "movbe", "popcnt", "aes", "xsave", "osxsave", "avx", "f16c", "rdrnd", "syscall", "mmxext", "ffxsr", "page1gb", "rdtscp", "lm", "lahf_lm", "CmpLegacy", "svm", "ExtApicSpace", "LockMovCr0", "abm", "sse4a", "misalignsse", "3dnowprefetch", "osvw", "ibs", "skinit", "wdt", "tce", "TopoExt", "PerfCtrExtCore", "PerfCtrExtNB", "DataBPExt", "PerfCtrExtLLC", "MwaitExtended", "AdMskExtn", "arat", "fsgsbase", "bmi1", "avx2", "smep", "bmi2", "pqm", "pqe", "rdseed", "adx", "smap", "clflushopt", "clwb", "sha", "umip", "rdpid", "xsaveopt", "xsavec", "xgetbv1", "xsaves", "ts", "ttp", "tm", "hwpstate", "nonstop_tsc", "cpb", "eff_freq_ro", "connected_standby", "rapl", "overflow_recov", "succor", "smca", "80000007:ebx:4", "clzero", "irperf", "xsaveerptr", "rdpru", "mba", "mcommit", "wbnoinvd", "80000008:ebx:10", "ibpb", "wbinvd_int", "ibrs", "stibp", "ibrs_fast", "ibrs_same_mode", "amd_ssbd", "cppc", "sme", "sev", "vm_page_flush", "sev_es", "virt_transparent_enc"],
       "caches": [
@@ -60,6 +69,9 @@
       "model": 104,
       "stepping": 1,
       "name": "AMD Zen/Zen+/Zen2 Series Processor (Lucienne)",
+      "brand": "AMD Ryzen 7 5700U with Radeon Graphics",
+      "phys_addr_bits": 48,
+      "virt_addr_bits": 48,
       "topology": { "package": 0, "core": 1 },
       "features": ["fpu", "vme", "de", "pse", "tsc", "msr", "pae", "mce", "cx8", "apic", "sep", "mtrr", "pge", "mca", "cmov", "pat", "pse36", "clflsh", "mmx", "fxsr", "sse", "sse2", "ht", "sse3", "pclmulqdq", "monitor", "ssse3", "fma", "cx16", "sse4_1", "sse4_2", "movbe", "popcnt", "aes", "xsave", "osxsave", "avx", "f16c", "rdrnd", "syscall", "mmxext", "ffxsr", "page1gb", "rdtscp", "lm", "lahf_lm", "CmpLegacy", "svm", "ExtApicSpace", "LockMovCr0", "abm", "sse4a", "misalignsse", "3dnowprefetch", "osvw", "ibs", "skinit", "wdt", "tce", "TopoExt", "PerfCtrExtCore", "PerfCtrExtNB", "DataBPExt", "PerfCtrExtLLC", "MwaitExtended", "AdMskExtn", "arat", "fsgsbase", "bmi1", "avx2", "smep", "bmi2", "pqm", "pqe", "rdseed", "adx", "smap", "clflushopt", "clwb", "sha", "umip", "rdpid", "xsaveopt", "xsavec", "xgetbv1", "xsaves", "ts", "ttp", "tm", "hwpstate", "nonstop_tsc", "cpb", "eff_freq_ro", "connected_standby", "rapl", "overflow_recov", "succor", "smca", "80000007:ebx:4", "clzero", "irperf", "xsaveerptr", "rdpru", "mba", "mcommit", "wbnoinvd", "80000008:ebx:10", "ibpb", "wbinvd_int", "ibrs", "stibp", "ibrs_fast", "ibrs_same_mode", "amd_ssbd", "cppc", "sme", "sev", "vm_page_flush", "sev_es", "virt_transparent_enc"],
       "caches": [
@@ -76,6 +88,9 @@
       "model": 104,
       "stepping": 1,
       "name": "AMD Zen/Zen+/Zen2 Series Processor (Lucienne)",
+      "brand": "AMD Ryzen 7 5700U with Radeon Graphics",
+      "phys_addr_bits": 48,
+      "virt_addr_bits": 48,
       "topology": { "package": 0, "core": 2 },
       "features": ["fpu", "vme", "de", "pse", "tsc", "msr", "pae", "mce", "cx8", "apic", "sep", "mtrr", "pge", "mca", "cmov", "pat", "pse36", "clflsh", "mmx", "fxsr", "sse", "sse2", "ht", "sse3", "pclmulqdq", "monitor", "ssse3", "fma", "cx16", "sse4_1", "sse4_2", "movbe", "popcnt", "aes", "xsave", "osxsave", "avx", "f16c", "rdrnd", "syscall", "mmxext", "ffxsr", "page1gb", "rdtscp", "lm", "lahf_lm", "CmpLegacy", "svm", "ExtApicSpace", "LockMovCr0", "abm", "sse4a", "misalignsse", "3dnowprefetch", "osvw", "ibs", "skinit", "wdt", "tce", "TopoExt", "PerfCtrExtCore", "PerfCtrExtNB", "DataBPExt", "PerfCtrExtLLC", "MwaitExtended", "AdMskExtn", "arat", "fsgsbase", "bmi1", "avx2", "smep", "bmi2", "pqm", "pqe", "rdseed", "adx", "smap", "clflushopt", "clwb", "sha", "umip", "rdpid", "xsaveopt", "xsavec", "xgetbv1", "xsaves", "ts", "ttp", "tm", "hwpstate", "nonstop_tsc", "cpb", "eff_freq_ro", "connected_standby", "rapl", "overflow_recov", "succor", "smca", "80000007:ebx:4", "clzero", "irperf", "xsaveerptr", "rdpru", "mba", "mcommit", "wbnoinvd", "80000008:ebx:10", "ibpb", "wbinvd_int", "ibrs", "stibp", "ibrs_fast", "ibrs_same_mode", "amd_ssbd", "cppc", "sme", "sev", "vm_page_flush", "sev_es", "virt_transparent_enc"],
       "caches": [
@@ -92,6 +107,9 @@
       "model": 104,
       "stepping": 1,
       "name": "AMD Zen/Zen+/Zen2 Series Processor (Lucienne)",
+      "brand": "AMD Ryzen 7 5700U with Radeon Graphics",
+      "phys_addr_bits": 48,
+      "virt_addr_bits": 48,
       "topology": { "package": 0, "core": 2 },
       "features": ["fpu", "vme", "de", "pse", "tsc", "msr", "pae", "mce", "cx8", "apic", "sep", "mtrr", "pge", "mca", "cmov", "pat", "pse36", "clflsh", "mmx", "fxsr", "sse", "sse2", "ht", "sse3", "pclmulqdq", "monitor", "ssse3", "fma", "cx16", "sse4_1", "sse4_2", "movbe", "popcnt", "aes", "xsave", "osxsave", "avx", "f16c", "rdrnd", "syscall", "mmxext", "ffxsr", "page1gb", "rdtscp", "lm", "lahf_lm", "CmpLegacy", "svm", "ExtApicSpace", "LockMovCr0", "abm", "sse4a", "misalignsse", "3dnowprefetch", "osvw", "ibs", "skinit", "wdt", "tce", "TopoExt", "PerfCtrExtCore", "PerfCtrExtNB", "DataBPExt", "PerfCtrExtLLC", "MwaitExtended", "AdMskExtn", "arat", "fsgsbase", "bmi1", "avx2", "smep", "bmi2", "pqm", "pqe", "rdseed", "adx", "smap", "clflushopt", "clwb", "sha", "umip", "rdpid", "xsaveopt", "xsavec", "xgetbv1", "xsaves", "ts", "ttp", "tm", "hwpstate", "nonstop_tsc", "cpb", "eff_freq_ro", "connected_standby", "rapl", "overflow_recov", "succor", "smca", "80000007:ebx:4", "clzero", "irperf", "xsaveerptr", "rdpru", "mba", "mcommit", "wbnoinvd", "80000008:ebx:10", "ibpb", "wbinvd_int", "ibrs", "stibp", "ibrs_fast", "ibrs_same_mode", "amd_ssbd", "cppc", "sme", "sev", "vm_page_flush", "sev_es", "virt_transparent_enc"],
       "caches": [
@@ -108,6 +126,9 @@
       "model": 104,
       "stepping": 1,
       "name": "AMD Zen/Zen+/Zen2 Series Processor (Lucienne)",
+      "brand": "AMD Ryzen 7 5700U with Radeon Graphics",
+      "phys_addr_bits": 48,
+      "virt_addr_bits": 48,
       "topology": { "package": 0, "core": 3 },
       "features": ["fpu", "vme", "de", "pse", "tsc", "msr", "pae", "mce", "cx8", "apic", "sep", "mtrr", "pge", "mca", "cmov", "pat", "pse36", "clflsh", "mmx", "fxsr", "sse", "sse2", "ht", "sse3", "pclmulqdq", "monitor", "ssse3", "fma", "cx16", "sse4_1", "sse4_2", "movbe", "popcnt", "aes", "xsave", "osxsave", "avx", "f16c", "rdrnd", "syscall", "mmxext", "ffxsr", "page1gb", "rdtscp", "lm", "lahf_lm", "CmpLegacy", "svm", "ExtApicSpace", "LockMovCr0", "abm", "sse4a", "misalignsse", "3dnowprefetch", "osvw", "ibs", "skinit", "wdt", "tce", "TopoExt", "PerfCtrExtCore", "PerfCtrExtNB", "DataBPExt", "PerfCtrExtLLC", "MwaitExtended", "AdMskExtn", "arat", "fsgsbase", "bmi1", "avx2", "smep", "bmi2", "pqm", "pqe", "rdseed", "adx", "smap", "clflushopt", "clwb", "sha", "umip", "rdpid", "xsaveopt", "xsavec", "xgetbv1", "xsaves", "ts", "ttp", "tm", "hwpstate", "nonstop_tsc", "cpb", "eff_freq_ro", "connected_standby", "rapl", "overflow_recov", "succor", "smca", "80000007:ebx:4", "clzero", "irperf", "xsaveerptr", "rdpru", "mba", "mcommit", "wbnoinvd", "80000008:ebx:10", "ibpb", "wbinvd_int", "ibrs", "stibp", "ibrs_fast", "ibrs_same_mode", "amd_ssbd", "cppc", "sme", "sev", "vm_page_flush", "sev_es", "virt_transparent_enc"],
       "caches": [
@@ -124,6 +145,9 @@
       "model": 104,
       "stepping": 1,
       "name": "AMD Zen/Zen+/Zen2 Series Processor (Lucienne)",
+      "brand": "AMD Ryzen 7 5700U with Radeon Graphics",
+      "phys_addr_bits": 48,
+      "virt_addr_bits": 48,
       "topology": { "package": 0, "core": 3 },
       "features": ["fpu", "vme", "de", "pse", "tsc", "msr", "pae", "mce", "cx8", "apic", "sep", "mtrr", "pge", "mca", "cmov", "pat", "pse36", "clflsh", "mmx", "fxsr", "sse", "sse2", "ht", "sse3", "pclmulqdq", "monitor", "ssse3", "fma", "cx16", "sse4_1", "sse4_2", "movbe", "popcnt", "aes", "xsave", "osxsave", "avx", "f16c", "rdrnd", "syscall", "mmxext", "ffxsr", "page1gb", "rdtscp", "lm", "lahf_lm", "CmpLegacy", "svm", "ExtApicSpace", "LockMovCr0", "abm", "sse4a", "misalignsse", "3dnowprefetch", "osvw", "ibs", "skinit", "wdt", "tce", "TopoExt", "PerfCtrExtCore", "PerfCtrExtNB", "DataBPExt", "PerfCtrExtLLC", "MwaitExtended", "AdMskExtn", "arat", "fsgsbase", "bmi1", "avx2", "smep", "bmi2", "pqm", "pqe", "rdseed", "adx", "smap", "clflushopt", "clwb", "sha", "umip", "rdpid", "xsaveopt", "xsavec", "xgetbv1", "xsaves", "ts", "ttp", "tm", "hwpstate", "nonstop_tsc", "cpb", "eff_freq_ro", "connected_standby", "rapl", "overflow_recov", "succor", "smca", "80000007:ebx:4", "clzero", "irperf", "xsaveerptr", "rdpru", "mba", "mcommit", "wbnoinvd", "80000008:ebx:10", "ibpb", "wbinvd_int", "ibrs", "stibp", "ibrs_fast", "ibrs_same_mode", "amd_ssbd", "cppc", "sme", "sev", "vm_page_flush", "sev_es", "virt_transparent_enc"],
       "caches": [
@@ -140,6 +164,9 @@
       "model": 104,
       "stepping": 1,
       "name": "AMD Zen/Zen+/Zen2 Series Processor (Lucienne)",
+      "brand": "AMD Ryzen 7 5700U with Radeon Graphics",
+      "phys_addr_bits": 48,
+      "virt_addr_bits": 48,
       "topology": { "package": 0, "core": 4 },
       "features": ["fpu", "vme", "de", "pse", "tsc", "msr", "pae", "mce", "cx8", "apic", "sep", "mtrr", "pge", "mca", "cmov", "pat", "pse36", "clflsh", "mmx", "fxsr", "sse", "sse2", "ht", "sse3", "pclmulqdq", "monitor", "ssse3", "fma", "cx16", "sse4_1", "sse4_2", "movbe", "popcnt", "aes", "xsave", "osxsave", "avx", "f16c", "rdrnd", "syscall", "mmxext", "ffxsr", "page1gb", "rdtscp", "lm", "lahf_lm", "CmpLegacy", "svm", "ExtApicSpace", "LockMovCr0", "abm", "sse4a", "misalignsse", "3dnowprefetch", "osvw", "ibs", "skinit", "wdt", "tce", "TopoExt", "PerfCtrExtCore", "PerfCtrExtNB", "DataBPExt", "PerfCtrExtLLC", "MwaitExtended", "AdMskExtn", "arat", "fsgsbase", "bmi1", "avx2", "smep", "bmi2", "pqm", "pqe", "rdseed", "adx", "smap", "clflushopt", "clwb", "sha", "umip", "rdpid", "xsaveopt", "xsavec", "xgetbv1", "xsaves", "ts", "ttp", "tm", "hwpstate", "nonstop_tsc", "cpb", "eff_freq_ro", "connected_standby", "rapl", "overflow_recov", "succor", "smca", "80000007:ebx:4", "clzero", "irperf", "xsaveerptr", "rdpru", "mba", "mcommit", "wbnoinvd", "80000008:ebx:10", "ibpb", "wbinvd_int", "ibrs", "stibp", "ibrs_fast", "ibrs_same_mode", "amd_ssbd", "cppc", "sme", "sev", "vm_page_flush", "sev_es", "virt_transparent_enc"],
       "caches": [
@@ -156,6 +183,9 @@
       "model": 104,
       "stepping": 1,
       "name": "AMD Zen/Zen+/Zen2 Series Processor (Lucienne)",
+      "brand": "AMD Ryzen 7 5700U with Radeon Graphics",
+      "phys_addr_bits": 48,
+      "virt_addr_bits": 48,
       "topology": { "package": 0, "core": 4 },
       "features": ["fpu", "vme", "de", "pse", "tsc", "msr", "pae", "mce", "cx8", "apic", "sep", "mtrr", "pge", "mca", "cmov", "pat", "pse36", "clflsh", "mmx", "fxsr", "sse", "sse2", "ht", "sse3", "pclmulqdq", "monitor", "ssse3", "fma", "cx16", "sse4_1", "sse4_2", "movbe", "popcnt", "aes", "xsave", "osxsave", "avx", "f16c", "rdrnd", "syscall", "mmxext", "ffxsr", "page1gb", "rdtscp", "lm", "lahf_lm", "CmpLegacy", "svm", "ExtApicSpace", "LockMovCr0", "abm", "sse4a", "misalignsse", "3dnowprefetch", "osvw", "ibs", "skinit", "wdt", "tce", "TopoExt", "PerfCtrExtCore", "PerfCtrExtNB", "DataBPExt", "PerfCtrExtLLC", "MwaitExtended", "AdMskExtn", "arat", "fsgsbase", "bmi1", "avx2", "smep", "bmi2", "pqm", "pqe", "rdseed", "adx", "smap", "clflushopt", "clwb", "sha", "umip", "rdpid", "xsaveopt", "xsavec", "xgetbv1", "xsaves", "ts", "ttp", "tm", "hwpstate", "nonstop_tsc", "cpb", "eff_freq_ro", "connected_standby", "rapl", "overflow_recov", "succor", "smca", "80000007:ebx:4", "clzero", "irperf", "xsaveerptr", "rdpru", "mba", "mcommit", "wbnoinvd", "80000008:ebx:10", "ibpb", "wbinvd_int", "ibrs", "stibp", "ibrs_fast", "ibrs_same_mode", "amd_ssbd", "cppc", "sme", "sev", "vm_page_flush", "sev_es", "virt_transparent_enc"],
       "caches": [
@@ -172,6 +202,9 @@
       "model": 104,
       "stepping": 1,
       "name": "AMD Zen/Zen+/Zen2 Series Processor (Lucienne)",
+      "brand": "AMD Ryzen 7 5700U with Radeon Graphics",
+      "phys_addr_bits": 48,
+      "virt_addr_bits": 48,
       "topology": { "package": 0, "core": 5 },
       "features": ["fpu", "vme", "de", "pse", "tsc", "msr", "pae", "mce", "cx8", "apic", "sep", "mtrr", "pge", "mca", "cmov", "pat", "pse36", "clflsh", "mmx", "fxsr", "sse", "sse2", "ht", "sse3", "pclmulqdq", "monitor", "ssse3", "fma", "cx16", "sse4_1", "sse4_2", "movbe", "popcnt", "aes", "xsave", "osxsave", "avx", "f16c", "rdrnd", "syscall", "mmxext", "ffxsr", "page1gb", "rdtscp", "lm", "lahf_lm", "CmpLegacy", "svm", "ExtApicSpace", "LockMovCr0", "abm", "sse4a", "misalignsse", "3dnowprefetch", "osvw", "ibs", "skinit", "wdt", "tce", "TopoExt", "PerfCtrExtCore", "PerfCtrExtNB", "DataBPExt", "PerfCtrExtLLC", "MwaitExtended", "AdMskExtn", "arat", "fsgsbase", "bmi1", "avx2", "smep", "bmi2", "pqm", "pqe", "rdseed", "adx", "smap", "clflushopt", "clwb", "sha", "umip", "rdpid", "xsaveopt", "xsavec", "xgetbv1", "xsaves", "ts", "ttp", "tm", "hwpstate", "nonstop_tsc", "cpb", "eff_freq_ro", "connected_standby", "rapl", "overflow_recov", "succor", "smca", "80000007:ebx:4", "clzero", "irperf", "xsaveerptr", "rdpru", "mba", "mcommit", "wbnoinvd", "80000008:ebx:10", "ibpb", "wbinvd_int", "ibrs", "stibp", "ibrs_fast", "ibrs_same_mode", "amd_ssbd", "cppc", "sme", "sev", "vm_page_flush", "sev_es", "virt_transparent_enc"],
       "caches": [
@@ -188,6 +221,9 @@
       "model": 104,
       "stepping": 1,
       "name": "AMD Zen/Zen+/Zen2 Series Processor (Lucienne)",
+      "brand": "AMD Ryzen 7 5700U with Radeon Graphics",
+      "phys_addr_bits": 48,
+      "virt_addr_bits": 48,
       "topology": { "package": 0, "core": 5 },
       "features": ["fpu", "vme", "de", "pse", "tsc", "msr", "pae", "mce", "cx8", "apic", "sep", "mtrr", "pge", "mca", "cmov", "pat", "pse36", "clflsh", "mmx", "fxsr", "sse", "sse2", "ht", "sse3", "pclmulqdq", "monitor", "ssse3", "fma", "cx16", "sse4_1", "sse4_2", "movbe", "popcnt", "aes", "xsave", "osxsave", "avx", "f16c", "rdrnd", "syscall", "mmxext", "ffxsr", "page1gb", "rdtscp", "lm", "lahf_lm", "CmpLegacy", "svm", "ExtApicSpace", "LockMovCr0", "abm", "sse4a", "misalignsse", "3dnowprefetch", "osvw", "ibs", "skinit", "wdt", "tce", "TopoExt", "PerfCtrExtCore", "PerfCtrExtNB", "DataBPExt", "PerfCtrExtLLC", "MwaitExtended", "AdMskExtn", "arat", "fsgsbase", "bmi1", "avx2", "smep", "bmi2", "pqm", "pqe", "rdseed", "adx", "smap", "clflushopt", "clwb", "sha", "umip", "rdpid", "xsaveopt", "xsavec", "xgetbv1", "xsaves", "ts", "ttp", "tm", "hwpstate", "nonstop_tsc", "cpb", "eff_freq_ro", "connected_standby", "rapl", "overflow_recov", "succor", "smca", "80000007:ebx:4", "clzero", "irperf", "xsaveerptr", "rdpru", "mba", "mcommit", "wbnoinvd", "80000008:ebx:10", "ibpb", "wbinvd_int", "ibrs", "stibp", "ibrs_fast", "ibrs_same_mode", "amd_ssbd", "cppc", "sme", "sev", "vm_page_flush", "sev_es", "virt_transparent_enc"],
       "caches": [
@@ -204,6 +240,9 @@
       "model": 104,
       "stepping": 1,
       "name": "AMD Zen/Zen+/Zen2 Series Processor (Lucienne)",
+      "brand": "AMD Ryzen 7 5700U with Radeon Graphics",
+      "phys_addr_bits": 48,
+      "virt_addr_bits": 48,
       "topology": { "package": 0, "core": 6 },
       "features": ["fpu", "vme", "de", "pse", "tsc", "msr", "pae", "mce", "cx8", "apic", "sep", "mtrr", "pge", "mca", "cmov", "pat", "pse36", "clflsh", "mmx", "fxsr", "sse", "sse2", "ht", "sse3", "pclmulqdq", "monitor", "ssse3", "fma", "cx16", "sse4_1", "sse4_2", "movbe", "popcnt", "aes", "xsave", "osxsave", "avx", "f16c", "rdrnd", "syscall", "mmxext", "ffxsr", "page1gb", "rdtscp", "lm", "lahf_lm", "CmpLegacy", "svm", "ExtApicSpace", "LockMovCr0", "abm", "sse4a", "misalignsse", "3dnowprefetch", "osvw", "ibs", "skinit", "wdt", "tce", "TopoExt", "PerfCtrExtCore", "PerfCtrExtNB", "DataBPExt", "PerfCtrExtLLC", "MwaitExtended", "AdMskExtn", "arat", "fsgsbase", "bmi1", "avx2", "smep", "bmi2", "pqm", "pqe", "rdseed", "adx", "smap", "clflushopt", "clwb", "sha", "umip", "rdpid", "xsaveopt", "xsavec", "xgetbv1", "xsaves", "ts", "ttp", "tm", "hwpstate", "nonstop_tsc", "cpb", "eff_freq_ro", "connected_standby", "rapl", "overflow_recov", "succor", "smca", "80000007:ebx:4", "clzero", "irperf", "xsaveerptr", "rdpru", "mba", "mcommit", "wbnoinvd", "80000008:ebx:10", "ibpb", "wbinvd_int", "ibrs", "stibp", "ibrs_fast", "ibrs_same_mode", "amd_ssbd", "cppc", "sme", "sev", "vm_page_flush", "sev_es", "virt_transparent_enc"],
       "caches": [
@@ -220,6 +259,9 @@
       "model": 104,
       "stepping": 1,
       "name": "AMD Zen/Zen+/Zen2 Series Processor (Lucienne)",
+      "brand": "AMD Ryzen 7 5700U with Radeon Graphics",
+      "phys_addr_bits": 48,
+      "virt_addr_bits": 48,
       "topology": { "package": 0, "core": 6 },
       "features": ["fpu", "vme", "de", "pse", "tsc", "msr", "pae", "mce", "cx8", "apic", "sep", "mtrr", "pge", "mca", "cmov", "pat", "pse36", "clflsh", "mmx", "fxsr", "sse", "sse2", "ht", "sse3", "pclmulqdq", "monitor", "ssse3", "fma", "cx16", "sse4_1", "sse4_2", "movbe", "popcnt", "aes", "xsave", "osxsave", "avx", "f16c", "rdrnd", "syscall", "mmxext", "ffxsr", "page1gb", "rdtscp", "lm", "lahf_lm", "CmpLegacy", "svm", "ExtApicSpace", "LockMovCr0", "abm", "sse4a", "misalignsse", "3dnowprefetch", "osvw", "ibs", "skinit", "wdt", "tce", "TopoExt", "PerfCtrExtCore", "PerfCtrExtNB", "DataBPExt", "PerfCtrExtLLC", "MwaitExtended", "AdMskExtn", "arat", "fsgsbase", "bmi1", "avx2", "smep", "bmi2", "pqm", "pqe", "rdseed", "adx", "smap", "clflushopt", "clwb", "sha", "umip", "rdpid", "xsaveopt", "xsavec", "xgetbv1", "xsaves", "ts", "ttp", "tm", "hwpstate", "nonstop_tsc", "cpb", "eff_freq_ro", "connected_standby", "rapl", "overflow_recov", "succor", "smca", "80000007:ebx:4", "clzero", "irperf", "xsaveerptr", "rdpru", "mba", "mcommit", "wbnoinvd", "80000008:ebx:10", "ibpb", "wbinvd_int", "ibrs", "stibp", "ibrs_fast", "ibrs_same_mode", "amd_ssbd", "cppc", "sme", "sev", "vm_page_flush", "sev_es", "virt_transparent_enc"],
       "caches": [
@@ -236,6 +278,9 @@
       "model": 104,
       "stepping": 1,
       "name": "AMD Zen/Zen+/Zen2 Series Processor (Lucienne)",
+      "brand": "AMD Ryzen 7 5700U with Radeon Graphics",
+      "phys_addr_bits": 48,
+      "virt_addr_bits": 48,
       "topology": { "package": 0, "core": 7 },
       "features": ["fpu", "vme", "de", "pse", "tsc", "msr", "pae", "mce", "cx8", "apic", "sep", "mtrr", "pge", "mca", "cmov", "pat", "pse36", "clflsh", "mmx", "fxsr", "sse", "sse2", "ht", "sse3", "pclmulqdq", "monitor", "ssse3", "fma", "cx16", "sse4_1", "sse4_2", "movbe", "popcnt", "aes", "xsave", "osxsave", "avx", "f16c", "rdrnd", "syscall", "mmxext", "ffxsr", "page1gb", "rdtscp", "lm", "lahf_lm", "CmpLegacy", "svm", "ExtApicSpace", "LockMovCr0", "abm", "sse4a", "misalignsse", "3dnowprefetch", "osvw", "ibs", "skinit", "wdt", "tce", "TopoExt", "PerfCtrExtCore", "PerfCtrExtNB", "DataBPExt", "PerfCtrExtLLC", "MwaitExtended", "AdMskExtn", "arat", "fsgsbase", "bmi1", "avx2", "smep", "bmi2", "pqm", "pqe", "rdseed", "adx", "smap", "clflushopt", "clwb", "sha", "umip", "rdpid", "xsaveopt", "xsavec", "xgetbv1", "xsaves", "ts", "ttp", "tm", "hwpstate", "nonstop_tsc", "cpb", "eff_freq_ro", "connected_standby", "rapl", "overflow_recov", "succor", "smca", "80000007:ebx:4", "clzero", "irperf", "xsaveerptr", "rdpru", "mba", "mcommit", "wbnoinvd", "80000008:ebx:10", "ibpb", "wbinvd_int", "ibrs", "stibp", "ibrs_fast", "ibrs_same_mode", "amd_ssbd", "cppc", "sme", "sev", "vm_page_flush", "sev_es", "virt_transparent_enc"],
       "caches": [
@@ -252,6 +297,9 @@
       "model": 104,
       "stepping": 1,
       "name": "AMD Zen/Zen+/Zen2 Series Processor (Lucienne)",
+      "brand": "AMD Ryzen 7 5700U with Radeon Graphics",
+      "phys_addr_bits": 48,
+      "virt_addr_bits": 48,
       "topology": { "package": 0, "core": 7 },
       "features": ["fpu", "vme", "de", "pse", "tsc", "msr", "pae", "mce", "cx8", "apic", "sep", "mtrr", "pge", "mca", "cmov", "pat", "pse36", "clflsh", "mmx", "fxsr", "sse", "sse2", "ht", "sse3", "pclmulqdq", "monitor", "ssse3", "fma", "cx16", "sse4_1", "sse4_2", "movbe", "popcnt", "aes", "xsave", "osxsave", "avx", "f16c", "rdrnd", "syscall", "mmxext", "ffxsr", "page1gb", "rdtscp", "lm", "lahf_lm", "CmpLegacy", "svm", "ExtApicSpace", "LockMovCr0", "abm", "sse4a", "misalignsse", "3dnowprefetch", "osvw", "ibs", "skinit", "wdt", "tce", "TopoExt", "PerfCtrExtCore", "PerfCtrExtNB", "DataBPExt", "PerfCtrExtLLC", "MwaitExtended", "AdMskExtn", "arat", "fsgsbase", "bmi1", "avx2", "smep", "bmi2", "pqm", "pqe", "rdseed", "adx", "smap", "clflushopt", "clwb", "sha", "umip", "rdpid", "xsaveopt", "xsavec", "xgetbv1", "xsaves", "ts", "ttp", "tm", "hwpstate", "nonstop_tsc", "cpb", "eff_freq_ro", "connected_standby", "rapl", "overflow_recov", "succor", "smca", "80000007:ebx:4", "clzero", "irperf", "xsaveerptr", "rdpru", "mba", "mcommit", "wbnoinvd", "80000008:ebx:10", "ibpb", "wbinvd_int", "ibrs", "stibp", "ibrs_fast", "ibrs_same_mode", "amd_ssbd", "cppc", "sme", "sev", "vm_page_flush", "sev_es", "virt_transparent_enc"],
       "caches": [

@@ -12,6 +12,9 @@
       "model": 23,
       "stepping": 10,
       "name": "[Penryn]",
+      "brand": "Intel(R) Core(TM)2 Duo CPU     P8600  @ 2.40GHz",
+      "phys_addr_bits": 36,
+      "virt_addr_bits": 48,
       "topology": { "package": 0, "core": 0 },
       "features": ["fpu", "vme", "de", "pse", "tsc", "msr", "pae", "mce", "cx8", "apic", "sep", "mtrr", "pge", "mca", "cmov", "pat", "pse36", "clflsh", "ds", "acpi", "mmx", "fxsr", "sse", "sse2", "ss", "ht", "tm", "pbe", "sse3", "dtes64", "monitor", "ds-cpl", "vmx", "smx", "est", "tm2", "ssse3", "cx16", "xTPR", "pdcm", "sse4_1", "xsave", "osxsave", "syscall", "nx", "lm", "lahf_lm", "dts"],
       "caches": [
@@ -27,6 +30,9 @@
       "model": 23,
       "stepping": 10,
       "name": "[Penryn]",
+      "brand": "Intel(R) Core(TM)2 Duo CPU     P8600  @ 2.40GHz",
+      "phys_addr_bits": 36,
+      "virt_addr_bits": 48,
       "topology": { "package": 0, "core": 1 },
       "features": ["fpu", "vme", "de", "pse", "tsc", "msr", "pae", "mce", "cx8", "apic", "sep", "mtrr", "pge", "mca", "cmov", "pat", "pse36", "clflsh", "ds", "acpi", "mmx", "fxsr", "sse", "sse2", "ss", "ht", "tm", "pbe", "sse3", "dtes64", "monitor", "ds-cpl", "vmx", "smx", "est", "tm2", "ssse3", "cx16", "xTPR", "pdcm", "sse4_1", "xsave", "osxsave", "syscall", "nx", "lm", "lahf_lm", "dts"],
       "caches": [

@@ -12,6 +12,9 @@
       "model": 28,
       "stepping": 2,
       "name": "Atom [Bonnell]",
+      "brand": "Intel(R) Atom(TM) CPU N270   @ 1.60GHz",
+      "phys_addr_bits": 36,
+      "virt_addr_bits": 0,
       "topology": { "package": 0, "core": 0 },
       "features": ["fpu", "de", "pse", "tsc", "msr", "pae", "mce", "cx8", "apic", "sep", "mtrr", "pge", "mca", "cmov", "pat", "clflsh", "acpi", "mmx", "fxsr", "sse", "sse2", "ss", "sse3", "monitor", "ssse3", "movbe", "hypervisor", "nx", "lahf_lm"],
       "caches": [

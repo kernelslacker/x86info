@@ -12,6 +12,9 @@
       "model": 15,
       "stepping": 5,
       "name": "Core 2 Duo (Conroe XE)",
+      "brand": "Intel(R) Core(TM)2 CPU         E6800  @ 2.93GHz",
+      "phys_addr_bits": 36,
+      "virt_addr_bits": 48,
       "topology": { "package": 0, "core": 0 },
       "features": ["fpu", "vme", "de", "pse", "tsc", "msr", "pae", "mce", "cx8", "apic", "sep", "mtrr", "pge", "mca", "cmov", "pat", "pse36", "clflsh", "ds", "acpi", "mmx", "fxsr", "sse", "sse2", "ss", "ht", "tm", "pbe", "sse3", "dtes64", "monitor", "ds-cpl", "vmx", "est", "tm2", "ssse3", "cx16", "xTPR", "pdcm", "syscall", "nx", "lm", "lahf_lm", "dts"],
       "caches": [
@@ -27,6 +30,9 @@
       "model": 15,
       "stepping": 5,
       "name": "Core 2 Duo (Conroe XE)",
+      "brand": "Intel(R) Core(TM)2 CPU         E6800  @ 2.93GHz",
+      "phys_addr_bits": 36,
+      "virt_addr_bits": 48,
       "topology": { "package": 0, "core": 1 },
       "features": ["fpu", "vme", "de", "pse", "tsc", "msr", "pae", "mce", "cx8", "apic", "sep", "mtrr", "pge", "mca", "cmov", "pat", "pse36", "clflsh", "ds", "acpi", "mmx", "fxsr", "sse", "sse2", "ss", "ht", "tm", "pbe", "sse3", "dtes64", "monitor", "ds-cpl", "vmx", "est", "tm2", "ssse3", "cx16", "xTPR", "pdcm", "syscall", "nx", "lm", "lahf_lm", "dts"],
       "caches": [

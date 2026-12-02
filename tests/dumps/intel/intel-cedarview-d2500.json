@@ -12,6 +12,9 @@
       "model": 54,
       "stepping": 1,
       "name": "Atom [Cedarview]",
+      "brand": "Intel(R) Atom(TM) CPU D2500   @ 1.86GHz",
+      "phys_addr_bits": 36,
+      "virt_addr_bits": 48,
       "topology": { "package": 0, "core": 0 },
       "features": ["fpu", "vme", "de", "pse", "tsc", "msr", "pae", "mce", "cx8", "apic", "sep", "mtrr", "pge", "mca", "cmov", "pat", "pse36", "clflsh", "ds", "acpi", "mmx", "fxsr", "sse", "sse2", "ss", "ht", "tm", "pbe", "sse3", "dtes64", "monitor", "ds-cpl", "tm2", "ssse3", "cx16", "xTPR", "pdcm", "movbe", "syscall", "nx", "lm", "lahf_lm", "dts", "arat", "nonstop_tsc"],
       "caches": [
@@ -27,6 +30,9 @@
       "model": 54,
       "stepping": 1,
       "name": "Atom [Cedarview]",
+      "brand": "Intel(R) Atom(TM) CPU D2500   @ 1.86GHz",
+      "phys_addr_bits": 36,
+      "virt_addr_bits": 48,
       "topology": { "package": 0, "core": 1 },
       "features": ["fpu", "vme", "de", "pse", "tsc", "msr", "pae", "mce", "cx8", "apic", "sep", "mtrr", "pge", "mca", "cmov", "pat", "pse36", "clflsh", "ds", "acpi", "mmx", "fxsr", "sse", "sse2", "ss", "ht", "tm", "pbe", "sse3", "dtes64", "monitor", "ds-cpl", "tm2", "ssse3", "cx16", "xTPR", "pdcm", "movbe", "syscall", "nx", "lm", "lahf_lm", "dts", "arat", "nonstop_tsc"],
       "caches": [

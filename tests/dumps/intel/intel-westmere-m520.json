@@ -12,6 +12,9 @@
       "model": 37,
       "stepping": 5,
       "name": "Core i7 (Westmere)",
+      "brand": "Intel(R) Core(TM) i5 CPU       M 520  @ 2.40GHz",
+      "phys_addr_bits": 36,
+      "virt_addr_bits": 48,
       "topology": { "package": 0, "core": 0 },
       "features": ["fpu", "vme", "de", "pse", "tsc", "msr", "pae", "mce", "cx8", "apic", "sep", "mtrr", "pge", "mca", "cmov", "pat", "pse36", "clflsh", "ds", "acpi", "mmx", "fxsr", "sse", "sse2", "ss", "ht", "tm", "pbe", "sse3", "pclmulqdq", "dtes64", "monitor", "ds-cpl", "vmx", "smx", "est", "tm2", "ssse3", "cx16", "xTPR", "pdcm", "pcid", "sse4_1", "sse4_2", "popcnt", "aes", "syscall", "nx", "rdtscp", "lm", "lahf_lm", "dts", "ida", "arat", "nonstop_tsc"],
       "caches": [
@@ -28,6 +31,9 @@
       "model": 37,
       "stepping": 5,
       "name": "Core i7 (Westmere)",
+      "brand": "Intel(R) Core(TM) i5 CPU       M 520  @ 2.40GHz",
+      "phys_addr_bits": 36,
+      "virt_addr_bits": 48,
       "topology": { "package": 0, "core": 0 },
       "features": ["fpu", "vme", "de", "pse", "tsc", "msr", "pae", "mce", "cx8", "apic", "sep", "mtrr", "pge", "mca", "cmov", "pat", "pse36", "clflsh", "ds", "acpi", "mmx", "fxsr", "sse", "sse2", "ss", "ht", "tm", "pbe", "sse3", "pclmulqdq", "dtes64", "monitor", "ds-cpl", "vmx", "smx", "est", "tm2", "ssse3", "cx16", "xTPR", "pdcm", "pcid", "sse4_1", "sse4_2", "popcnt", "aes", "syscall", "nx", "rdtscp", "lm", "lahf_lm", "dts", "ida", "arat", "nonstop_tsc"],
       "caches": [
@@ -44,6 +50,9 @@
       "model": 37,
       "stepping": 5,
       "name": "Core i7 (Westmere)",
+      "brand": "Intel(R) Core(TM) i5 CPU       M 520  @ 2.40GHz",
+      "phys_addr_bits": 36,
+      "virt_addr_bits": 48,
       "topology": { "package": 0, "core": 2 },
       "features": ["fpu", "vme", "de", "pse", "tsc", "msr", "pae", "mce", "cx8", "apic", "sep", "mtrr", "pge", "mca", "cmov", "pat", "pse36", "clflsh", "ds", "acpi", "mmx", "fxsr", "sse", "sse2", "ss", "ht", "tm", "pbe", "sse3", "pclmulqdq", "dtes64", "monitor", "ds-cpl", "vmx", "smx", "est", "tm2", "ssse3", "cx16", "xTPR", "pdcm", "pcid", "sse4_1", "sse4_2", "popcnt", "aes", "syscall", "nx", "rdtscp", "lm", "lahf_lm", "dts", "ida", "arat", "nonstop_tsc"],
       "caches": [
@@ -60,6 +69,9 @@
       "model": 37,
       "stepping": 5,
       "name": "Core i7 (Westmere)",
+      "brand": "Intel(R) Core(TM) i5 CPU       M 520  @ 2.40GHz",
+      "phys_addr_bits": 36,
+      "virt_addr_bits": 48,
       "topology": { "package": 0, "core": 2 },
       "features": ["fpu", "vme", "de", "pse", "tsc", "msr", "pae", "mce", "cx8", "apic", "sep", "mtrr", "pge", "mca", "cmov", "pat", "pse36", "clflsh", "ds", "acpi", "mmx", "fxsr", "sse", "sse2", "ss", "ht", "tm", "pbe", "sse3", "pclmulqdq", "dtes64", "monitor", "ds-cpl", "vmx", "smx", "est", "tm2", "ssse3", "cx16", "xTPR", "pdcm", "pcid", "sse4_1", "sse4_2", "popcnt", "aes", "syscall", "nx", "rdtscp", "lm", "lahf_lm", "dts", "ida", "arat", "nonstop_tsc"],
       "caches": [

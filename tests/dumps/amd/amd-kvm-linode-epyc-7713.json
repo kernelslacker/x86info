@@ -12,6 +12,9 @@
       "model": 1,
       "stepping": 1,
       "name": "AMD Zen3/Zen3+/Zen4 Series Processor (Milan)",
+      "brand": "AMD EPYC 7713 64-Core Processor",
+      "phys_addr_bits": 48,
+      "virt_addr_bits": 48,
       "topology": { "package": 0, "core": 0 },
       "features": ["fpu", "vme", "de", "pse", "tsc", "msr", "pae", "mce", "cx8", "apic", "sep", "mtrr", "pge", "mca", "cmov", "pat", "pse36", "clflsh", "mmx", "fxsr", "sse", "sse2", "ht", "sse3", "pclmulqdq", "ssse3", "fma", "cx16", "pcid", "sse4_1", "sse4_2", "x2apic", "movbe", "popcnt", "tsc-deadline", "aes", "xsave", "osxsave", "avx", "f16c", "rdrnd", "hypervisor", "syscall", "nx", "mmxext", "ffxsr", "page1gb", "rdtscp", "lm", "lahf_lm", "CmpLegacy", "LockMovCr0", "abm", "sse4a", "misalignsse", "3dnowprefetch", "osvw", "PerfCtrExtCore", "arat", "fsgsbase", "tsc_adj", "bmi1", "avx2", "smep", "bmi2", "rdseed", "adx", "smap", "clflushopt", "clwb", "sha", "umip", "pku", "vaes", "vpclmulqdq", "rdpid", "ibrs_ibpb", "stibp", "ssbd", "xsaveopt", "xsavec", "xgetbv1", "xsaves", "overflow_recov", "succor", "clzero", "xsaveerptr", "wbnoinvd", "ibpb", "ibrs", "stibp_always_on", "amd_ssbd", "virt_ssbd"],
       "caches": [
@@ -28,6 +31,9 @@
       "model": 1,
       "stepping": 1,
       "name": "AMD Zen3/Zen3+/Zen4 Series Processor (Milan)",
+      "brand": "AMD EPYC 7713 64-Core Processor",
+      "phys_addr_bits": 48,
+      "virt_addr_bits": 48,
       "topology": { "package": 0, "core": 1 },
       "features": ["fpu", "vme", "de", "pse", "tsc", "msr", "pae", "mce", "cx8", "apic", "sep", "mtrr", "pge", "mca", "cmov", "pat", "pse36", "clflsh", "mmx", "fxsr", "sse", "sse2", "ht", "sse3", "pclmulqdq", "ssse3", "fma", "cx16", "pcid", "sse4_1", "sse4_2", "x2apic", "movbe", "popcnt", "tsc-deadline", "aes", "xsave", "osxsave", "avx", "f16c", "rdrnd", "hypervisor", "syscall", "nx", "mmxext", "ffxsr", "page1gb", "rdtscp", "lm", "lahf_lm", "CmpLegacy", "LockMovCr0", "abm", "sse4a", "misalignsse", "3dnowprefetch", "osvw", "PerfCtrExtCore", "arat", "fsgsbase", "tsc_adj", "bmi1", "avx2", "smep", "bmi2", "rdseed", "adx", "smap", "clflushopt", "clwb", "sha", "umip", "pku", "vaes", "vpclmulqdq", "rdpid", "ibrs_ibpb", "stibp", "ssbd", "xsaveopt", "xsavec", "xgetbv1", "xsaves", "overflow_recov", "succor", "clzero", "xsaveerptr", "wbnoinvd", "ibpb", "ibrs", "stibp_always_on", "amd_ssbd", "virt_ssbd"],
       "caches": [

@@ -12,6 +12,9 @@
       "model": 15,
       "stepping": 3,
       "name": "Core 2",
+      "brand": "Intel Celeron_4x0 (Conroe/Merom Class Core 2)",
+      "phys_addr_bits": 40,
+      "virt_addr_bits": 48,
       "topology": { "package": 0, "core": 0 },
       "features": ["fpu", "de", "pse", "tsc", "msr", "pae", "mce", "cx8", "apic", "sep", "mtrr", "pge", "mca", "cmov", "pat", "pse36", "clflsh", "mmx", "fxsr", "sse", "sse2", "sse3", "ssse3", "hypervisor", "nx", "lm", "lahf_lm"],
       "caches": [

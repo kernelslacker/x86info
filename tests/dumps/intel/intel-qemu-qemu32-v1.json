@@ -12,6 +12,7 @@
       "model": 6,
       "stepping": 3,
       "name": "Celeron / Mobile Pentium II",
+      "brand": "QEMU Virtual CPU version 2.5+",
       "topology": { "package": 0, "core": 0 },
       "features": ["fpu", "de", "pse", "tsc", "msr", "pae", "mce", "cx8", "apic", "sep", "pge", "cmov", "pat", "mmx", "fxsr", "sse", "sse2", "sse3", "hypervisor"],
       "caches": [

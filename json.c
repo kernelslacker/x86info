@@ -82,6 +82,13 @@ static void json_cpu(const struct cpudata *cpu)
 	       "      \"stepping\": %u,\n      \"name\": ",
 	       cpu->efamily + cpu->family, model(cpu), cpu->stepping);
 	json_string(cpu->name);
+	if (cpu->brand_string[0]) {
+		printf(",\n      \"brand\": ");
+		json_string(cpu->brand_string);
+	}
+	if (cpu->maxei >= 0x80000008)
+		printf(",\n      \"phys_addr_bits\": %u,\n      \"virt_addr_bits\": %u",
+		       cpu->phyaddr_bits, cpu->viraddr_bits);
 	if (cpu->microcode)
 		printf(",\n      \"microcode\": \"0x%llx\"", cpu->microcode);
 	if (cpu->hypervisor_vendor[0]) {

@@ -12,6 +12,9 @@
       "model": 6,
       "stepping": 1,
       "name": "[Cedar Mill/Presler]",
+      "brand": "Common 32-bit KVM processor",
+      "phys_addr_bits": 36,
+      "virt_addr_bits": 0,
       "topology": { "package": 0, "core": 0 },
       "features": ["fpu", "de", "pse", "tsc", "msr", "pae", "mce", "cx8", "apic", "sep", "mtrr", "pge", "mca", "cmov", "pat", "pse36", "clflsh", "mmx", "fxsr", "sse", "sse2", "sse3", "hypervisor"],
       "caches": [

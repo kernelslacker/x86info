@@ -12,6 +12,9 @@
       "model": 158,
       "stepping": 9,
       "name": "[Kabylake desktop]",
+      "brand": "Intel(R) Core(TM) i7-7700K CPU @ 4.20GHz",
+      "phys_addr_bits": 39,
+      "virt_addr_bits": 48,
       "topology": { "package": 0, "core": 0 },
       "features": ["fpu", "vme", "de", "pse", "tsc", "msr", "pae", "mce", "cx8", "apic", "sep", "mtrr", "pge", "mca", "cmov", "pat", "pse36", "clflsh", "ds", "acpi", "mmx", "fxsr", "sse", "sse2", "ss", "ht", "tm", "pbe", "sse3", "pclmulqdq", "dtes64", "monitor", "ds-cpl", "vmx", "est", "tm2", "ssse3", "sdbg", "fma", "cx16", "xTPR", "pdcm", "pcid", "sse4_1", "sse4_2", "x2apic", "movbe", "popcnt", "tsc-deadline", "aes", "xsave", "osxsave", "avx", "f16c", "rdrnd", "syscall", "nx", "page1gb", "rdtscp", "lm", "lahf_lm", "abm", "3dnowprefetch", "dts", "ida", "arat", "pln", "ecmd", "ptm", "hwp", "hwp_notify", "hwp_act_window", "hwp_epp", "hdc", "fsgsbase", "tsc_adj", "sgx", "bmi1", "avx2", "smep", "bmi2", "erms", "invpcid", "nofpucs", "mpx", "rdseed", "adx", "smap", "clflushopt", "ipt", "srbds_ctrl", "md_clear", "rtm_always_abort", "rtm_force_abort", "ibrs_ibpb", "stibp", "l1d_flush", "arch_capabilities", "ssbd", "xsaveopt", "xsavec", "xgetbv1", "xsaves", "nonstop_tsc"],
       "caches": [
@@ -28,6 +31,9 @@
       "model": 158,
       "stepping": 9,
       "name": "[Kabylake desktop]",
+      "brand": "Intel(R) Core(TM) i7-7700K CPU @ 4.20GHz",
+      "phys_addr_bits": 39,
+      "virt_addr_bits": 48,
       "topology": { "package": 0, "core": 1 },
       "features": ["fpu", "vme", "de", "pse", "tsc", "msr", "pae", "mce", "cx8", "apic", "sep", "mtrr", "pge", "mca", "cmov", "pat", "pse36", "clflsh", "ds", "acpi", "mmx", "fxsr", "sse", "sse2", "ss", "ht", "tm", "pbe", "sse3", "pclmulqdq", "dtes64", "monitor", "ds-cpl", "vmx", "est", "tm2", "ssse3", "sdbg", "fma", "cx16", "xTPR", "pdcm", "pcid", "sse4_1", "sse4_2", "x2apic", "movbe", "popcnt", "tsc-deadline", "aes", "xsave", "osxsave", "avx", "f16c", "rdrnd", "syscall", "nx", "page1gb", "rdtscp", "lm", "lahf_lm", "abm", "3dnowprefetch", "dts", "ida", "arat", "pln", "ecmd", "ptm", "hwp", "hwp_notify", "hwp_act_window", "hwp_epp", "hdc", "fsgsbase", "tsc_adj", "sgx", "bmi1", "avx2", "smep", "bmi2", "erms", "invpcid", "nofpucs", "mpx", "rdseed", "adx", "smap", "clflushopt", "ipt", "srbds_ctrl", "md_clear", "rtm_always_abort", "rtm_force_abort", "ibrs_ibpb", "stibp", "l1d_flush", "arch_capabilities", "ssbd", "xsaveopt", "xsavec", "xgetbv1", "xsaves", "nonstop_tsc"],
       "caches": [
@@ -44,6 +50,9 @@
       "model": 158,
       "stepping": 9,
       "name": "[Kabylake desktop]",
+      "brand": "Intel(R) Core(TM) i7-7700K CPU @ 4.20GHz",
+      "phys_addr_bits": 39,
+      "virt_addr_bits": 48,
       "topology": { "package": 0, "core": 2 },
       "features": ["fpu", "vme", "de", "pse", "tsc", "msr", "pae", "mce", "cx8", "apic", "sep", "mtrr", "pge", "mca", "cmov", "pat", "pse36", "clflsh", "ds", "acpi", "mmx", "fxsr", "sse", "sse2", "ss", "ht", "tm", "pbe", "sse3", "pclmulqdq", "dtes64", "monitor", "ds-cpl", "vmx", "est", "tm2", "ssse3", "sdbg", "fma", "cx16", "xTPR", "pdcm", "pcid", "sse4_1", "sse4_2", "x2apic", "movbe", "popcnt", "tsc-deadline", "aes", "xsave", "osxsave", "avx", "f16c", "rdrnd", "syscall", "nx", "page1gb", "rdtscp", "lm", "lahf_lm", "abm", "3dnowprefetch", "dts", "ida", "arat", "pln", "ecmd", "ptm", "hwp", "hwp_notify", "hwp_act_window", "hwp_epp", "hdc", "fsgsbase", "tsc_adj", "sgx", "bmi1", "avx2", "smep", "bmi2", "erms", "invpcid", "nofpucs", "mpx", "rdseed", "adx", "smap", "clflushopt", "ipt", "srbds_ctrl", "md_clear", "rtm_always_abort", "rtm_force_abort", "ibrs_ibpb", "stibp", "l1d_flush", "arch_capabilities", "ssbd", "xsaveopt", "xsavec", "xgetbv1", "xsaves", "nonstop_tsc"],
       "caches": [
@@ -60,6 +69,9 @@
       "model": 158,
       "stepping": 9,
       "name": "[Kabylake desktop]",
+      "brand": "Intel(R) Core(TM) i7-7700K CPU @ 4.20GHz",
+      "phys_addr_bits": 39,
+      "virt_addr_bits": 48,
       "topology": { "package": 0, "core": 3 },
       "features": ["fpu", "vme", "de", "pse", "tsc", "msr", "pae", "mce", "cx8", "apic", "sep", "mtrr", "pge", "mca", "cmov", "pat", "pse36", "clflsh", "ds", "acpi", "mmx", "fxsr", "sse", "sse2", "ss", "ht", "tm", "pbe", "sse3", "pclmulqdq", "dtes64", "monitor", "ds-cpl", "vmx", "est", "tm2", "ssse3", "sdbg", "fma", "cx16", "xTPR", "pdcm", "pcid", "sse4_1", "sse4_2", "x2apic", "movbe", "popcnt", "tsc-deadline", "aes", "xsave", "osxsave", "avx", "f16c", "rdrnd", "syscall", "nx", "page1gb", "rdtscp", "lm", "lahf_lm", "abm", "3dnowprefetch", "dts", "ida", "arat", "pln", "ecmd", "ptm", "hwp", "hwp_notify", "hwp_act_window", "hwp_epp", "hdc", "fsgsbase", "tsc_adj", "sgx", "bmi1", "avx2", "smep", "bmi2", "erms", "invpcid", "nofpucs", "mpx", "rdseed", "adx", "smap", "clflushopt", "ipt", "srbds_ctrl", "md_clear", "rtm_always_abort", "rtm_force_abort", "ibrs_ibpb", "stibp", "l1d_flush", "arch_capabilities", "ssbd", "xsaveopt", "xsavec", "xgetbv1", "xsaves", "nonstop_tsc"],
       "caches": [
@@ -76,6 +88,9 @@
       "model": 158,
       "stepping": 9,
       "name": "[Kabylake desktop]",
+      "brand": "Intel(R) Core(TM) i7-7700K CPU @ 4.20GHz",
+      "phys_addr_bits": 39,
+      "virt_addr_bits": 48,
       "topology": { "package": 0, "core": 0 },
       "features": ["fpu", "vme", "de", "pse", "tsc", "msr", "pae", "mce", "cx8", "apic", "sep", "mtrr", "pge", "mca", "cmov", "pat", "pse36", "clflsh", "ds", "acpi", "mmx", "fxsr", "sse", "sse2", "ss", "ht", "tm", "pbe", "sse3", "pclmulqdq", "dtes64", "monitor", "ds-cpl", "vmx", "est", "tm2", "ssse3", "sdbg", "fma", "cx16", "xTPR", "pdcm", "pcid", "sse4_1", "sse4_2", "x2apic", "movbe", "popcnt", "tsc-deadline", "aes", "xsave", "osxsave", "avx", "f16c", "rdrnd", "syscall", "nx", "page1gb", "rdtscp", "lm", "lahf_lm", "abm", "3dnowprefetch", "dts", "ida", "arat", "pln", "ecmd", "ptm", "hwp", "hwp_notify", "hwp_act_window", "hwp_epp", "hdc", "fsgsbase", "tsc_adj", "sgx", "bmi1", "avx2", "smep", "bmi2", "erms", "invpcid", "nofpucs", "mpx", "rdseed", "adx", "smap", "clflushopt", "ipt", "srbds_ctrl", "md_clear", "rtm_always_abort", "rtm_force_abort", "ibrs_ibpb", "stibp", "l1d_flush", "arch_capabilities", "ssbd", "xsaveopt", "xsavec", "xgetbv1", "xsaves", "nonstop_tsc"],
       "caches": [
@@ -92,6 +107,9 @@
       "model": 158,
       "stepping": 9,
       "name": "[Kabylake desktop]",
+      "brand": "Intel(R) Core(TM) i7-7700K CPU @ 4.20GHz",
+      "phys_addr_bits": 39,
+      "virt_addr_bits": 48,
       "topology": { "package": 0, "core": 1 },
       "features": ["fpu", "vme", "de", "pse", "tsc", "msr", "pae", "mce", "cx8", "apic", "sep", "mtrr", "pge", "mca", "cmov", "pat", "pse36", "clflsh", "ds", "acpi", "mmx", "fxsr", "sse", "sse2", "ss", "ht", "tm", "pbe", "sse3", "pclmulqdq", "dtes64", "monitor", "ds-cpl", "vmx", "est", "tm2", "ssse3", "sdbg", "fma", "cx16", "xTPR", "pdcm", "pcid", "sse4_1", "sse4_2", "x2apic", "movbe", "popcnt", "tsc-deadline", "aes", "xsave", "osxsave", "avx", "f16c", "rdrnd", "syscall", "nx", "page1gb", "rdtscp", "lm", "lahf_lm", "abm", "3dnowprefetch", "dts", "ida", "arat", "pln", "ecmd", "ptm", "hwp", "hwp_notify", "hwp_act_window", "hwp_epp", "hdc", "fsgsbase", "tsc_adj", "sgx", "bmi1", "avx2", "smep", "bmi2", "erms", "invpcid", "nofpucs", "mpx", "rdseed", "adx", "smap", "clflushopt", "ipt", "srbds_ctrl", "md_clear", "rtm_always_abort", "rtm_force_abort", "ibrs_ibpb", "stibp", "l1d_flush", "arch_capabilities", "ssbd", "xsaveopt", "xsavec", "xgetbv1", "xsaves", "nonstop_tsc"],
       "caches": [
@@ -108,6 +126,9 @@
       "model": 158,
       "stepping": 9,
       "name": "[Kabylake desktop]",
+      "brand": "Intel(R) Core(TM) i7-7700K CPU @ 4.20GHz",
+      "phys_addr_bits": 39,
+      "virt_addr_bits": 48,
       "topology": { "package": 0, "core": 2 },
       "features": ["fpu", "vme", "de", "pse", "tsc", "msr", "pae", "mce", "cx8", "apic", "sep", "mtrr", "pge", "mca", "cmov", "pat", "pse36", "clflsh", "ds", "acpi", "mmx", "fxsr", "sse", "sse2", "ss", "ht", "tm", "pbe", "sse3", "pclmulqdq", "dtes64", "monitor", "ds-cpl", "vmx", "est", "tm2", "ssse3", "sdbg", "fma", "cx16", "xTPR", "pdcm", "pcid", "sse4_1", "sse4_2", "x2apic", "movbe", "popcnt", "tsc-deadline", "aes", "xsave", "osxsave", "avx", "f16c", "rdrnd", "syscall", "nx", "page1gb", "rdtscp", "lm", "lahf_lm", "abm", "3dnowprefetch", "dts", "ida", "arat", "pln", "ecmd", "ptm", "hwp", "hwp_notify", "hwp_act_window", "hwp_epp", "hdc", "fsgsbase", "tsc_adj", "sgx", "bmi1", "avx2", "smep", "bmi2", "erms", "invpcid", "nofpucs", "mpx", "rdseed", "adx", "smap", "clflushopt", "ipt", "srbds_ctrl", "md_clear", "rtm_always_abort", "rtm_force_abort", "ibrs_ibpb", "stibp", "l1d_flush", "arch_capabilities", "ssbd", "xsaveopt", "xsavec", "xgetbv1", "xsaves", "nonstop_tsc"],
       "caches": [
@@ -124,6 +145,9 @@
       "model": 158,
       "stepping": 9,
       "name": "[Kabylake desktop]",
+      "brand": "Intel(R) Core(TM) i7-7700K CPU @ 4.20GHz",
+      "phys_addr_bits": 39,
+      "virt_addr_bits": 48,
       "topology": { "package": 0, "core": 3 },
       "features": ["fpu", "vme", "de", "pse", "tsc", "msr", "pae", "mce", "cx8", "apic", "sep", "mtrr", "pge", "mca", "cmov", "pat", "pse36", "clflsh", "ds", "acpi", "mmx", "fxsr", "sse", "sse2", "ss", "ht", "tm", "pbe", "sse3", "pclmulqdq", "dtes64", "monitor", "ds-cpl", "vmx", "est", "tm2", "ssse3", "sdbg", "fma", "cx16", "xTPR", "pdcm", "pcid", "sse4_1", "sse4_2", "x2apic", "movbe", "popcnt", "tsc-deadline", "aes", "xsave", "osxsave", "avx", "f16c", "rdrnd", "syscall", "nx", "page1gb", "rdtscp", "lm", "lahf_lm", "abm", "3dnowprefetch", "dts", "ida", "arat", "pln", "ecmd", "ptm", "hwp", "hwp_notify", "hwp_act_window", "hwp_epp", "hdc", "fsgsbase", "tsc_adj", "sgx", "bmi1", "avx2", "smep", "bmi2", "erms", "invpcid", "nofpucs", "mpx", "rdseed", "adx", "smap", "clflushopt", "ipt", "srbds_ctrl", "md_clear", "rtm_always_abort", "rtm_force_abort", "ibrs_ibpb", "stibp", "l1d_flush", "arch_capabilities", "ssbd", "xsaveopt", "xsavec", "xgetbv1", "xsaves", "nonstop_tsc"],
       "caches": [

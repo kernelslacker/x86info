@@ -12,6 +12,9 @@
       "model": 77,
       "stepping": 8,
       "name": "Atom [Silvermont Avoton/Rangely]",
+      "brand": "Intel(R) Atom(TM) CPU  C2538  @ 2.40GHz",
+      "phys_addr_bits": 36,
+      "virt_addr_bits": 48,
       "topology": { "package": 0, "core": 0 },
       "features": ["fpu", "vme", "de", "pse", "tsc", "msr", "pae", "mce", "cx8", "apic", "sep", "mtrr", "pge", "mca", "cmov", "pat", "pse36", "clflsh", "ds", "acpi", "mmx", "fxsr", "sse", "sse2", "ss", "ht", "tm", "pbe", "sse3", "pclmulqdq", "dtes64", "monitor", "ds-cpl", "vmx", "est", "tm2", "ssse3", "cx16", "xTPR", "pdcm", "sse4_1", "sse4_2", "movbe", "popcnt", "tsc-deadline", "aes", "rdrnd", "syscall", "nx", "rdtscp", "lm", "lahf_lm", "3dnowprefetch", "dts", "arat", "tsc_adj", "smep", "erms", "nofpucs", "nonstop_tsc"],
       "caches": [

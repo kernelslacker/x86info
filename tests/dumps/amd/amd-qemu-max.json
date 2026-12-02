@@ -12,6 +12,9 @@
       "model": 6,
       "stepping": 3,
       "name": "Athlon XP (Palomino)",
+      "brand": "QEMU TCG CPU version 2.5+",
+      "phys_addr_bits": 40,
+      "virt_addr_bits": 57,
       "topology": { "package": 0, "core": 0 },
       "features": ["fpu", "de", "pse", "tsc", "msr", "pae", "mce", "cx8", "apic", "sep", "mtrr", "pge", "mca", "cmov", "pat", "pse36", "clflsh", "acpi", "mmx", "fxsr", "sse", "sse2", "ss", "sse3", "pclmulqdq", "monitor", "ssse3", "fma", "cx16", "sse4_1", "sse4_2", "x2apic", "movbe", "popcnt", "aes", "xsave", "avx", "f16c", "rdrnd", "hypervisor", "syscall", "nx", "mmxext", "page1gb", "rdtscp", "lm", "3dnowext", "3dnow", "lahf_lm", "CmpLegacy", "svm", "LockMovCr0", "abm", "sse4a", "3dnowprefetch", "arat", "fsgsbase", "bmi1", "avx2", "smep", "bmi2", "erms", "mpx", "rdseed", "adx", "smap", "clflushopt", "clwb", "sha", "umip", "pku", "vaes", "la57", "rdpid", "pks", "fsrm", "cmpccxadd", "fzrm", "fsrs", "fsrc", "xsaveopt", "xgetbv1", "xsaveerptr", "wbnoinvd"],
       "caches": []

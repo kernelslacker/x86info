@@ -12,6 +12,8 @@
       "model": 2,
       "stepping": 2,
       "name": "Phenom/Athlon/Sempron/Turion (II)/Opteron (DR-B2)",
+      "phys_addr_bits": 48,
+      "virt_addr_bits": 48,
       "topology": { "package": 0, "core": 0 },
       "features": ["fpu", "vme", "de", "pse", "tsc", "msr", "pae", "mce", "cx8", "apic", "sep", "mtrr", "pge", "mca", "cmov", "pat", "pse36", "clflsh", "mmx", "fxsr", "sse", "sse2", "ht", "syscall", "nx", "mmxext", "ffxsr", "page1gb", "rdtscp", "lm"],
       "caches": []
@@ -23,6 +25,8 @@
       "model": 2,
       "stepping": 2,
       "name": "Phenom/Athlon/Sempron/Turion (II)/Opteron (DR-B2)",
+      "phys_addr_bits": 48,
+      "virt_addr_bits": 48,
       "topology": { "package": 0, "core": 3 },
       "features": ["fpu", "vme", "de", "pse", "tsc", "msr", "pae", "mce", "cx8", "apic", "sep", "mtrr", "pge", "mca", "cmov", "pat", "pse36", "clflsh", "mmx", "fxsr", "sse", "sse2", "ht", "syscall", "nx", "mmxext", "ffxsr", "page1gb", "rdtscp", "lm"],
       "caches": []
@@ -34,6 +38,8 @@
       "model": 2,
       "stepping": 2,
       "name": "Phenom/Athlon/Sempron/Turion (II)/Opteron (DR-B2)",
+      "phys_addr_bits": 48,
+      "virt_addr_bits": 48,
       "topology": { "package": 1, "core": 0 },
       "features": ["fpu", "vme", "de", "pse", "tsc", "msr", "pae", "mce", "cx8", "apic", "sep", "mtrr", "pge", "mca", "cmov", "pat", "pse36", "clflsh", "mmx", "fxsr", "sse", "sse2", "ht", "syscall", "nx", "mmxext", "ffxsr", "page1gb", "rdtscp", "lm"],
       "caches": []

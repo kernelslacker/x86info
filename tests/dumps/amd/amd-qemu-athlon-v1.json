@@ -12,6 +12,9 @@
       "model": 2,
       "stepping": 3,
       "name": "Athlon (0.18um)",
+      "brand": "QEMU Virtual CPU version 2.5+",
+      "phys_addr_bits": 36,
+      "virt_addr_bits": 0,
       "topology": { "package": 0, "core": 0 },
       "features": ["fpu", "de", "pse", "tsc", "msr", "pae", "mce", "cx8", "apic", "sep", "mtrr", "pge", "mca", "cmov", "pat", "pse36", "mmx", "fxsr", "sse", "sse2", "hypervisor", "mmxext", "3dnowext", "3dnow"],
       "caches": []

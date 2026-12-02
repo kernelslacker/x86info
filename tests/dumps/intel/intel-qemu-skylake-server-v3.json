@@ -12,6 +12,9 @@
       "model": 85,
       "stepping": 4,
       "name": "Core i7 (Skylake-X)",
+      "brand": "Intel Xeon Processor (Skylake, IBRS, no TSX)",
+      "phys_addr_bits": 40,
+      "virt_addr_bits": 48,
       "topology": { "package": 0, "core": 0 },
       "features": ["fpu", "de", "pse", "tsc", "msr", "pae", "mce", "cx8", "apic", "sep", "mtrr", "pge", "mca", "cmov", "pat", "pse36", "clflsh", "mmx", "fxsr", "sse", "sse2", "sse3", "pclmulqdq", "ssse3", "fma", "cx16", "sse4_1", "sse4_2", "x2apic", "movbe", "popcnt", "aes", "xsave", "avx", "f16c", "rdrnd", "hypervisor", "nx", "page1gb", "rdtscp", "lm", "lahf_lm", "abm", "3dnowprefetch", "arat", "fsgsbase", "bmi1", "avx2", "smep", "bmi2", "erms", "rdseed", "adx", "smap", "clwb", "pku", "xsaveopt", "xgetbv1"],
       "caches": [

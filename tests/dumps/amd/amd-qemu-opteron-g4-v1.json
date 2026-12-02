@@ -12,6 +12,9 @@
       "model": 1,
       "stepping": 2,
       "name": "AMD FX Series Processor (OR-B2)",
+      "brand": "AMD Opteron 62xx class CPU",
+      "phys_addr_bits": 40,
+      "virt_addr_bits": 48,
       "topology": { "package": 0, "core": 0 },
       "features": ["fpu", "de", "pse", "tsc", "msr", "pae", "mce", "cx8", "apic", "sep", "mtrr", "pge", "mca", "cmov", "pat", "pse36", "clflsh", "mmx", "fxsr", "sse", "sse2", "sse3", "pclmulqdq", "ssse3", "cx16", "sse4_1", "sse4_2", "popcnt", "aes", "xsave", "avx", "hypervisor", "syscall", "nx", "page1gb", "rdtscp", "lm", "lahf_lm", "svm", "abm", "sse4a", "3dnowprefetch"],
       "caches": []
