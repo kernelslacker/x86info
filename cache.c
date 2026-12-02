@@ -130,6 +130,7 @@ void show_cache_sharing(const struct cpudata *cpus, unsigned int n)
 	struct llc *info;
 	unsigned int *group, *idx;
 	unsigned int i, j, groups = 0;
+	bool mixed_levels = false;
 
 	info = calloc(n, sizeof(*info));
 	group = malloc(n * sizeof(*group));
@@ -151,8 +152,13 @@ void show_cache_sharing(const struct cpudata *cpus, unsigned int n)
 	}
 
 	if (groups) {
-		printf("Last-level cache: L%u, %u instance%s\n",
-		       info[group[0]].level, groups, groups == 1 ? "" : "s");
+		for (j = 1; j < groups; j++)
+			if (info[group[j]].level != info[group[0]].level)
+				mixed_levels = true;
+		printf("Last-level cache: ");
+		if (!mixed_levels)
+			printf("L%u, ", info[group[0]].level);
+		printf("%u instance%s\n", groups, groups == 1 ? "" : "s");
 		for (j = 0; j < groups; j++) {
 			unsigned int count = 0;
 			char size[24];
@@ -160,7 +166,10 @@ void show_cache_sharing(const struct cpudata *cpus, unsigned int n)
 			for (i = 0; i < n; i++)
 				if (same_llc(&info[group[j]], &info[i]))
 					idx[count++] = i;
-			printf("\t%s shared by CPUs ",
+			printf("\t");
+			if (mixed_levels)
+				printf("L%u ", info[group[j]].level);
+			printf("%s shared by CPUs ",
 			       format_cache_size(info[group[j]].kb, size,
 						 sizeof(size)));
 			print_cpu_ranges(cpus, idx, count);

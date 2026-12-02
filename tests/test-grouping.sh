@@ -37,3 +37,10 @@ run -f
 grep -qx 'Found 2 CPUs of 2 kinds\.' "$tmp/out"
 grep -q '^Monitor/Mwait: min/max line size 64/64' "$tmp/out"
 grep -q '^Monitor/Mwait: min/max line size 128/64' "$tmp/out"
+
+# CPU #2 has only L2, while CPU #0 keeps its L3 cache.
+sed '/^CPU #2:$/,$ { /8000001d, ecx in: 0x3/d; }' "$fixture" > "$tmp/pair.dump"
+run --cache
+grep -qx 'Last-level cache: 2 instances' "$tmp/out"
+grep -q 'L3 16MB shared by CPUs 0$' "$tmp/out"
+grep -q 'L2 1MB shared by CPUs 2$' "$tmp/out"
