@@ -144,6 +144,16 @@ static void display_detailed_info(struct cpudata *cpu, int header,
 /* Compare identification and requested per-CPU data. */
 static int same_cpu(const struct cpudata *a, const struct cpudata *b)
 {
+	if (opts.show_addr_sizes) {
+		bool a_has_sizes = a->maxei >= 0x80000008;
+		bool b_has_sizes = b->maxei >= 0x80000008;
+
+		if (a_has_sizes != b_has_sizes ||
+		    (a_has_sizes && (a->phyaddr_bits != b->phyaddr_bits ||
+				     a->viraddr_bits != b->viraddr_bits)))
+			return 0;
+	}
+
 	return a->vendor == b->vendor && a->microcode == b->microcode &&
 	       a->efamily == b->efamily && a->family == b->family &&
 	       model(a) == model(b) && a->stepping == b->stepping &&

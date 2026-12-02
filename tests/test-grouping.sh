@@ -51,3 +51,11 @@ run
 grep -qx 'Found 2 CPUs of 2 kinds\.' "$tmp/out"
 grep -q '^Processor name string .* HX 470 ' "$tmp/out"
 grep -q '^Processor name string .* HX 480 ' "$tmp/out"
+
+# Address widths can differ independently of the CPU signature.
+sed '/^CPU #2:$/,$s/eax = 00003030/eax = 00003028/' \
+	"$fixture" > "$tmp/pair.dump"
+run --addr
+grep -qx 'Found 2 CPUs of 2 kinds\.' "$tmp/out"
+grep -qx 'Address sizes : 48 bits physical, 48 bits virtual' "$tmp/out"
+grep -qx 'Address sizes : 40 bits physical, 48 bits virtual' "$tmp/out"

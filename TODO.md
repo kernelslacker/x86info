@@ -5,12 +5,6 @@ Findings come from reading the code.
 
 ## 🔴 Correctness
 
-- [ ] Include the requested address widths in `x86info.c:same_cpu()` when
-  grouping `--addr` output. In `zen5-identical-pair.dump`, changing only CPU
-  2's leaf 0x80000008 EAX from 00003030 to 00003028 makes `--addr` report
-  two identical CPUs with 48 physical address bits. Adding `--all-cpus`
-  correctly shows 48 and 40. Compare leaf availability as well as both widths.
-
 - [ ] Propagate raw CPUID read failures to the exit status for `-r`.
   In `x86info.c`, `display_detailed_info()` discards the error returned by
   `dump_all_cpuid()`. A device read failure after identification can leave
