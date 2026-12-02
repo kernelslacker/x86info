@@ -21,13 +21,6 @@ use the existing fixtures unless an item specifies a synthetic input.
   one, and retain compatibility with existing single-response dumps.
   Test two iterations with distinct descriptors. **Sonnet**
 
-- A15. `MHz.c:443` — The live SKU lookup measures TSC on the calling thread,
-  then reuses that rate for every CPU. Device-backed identification does
-  not bind the caller. On sockets with different rates, Core 2 SKU lookup
-  can therefore name a processor using another socket's frequency. Bind
-  before timing and cache the result on the measured CPU. Exercise two
-  frequency-keyed CPUs without a CPUID-provided rate. **Sonnet**
-
 - A16. `x86info.c:327` — Suppressing a uniform core type in the text report
   also erases the underlying value used by JSON. In
   `zen5-identical-pair.dump`, CPU 0 gains `"core_type": "Performance"`

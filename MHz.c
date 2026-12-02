@@ -438,11 +438,8 @@ void estimate_MHz_cpus(struct cpudata *cpus, unsigned int n,
 	free(workers);
 }
 
-/* SKU matching runs on the main thread, so share its TSC measurement. */
 void ensure_MHz(struct cpudata *cpu)
 {
-	static unsigned int measured_MHz;
-
 	if (cpu->MHz || !has_tsc(cpu))
 		return;
 
@@ -454,9 +451,8 @@ void ensure_MHz(struct cpudata *cpu)
 		return;
 	}
 
-	if (!measured_MHz)
-		measured_MHz = (unsigned int)(read_tsc_rate(0) + 0.5);
-	cpu->MHz = measured_MHz;
+	if (!bind_cpu(cpu->number))
+		cpu->MHz = (unsigned int)(read_tsc_rate(0) + 0.5);
 }
 
 /* True if a measured MHz is within 1% of a nominal SKU frequency. */
