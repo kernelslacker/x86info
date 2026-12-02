@@ -30,10 +30,9 @@ Findings come from reading the code.
   rate, and optionally the MSRs read by selected diagnostics in the existing
   replay format. Prioritize this for bug reports that need to be reproduced
   without matching hardware.
+
 ## 🟢 Minor
 
-- G3. `vendors/intel/topology.c:19` — Comment typo ("intel.has"); `ebx`, `ecx`
-  and `edx` are unused.
 - G4. `x86info.c:53-60` — `separator()` calls `printf("-")` 74 times; use one
   `puts()`. `x86info.c:113,116` — spacing in `>=0x80000000`.
 - G5. `apic.c:35,43` — Errors go to stdout, while `mptable.c:406` uses stderr.

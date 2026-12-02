@@ -11,13 +11,13 @@
 
 int intel_num_cpu_cores(struct cpudata *cpu)
 {
-	unsigned int eax, ebx, ecx, edx;
+	unsigned int eax;
 
 	if (cpu->cpuid_level < 4)
 		return 1;
 
-	/* intel.has a non-standard dependency on %ecx for this CPUID level. */
-	cpuid_count(cpu->number, 4, 0, &eax, &ebx, &ecx, &edx);
+	/* Intel has a non-standard dependency on %ecx for this CPUID level. */
+	cpuid_count(cpu->number, 4, 0, &eax, NULL, NULL, NULL);
 	if (eax & 0x1f)
 		return ((eax >> 26) & 0x3f) + 1;
 	else
