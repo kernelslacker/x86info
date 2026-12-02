@@ -410,20 +410,12 @@ static void display_cpus(struct cpudata *cpus, unsigned int n, bool partial)
  */
 static int capture_cpus(struct cpudata *cpus, unsigned int n)
 {
-	unsigned int *leader = malloc(n * sizeof(*leader));
 	int saved, null;
 	unsigned int i;
 
-	if (!leader) {
-		perror("malloc");
-		exit(EXIT_FAILURE);
-	}
-	for (i = 0; i < n; i++)
-		leader[i] = i;
 	capture_msr_pause(true);
-	estimate_MHz_cpus(cpus, n, leader);
+	estimate_MHz_cpus(cpus, n, NULL);
 	capture_msr_pause(false);
-	free(leader);
 
 	if (fflush(stdout) || ferror(stdout))
 		return -1;
