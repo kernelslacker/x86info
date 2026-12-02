@@ -5,12 +5,6 @@ Findings come from reading the code.
 
 ## 🔴 Correctness
 
-- [ ] Require a successful post-warmup counter sample in
-  `MHz.c:measure_MHz()`. A failed second read can leave a pre-warmup
-  baseline or update only APERF. If the final read succeeds, the reported
-  core frequency can include the warmup or divide deltas from different
-  intervals. Skip the core-clock result when the baseline refresh fails.
-
 - [ ] Represent register selection separately from its address in
   `lsmsr/lsmsr-opts.c` and `lsmsr/lsmsr.c`. The parser accepts
   `-r ffffffff`, but main treats that value as an absent selector.

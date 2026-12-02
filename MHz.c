@@ -333,7 +333,7 @@ static void measure_MHz(struct cpudata *cpu)
 
 	if (have_perf) {
 		spin(WARMUP_US);
-		read_perf_counters(cpu, &aperf0, &mperf0);
+		have_perf = read_perf_counters(cpu, &aperf0, &mperf0);
 	}
 
 	tsc_mhz = read_tsc_rate(known_MHz);
