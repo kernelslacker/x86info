@@ -266,7 +266,7 @@ static void decode_general_tlb(struct cpudata *cpu)
 
 static int desc_applies(const struct cache_desc *d, const struct cpudata *cpu)
 {
-	int f0_m6 = cpu->family == 0xf && cpu->model == 6;
+	int f0_m6 = family(cpu) == 0xf && model(cpu) == 6;
 
 	if ((d->flags & F0_M6_ONLY) && !f0_m6)
 		return 0;
