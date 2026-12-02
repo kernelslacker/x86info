@@ -127,7 +127,7 @@ void decode_athlon_machine_check(unsigned int cpunum, unsigned int family)
 	if (!read_msr(cpunum, MCG_CAP, &val))
 		return;
 
-	ctlp = val & (1<<8);
+	ctlp = val & (1U << MCG_CTL_PBIT);
 	if (ctlp == 0)
 		printf("Erk, MCG_CTL not present! :%016llx:\n", val);
 

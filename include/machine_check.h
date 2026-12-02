@@ -10,7 +10,6 @@
 #define MCG_CAP		0x0179
 #define MCG_STATUS	0x017a
 #define MCG_CTL		0x017b
-#define MCG_EXT		0x0180
 
 #define MCG_CTL_PBIT	8
 #define MCG_EXT_PBIT	9
