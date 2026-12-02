@@ -43,32 +43,40 @@ HEADER: str = """/*
 
 def usage(progname: str) -> None:
     """Print the command line help."""
-    print(progname + ": invalid number of arguments")
-    print("\nUSAGE:")
-    print(progname + " <input file> <struct name>")
-    print("\nEXAMPLE:")
-    print(progname + " k8regs.txt k8 >k8.h")
+    print(
+        f"{progname}: invalid number of arguments\n\n"
+        f"USAGE:\n{progname} <input file> <struct name>\n\n"
+        f"EXAMPLE:\n{progname} k8regs.txt k8 >k8.h",
+        file=sys.stderr,
+    )
 
 
 class Register:
     """One register description: its header and its bit fields."""
 
     def __init__(self, line: str) -> None:
-        head = line.split("{")[1].split("=")
-        rest = head[1].split(";")
-        self.name: str = head[0].strip()
-        self.addr: str = rest[0].strip()
-        self.desc: str = rest[1].strip() if len(rest) > 1 else ""
-        self.fields: list[tuple[str, str]] = []
+        name, separator, rest = line[1:].partition("=")
+        addr, _, description = rest.partition(";")
+        if not separator or not name.strip() or not addr.strip():
+            raise ValueError("expected register header {name=address")
+        self.name: str = name.strip()
+        self.addr: str = addr.strip()
+        self.desc: str = description.split(";", 1)[0].strip()
+        self.fields: list[tuple[str, int]] = []
 
     def add_field(self, line: str) -> None:
         """Add a '<name>:<width>' field line."""
-        field = line.split(";")[0].split(":")
-        self.fields.append((field[0].strip(), field[1].strip()))
+        name, separator, width_text = line.split(";", 1)[0].partition(":")
+        if not separator:
+            raise ValueError("expected field name:width")
+        width: int = int(width_text)
+        if width <= 0:
+            raise ValueError("field width must be positive")
+        self.fields.append((name.strip(), width))
 
     def macros(self, family: str) -> tuple[str, str, str]:
         """Return the _RANGE, _NAMES and _SPEC macro invocations."""
-        width = sum(int(fwidth) for _, fwidth in self.fields)
+        width = sum(fwidth for _, fwidth in self.fields)
         if width != REGISTER_BITS:
             msg = f"{self.name}: fields add up to {width} bits"
             raise ValueError(f"{msg}, not {REGISTER_BITS}")
@@ -76,7 +84,7 @@ class Register:
         names = "_NAMES(" + family + "_" + self.name
         for fname, fwidth in self.fields:
             names += ',"' + fname + '"' if fname else ",0"
-            ranges += "," + fwidth
+            ranges += f",{fwidth}"
         desc = '"' + self.desc + '"' if self.desc else "NULL"
         spec = f"_SPEC({self.addr}, {self.name}, {desc}, {family}_)"
         return ranges + ",0);", names + ");", spec
@@ -88,24 +96,33 @@ def parse_registers(path: Path) -> list[Register]:
     reg: Register | None = None
 
     with path.open() as f:
-        for line in f:
-            match line[:1]:
-                case "{":
+        for lineno, raw in enumerate(f, 1):
+            line: str = raw.strip()
+            if not line or line.startswith("#"):
+                continue
+            try:
+                if line.startswith("{"):
+                    if reg is not None:
+                        raise ValueError(f"unclosed register {reg.name}")
                     reg = Register(line)
-                case "}" if reg:
+                elif line.startswith("}"):
+                    if reg is None:
+                        raise ValueError("unexpected closing brace")
                     regs.append(reg)
                     reg = None
-                case "#":
-                    pass
-                case _ if reg and ":" in line:
+                elif reg is not None:
                     reg.add_field(line)
+            except ValueError as err:
+                raise ValueError(f"line {lineno}: {err}") from err
+    if reg is not None:
+        raise ValueError(f"unclosed register {reg.name}")
     return regs
 
 
 def main(argv: list[str]) -> int:
     """Write the header for argv[1] with struct name argv[2] to stdout."""
     progname: str = Path(argv[0]).name
-    if len(argv) < 3:
+    if len(argv) != 3:
         usage(progname)
         return 1
 
@@ -118,7 +135,7 @@ def main(argv: list[str]) -> int:
             ranges, names, spec = reg.macros(family)
             lines += [ranges, names]
             specs.append(spec)
-    except ValueError as err:
+    except (OSError, ValueError) as err:
         print(f"{progname}: {argv[1]}: {err}", file=sys.stderr)
         return 1
 
