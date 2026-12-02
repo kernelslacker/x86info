@@ -55,10 +55,8 @@ static struct {
 	const char *prog;
 	const char *msr_name;
 	const char *msr_search;
-	uint32_t reg;
 } g = {
 	.fd  = -1,
-	.reg = -1,
 };
 
 
@@ -260,7 +258,7 @@ int main(int argc, char *argv[])
 {
 	struct lsmsr_opts o;
 	int i, ret;
-	struct reg_spec *reg;
+	struct reg_spec *reg = NULL;
 
 	ret = 1;
 	if((g.prog = strrchr(argv[0], '/')))
@@ -294,7 +292,6 @@ int main(int argc, char *argv[])
 	g.cpu = o.cpu;
 	g.family = o.family;
 	g.msr_name = o.msr_name;
-	g.reg = o.reg;
 
 	if (argc < 2)
 		usage();
@@ -313,8 +310,8 @@ int main(int argc, char *argv[])
 		goto out;
 
 	if (g.msr_name) {
-		g.reg = get_reg_addr(g.msr_name, g.msr_table);
-		if (g.reg == (uint32_t) -1) {
+		reg = get_reg_by_name(g.msr_name, g.msr_table);
+		if (!reg) {
 			fflush(stdout);
 			fprintf(stderr, "error: unknown register \"%s\"\n",
 				g.msr_name);
@@ -327,13 +324,14 @@ int main(int argc, char *argv[])
 			goto out;
 
 	ret = 0;
-	if (g.reg != (uint32_t) -1) {
-		reg = get_reg_spec(g.reg, g.msr_table);
+	if (reg || o.has_reg) {
+		if (!reg)
+			reg = get_reg_spec(o.reg, g.msr_table);
 		if (!reg) {
 			fflush(stdout);
-			fprintf(stderr, "warning: unknown MSR %x\n", g.reg);
+			fprintf(stderr, "warning: unknown MSR %x\n", o.reg);
 			g.verbosity = 0;
-			unknown_msr.address = g.reg;
+			unknown_msr.address = o.reg;
 			reg = &unknown_msr;
 		}
 		ret = _show_msr(reg);

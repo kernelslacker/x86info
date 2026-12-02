@@ -40,6 +40,9 @@ static void expect(int ok, const char *what)
 int main(void)
 {
 	struct lsmsr_opts o;
+	char prog[] = "lsmsr", list[] = "-l", all[] = "-a";
+	char reg[] = "-r", address[] = "ffffffff";
+	char *max_reg[] = { prog, list, all, reg, address, NULL };
 
 	expect(parse(&o, "-h", NULL) == LSMSR_OPT_HELP, "-h is not help");
 	expect(parse(&o, "--version", NULL) == LSMSR_OPT_VERSION,
@@ -76,11 +79,16 @@ int main(void)
 	expect(parse(&o, "-r", "abc") == LSMSR_OPT_OK && o.reg == 0xabc &&
 	       !o.msr_name, "-r abc is an address, not a name");
 	expect(parse(&o, "-r", "HWCR") == LSMSR_OPT_OK &&
-	       o.reg == (uint32_t)-1 && o.msr_name &&
+	       !o.has_reg && o.msr_name &&
 	       strcmp(o.msr_name, "HWCR") == 0, "-r name");
 	expect(parse(&o, "-r", "1ffffffff") == LSMSR_OPT_OK &&
 	       o.msr_name, "oversized -r address is not treated as a name");
 	expect(parse(&o, "--register", "HWCR") == LSMSR_OPT_OK &&
 	       o.msr_name, "--register not parsed");
+
+	optind = 0;
+	expect(lsmsr_parse_opts(5, max_reg, &o) == LSMSR_OPT_OK &&
+	       o.list && o.show_all && o.has_reg && o.reg == UINT32_MAX,
+	       "-l -a -r ffffffff lost the register selector");
 	return fail;
 }

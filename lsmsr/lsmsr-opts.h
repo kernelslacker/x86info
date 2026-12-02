@@ -2,6 +2,7 @@
 #define LSMSR_OPTS_H
 
 #include <stdint.h>
+#include <stdbool.h>
 
 struct lsmsr_opts {
 	int show_all;
@@ -10,7 +11,8 @@ struct lsmsr_opts {
 	int cpu;
 	int family;
 	const char *msr_name;	/* -r argument that is not a number */
-	uint32_t reg;		/* -r argument that is, else (uint32_t)-1 */
+	uint32_t reg;		/* numeric -r argument */
+	bool has_reg;
 };
 
 #define LSMSR_OPT_OK		0

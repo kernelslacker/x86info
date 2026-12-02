@@ -39,15 +39,15 @@ static struct reg_spec *get_reg_spec(uint32_t msr, struct reg_spec *table)
 	return NULL;
 }
 
-static uint32_t get_reg_addr(const char *name, struct reg_spec *table)
+static struct reg_spec *get_reg_by_name(const char *name, struct reg_spec *table)
 {
 	int i;
 
 	for (i = 0; table[i].name; i++)
 		if (strcmp(name, table[i].name) == 0)
-			return table[i].address;
+			return &table[i];
 
-	return -1;
+	return NULL;
 }
 
 static const char *get_reg_name(uint32_t reg, struct reg_spec *table)

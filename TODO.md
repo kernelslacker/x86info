@@ -5,12 +5,6 @@ Findings come from reading the code.
 
 ## 🔴 Correctness
 
-- [ ] Represent register selection separately from its address in
-  `lsmsr/lsmsr-opts.c` and `lsmsr/lsmsr.c`. The parser accepts
-  `-r ffffffff`, but main treats that value as an absent selector.
-  With `-a` this lists or reads the whole table despite the documented
-  precedence of `-r`. Exercise this address with both `-l` and `-a`.
-
 ## 🟡 Features
 
 ## 🟡 Performance

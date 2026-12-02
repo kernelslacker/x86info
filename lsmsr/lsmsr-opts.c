@@ -63,7 +63,6 @@ int lsmsr_parse_opts(int argc, char **argv, struct lsmsr_opts *o)
 	int c, li;
 
 	memset(o, 0, sizeof(*o));
-	o->reg = (uint32_t)-1;
 
 	while ((c = getopt_long(argc, argv, OPTSTRING, lopts, &li)) != -1) {
 		switch (c) {
@@ -101,8 +100,10 @@ int lsmsr_parse_opts(int argc, char **argv, struct lsmsr_opts *o)
 			/* Hex addresses may start with a-f, so try a number first. */
 			if (try_parse_uint(optarg, 16, &reg))
 				o->msr_name = optarg;
-			else
+			else {
 				o->reg = reg;
+				o->has_reg = true;
+			}
 			break;
 		default:
 			return LSMSR_OPT_USAGE;
