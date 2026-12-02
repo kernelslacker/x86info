@@ -394,6 +394,7 @@ void decode_powernow(struct cpudata *cpu)
 	int can_scale_vid, can_scale_fid;
 	int has_cpb;
 	unsigned int i;
+	bool listed = false;
 
 	if (cpu->maxei < 0x80000007)
 		return;
@@ -401,14 +402,19 @@ void decode_powernow(struct cpudata *cpu)
 	printf("PowerNOW! Technology information\n");
 	printf("Available features:");
 
-	for (i = 0; i < 15; i++)
-		if (edx & (1U << i))
-			printf("\n\t%s", cpuid_80000007_edx_flags[i].desc);
+	for (i = 0; i < ARRAY_SIZE(cpuid_80000007_edx_flags); i++) {
+		const char *desc = cpuid_80000007_edx_flags[i].desc;
+
+		if (desc && (edx & (1U << i))) {
+			printf("\n\t%s", desc);
+			listed = true;
+		}
+	}
 
 	can_scale_fid = !!(edx & ((1 << 1) | (1 << 7)));
 	can_scale_vid = !!(edx & ((1 << 2) | (1 << 7)));
 	has_cpb = !!(edx & (1 << 9));
-	if (!(edx & 0x7fff))
+	if (!listed)
 		printf(" None");
 
 	if (cpu->cpuid_level >= 6) {
