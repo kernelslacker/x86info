@@ -55,7 +55,7 @@ static void range(unsigned int base)
 		dump(leaf, 0);
 		switch (leaf) {
 		case 4: case 7: case 0xb: case 0xd: case 0xf: case 0x10:
-		case 0x12: case 0x14: case 0x17: case 0x18: case 0x1d:
+		case 0x12: case 0x14: case 0x17: case 0x18: case 0x1b: case 0x1d:
 		case 0x1f: case 0x20: case 0x23: case 0x24:
 		case 0x8000001d: case 0x80000020: case 0x80000026:
 			/* Include terminating and zero subleaves too. The replay

@@ -13,13 +13,6 @@ use the existing fixtures unless an item specifies a synthetic input.
   Extend `test_emfile()` to read another CPU while the limit stays low.
   **Sonnet**
 
-- A12. `cpuid.c:119` — Raw output silently drops indexed PCONFIG targets.
-  A synthetic Intel dump with valid type-1 records at leaf 0x1b, subleaves
-  0 and 1, retains only the first in `--capture`. Enumerate until the
-  subleaf type is zero, with a defensive limit. Include the leaf in the
-  QEMU collector and assert that the second target survives capture.
-  **Sonnet**
-
 - A13. `vendors/intel/cachesize.c:297` — Intel leaf 2 can require multiple
   CPUID executions with the same inputs to return all cache descriptors.
   Capture saves one result. Replay returns that same result on every call,

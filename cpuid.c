@@ -99,6 +99,8 @@ static enum subleaf_state subleaf_state(unsigned int leaf, unsigned int sub,
 			return SUBLEAF_END;
 		return !r || sub < 2 || r[0] || r[1] || r[2] || r[3] ?
 			SUBLEAF_SHOW : SUBLEAF_SKIP;
+	case 0x1b:
+		return !r || (r[0] & 0xfff) ? SUBLEAF_SHOW : SUBLEAF_END;
 	case 0x12:
 		if (sub >= 32)
 			return SUBLEAF_END;
