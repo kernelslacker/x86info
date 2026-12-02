@@ -157,3 +157,11 @@ DUMP
 X86INFO_CPUID_DUMP=$tmp/pconfig.dump "$bin" --capture > "$tmp/cap.dump"
 grep '^eax in: 0x0000001b,' "$tmp/cap.dump" > "$tmp/targets"
 sed -n '3,4p' "$tmp/pconfig.dump" | diff -u - "$tmp/targets"
+
+# Leaf 2 uses the same hardware inputs for successive descriptor responses.
+sed 's/eax = 03020101/eax = 03020102/' "$dir/dumps/intel/intel-pentium3-katmai.dump" > "$tmp/leaf2.dump"
+printf '%s\n' 'eax in: 0x00000002, ecx in: 0x1, eax = 00004e02 ebx = 0 ecx = 0 edx = 0' >> "$tmp/leaf2.dump"
+X86INFO_CPUID_DUMP=$tmp/leaf2.dump "$bin" --capture > "$tmp/cap.dump"
+grep -q '^eax in: 0x00000002, ecx in: 0x1, eax = 00004e02' "$tmp/cap.dump"
+X86INFO_CPUID_DUMP=$tmp/cap.dump "$bin" -c > "$tmp/out"
+grep -q '^Total cache: L1 instruction 16KB, L1 data 16KB, L2 6656KB$' "$tmp/out"

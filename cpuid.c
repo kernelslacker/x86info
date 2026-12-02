@@ -56,6 +56,15 @@ int cpuid_count(unsigned int CPU_number, unsigned int op, int count,
 }
 
 
+/* Leaf 2 records use the dump's subleaf field as a response index. */
+int cpuid_leaf2(unsigned int cpu, unsigned int iteration, unsigned int regs[4])
+{
+#ifndef CPUID_REPLAY
+	iteration = 0;
+#endif
+	return cpuid_count(cpu, 2, iteration, &regs[0], &regs[1], &regs[2], &regs[3]);
+}
+
 /* Largest plausible leaf in the range starting at base, or 0 if bogus. */
 unsigned int sane_max_leaf(unsigned int max, unsigned int base)
 {
@@ -161,9 +170,9 @@ static int dump_subleaves(unsigned int cpunum, unsigned int leaf,
 	return 0;
 }
 
-int dump_raw_cpuid(unsigned int cpunum, unsigned int begin, unsigned int end)
+int dump_raw_cpuid(const struct cpudata *cpu, unsigned int begin, unsigned int end)
 {
-	unsigned int i;
+	unsigned int i, cpunum = cpu->number;
 	unsigned int eax, ebx, ecx, edx;
 	unsigned int r0[4];
 
@@ -181,6 +190,20 @@ int dump_raw_cpuid(unsigned int cpunum, unsigned int begin, unsigned int end)
 		r0[1] = ebx;
 		r0[2] = ecx;
 		r0[3] = edx;
+		if (i == 2 && cpu->vendor == VENDOR_INTEL) {
+			unsigned int sub;
+
+			for (sub = 1; sub < (eax & 0xff); sub++) {
+				unsigned int regs[4];
+
+				if (cpuid_leaf2(cpunum, sub, regs)) {
+					report_cpuid_failure(cpunum, i);
+					return -1;
+				}
+				printf("eax in: 0x%08x, ecx in: 0x%x, eax = %08x ebx = %08x ecx = %08x edx = %08x\n",
+				       i, sub, regs[0], regs[1], regs[2], regs[3]);
+			}
+		}
 		if (dump_subleaves(cpunum, i, r0))
 			return -1;
 		if (i == end)

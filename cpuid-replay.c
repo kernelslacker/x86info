@@ -394,6 +394,8 @@ int cpuid(unsigned int CPU_number, unsigned long long idx,
 		if (i > 0 && entries[i - 1].leaf == leaf &&
 		    entries[i - 1].sub == sub && entries[i - 1].cpu == ALL_CPUS)
 			memcpy(regs, entries[i - 1].regs, sizeof(regs));
+		else if (leaf == 2 && sub)
+			return cpuid(CPU_number, leaf, eax, ebx, ecx, edx);
 	}
 
 	cpuid_store(eax, ebx, ecx, edx, regs);

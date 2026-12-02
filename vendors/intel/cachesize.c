@@ -262,7 +262,7 @@ static void decode_general_tlb(struct cpudata *cpu)
 #define DESC_USE_LEAF4	0xff
 #define DESC_USE_LEAF18	0xfe
 
-#define MAX_LEAF2_ITER	8
+#define MAX_LEAF2_ITER	255
 
 static int desc_applies(const struct cache_desc *d, const struct cpudata *cpu)
 {
@@ -294,15 +294,13 @@ static unsigned int read_descriptors(struct cpudata *cpu,
 	unsigned int i, j, n, count = 0;
 	unsigned int regs[4];
 
-	cpuid(cpu->number, 2, &regs[0], &regs[1], &regs[2], &regs[3]);
-
-	/* Number of times to iterate */
+	if (cpuid_leaf2(cpu->number, 0, regs))
+		return 0;
 	n = regs[0] & 0xff;
-	if (n > MAX_LEAF2_ITER)
-		n = MAX_LEAF2_ITER;
 
 	for (i = 0; i < n; i++) {
-		cpuid(cpu->number, 2, &regs[0], &regs[1], &regs[2], &regs[3]);
+		if (i && cpuid_leaf2(cpu->number, i, regs))
+			break;
 
 		/* If bit 31 is set, this is an unknown format */
 		for (j = 0; j < 4; j++)

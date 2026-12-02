@@ -88,18 +88,18 @@ static struct feature_output capture_features(const struct cpudata *cpu)
 
 static int dump_all_cpuid(const struct cpudata *cpu)
 {
-	int status = dump_raw_cpuid(cpu->number, 0, cpu->cpuid_level);
+	int status = dump_raw_cpuid(cpu, 0, cpu->cpuid_level);
 
 	if (cpu->hypervisor_max_leaf)
-		status |= dump_raw_cpuid(cpu->number, CPUID_HYPERVISOR_BASE,
+		status |= dump_raw_cpuid(cpu, CPUID_HYPERVISOR_BASE,
 					 cpu->hypervisor_max_leaf);
 	if (cpu->maxei >= 0x80000000)
-		status |= dump_raw_cpuid(cpu->number, 0x80000000, cpu->maxei);
+		status |= dump_raw_cpuid(cpu, 0x80000000, cpu->maxei);
 	if (cpu->transmeta_max_leaf)
-		status |= dump_raw_cpuid(cpu->number, CPUID_TRANSMETA_BASE,
+		status |= dump_raw_cpuid(cpu, CPUID_TRANSMETA_BASE,
 					 cpu->transmeta_max_leaf);
 	if (cpu->maxei2 >= 0xC0000000)
-		status |= dump_raw_cpuid(cpu->number, 0xC0000000, cpu->maxei2);
+		status |= dump_raw_cpuid(cpu, 0xC0000000, cpu->maxei2);
 	return status;
 }
 

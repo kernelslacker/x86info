@@ -13,14 +13,6 @@ use the existing fixtures unless an item specifies a synthetic input.
   Extend `test_emfile()` to read another CPU while the limit stays low.
   **Sonnet**
 
-- A13. `vendors/intel/cachesize.c:297` — Intel leaf 2 can require multiple
-  CPUID executions with the same inputs to return all cache descriptors.
-  Capture saves one result. Replay returns that same result on every call,
-  so it can repeat cache sizes and lose descriptors from later iterations.
-  Preserve the ordered responses, consume the first response as iteration
-  one, and retain compatibility with existing single-response dumps.
-  Test two iterations with distinct descriptors. **Sonnet**
-
 - A16. `x86info.c:327` — Suppressing a uniform core type in the text report
   also erases the underlying value used by JSON. In
   `zen5-identical-pair.dump`, CPU 0 gains `"core_type": "Performance"`
