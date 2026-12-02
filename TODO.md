@@ -12,6 +12,7 @@ Findings come from reading the code.
 - B2. Add versioned JSON output, starting with CPU identity, topology,
   features, and caches. Give scripts a stable format for comparing hosts and
   firmware revisions.
+
 ## 🟡 Performance
 
 ## 🟡 Maintainability
@@ -20,6 +21,7 @@ Findings come from reading the code.
   every CPU in `identify_intel()` (through `size_intel_caches()`) and again in
   `show_intel_caches()`. The cost is one or two CPUID calls, so only fix it
   if cpudata gains the descriptor bytes for another reason. Fix: sonnet.
+
 ## 🟡 Clean-ups / Style
 
 ## 🟡 Tests & docs
@@ -33,7 +35,8 @@ Findings come from reading the code.
   A typo in a fixture can pass silently. Fix: haiku. Fail with the line
   number on any non-blank line that no parser accepts.
 - F4. `x86info.c:19-51` — `get_online_cpus()` has a fixed sysfs path and no
-  test. Make the path injectable, as `cpudev_dir` is, so A2 can be tested.
+  test. Make the path injectable, as `cpudev_dir` is, so
+  a long sparse online list can be tested.
   Fix: sonnet.
 
 ## 🟢 Minor
