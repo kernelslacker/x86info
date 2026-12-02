@@ -18,20 +18,21 @@
 #include <amd.h>
 
 /* Online CPU ids, which need not be contiguous. */
-static unsigned int *get_online_cpus(unsigned int *count)
+static unsigned int *get_online_cpus(unsigned int *count, unsigned int *omitted)
 {
 #ifdef CPUID_REPLAY
+	(void)omitted;
 	return replay_cpu_ids(count);
 #else
-	unsigned int *ids = read_cpu_list_file("/sys/devices/system/cpu/online", count);
+	unsigned int *ids = read_cpu_list_file("/sys/devices/system/cpu/online", count, omitted);
 
-	if (!ids) {
+	if (!ids && errno != EINVAL && errno != ENOMEM) {
 		long n = sysconf(_SC_NPROCESSORS_ONLN);
 		long i;
 
 		if (n < 1 || n > MAX_CPUS) {
-			fprintf(stderr, "CPU count is bogus: defaulting to 1 CPU.\n");
-			n = 1;
+			errno = ERANGE;
+			return NULL;
 		}
 		ids = malloc(n * sizeof(*ids));
 		if (!ids)
@@ -277,15 +278,17 @@ static struct cpudata *collect_cpus(unsigned int *count, bool *partial)
 {
 	struct cpudata *cpus;
 	unsigned int *online;
-	unsigned int i, n, nr_online, nr_requested;
+	unsigned int i, n, nr_online, nr_requested, omitted = 0;
 
-	online = get_online_cpus(&nr_online);
+	online = get_online_cpus(&nr_online, &omitted);
 	if (!online) {
-		perror("malloc");
+		perror("Cannot enumerate online CPUs");
 		exit(EXIT_FAILURE);
 	}
 
-	nr_requested = nr_online;
+	nr_requested = nr_online + omitted;
+	if (omitted && !opts.nr_cpu_list)
+		fprintf(stderr, "%u online CPUs exceed the supported CPU ID limit.\n", omitted);
 	if (opts.nr_cpu_list)
 		nr_online = select_online_cpus(online, nr_online, &nr_requested);
 

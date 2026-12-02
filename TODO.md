@@ -5,13 +5,6 @@ use the existing fixtures unless an item specifies a synthetic input.
 
 ## 🔴 Correctness
 
-- A19. `x86info.c:29` — An online CPU ID above the compiled limit makes
-  CPU-list parsing fail. The fallback then synthesizes IDs from an online
-  count. For a sparse list such as 0,8192 this queries CPUs 0 and 1. For a
-  count above MAX_CPUS it falls back to CPU 0 and can claim a complete
-  inventory. Distinguish unreadable sysfs from unrepresentable IDs. Report
-  omitted IDs and partial coverage, or support them dynamically. **Sonnet**
-
 ## 🟡 Features
 
 - B4. `json.c:77` — JSON exposes only deterministic caches. The Katmai

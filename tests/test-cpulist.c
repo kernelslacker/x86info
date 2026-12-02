@@ -86,7 +86,7 @@ static void check_file(void)
 	text[len] = '\0';
 
 	path = write_temp(text);
-	ids = path ? read_cpu_list_file(path, &count) : NULL;
+	ids = path ? read_cpu_list_file(path, &count, NULL) : NULL;
 	if (path)
 		unlink(path);
 	if (!ids || count != MAX_CPUS / 2 || ids[count - 1] != MAX_CPUS - 2) {
@@ -95,10 +95,30 @@ static void check_file(void)
 	}
 	free(ids);
 
-	if (read_cpu_list_file("/nonexistent/x86info-online", &count)) {
+	if (read_cpu_list_file("/nonexistent/x86info-online", &count, NULL)) {
 		fprintf(stderr, "missing file was accepted\n");
 		fail = 1;
 	}
+}
+
+static int check_truncated_online(void)
+{
+	char filename[] = "/tmp/x86info-online-XXXXXX";
+	unsigned int n = 0, omitted = 0;
+	unsigned int *ids;
+	int fd = mkstemp(filename);
+	int bad;
+
+	if (fd < 0)
+		return 1;
+	bad = dprintf(fd, "0,%u-%u\n", MAX_CPUS - 1, MAX_CPUS + 1) < 0;
+	close(fd);
+	ids = read_cpu_list_file(filename, &n, &omitted);
+	unlink(filename);
+	bad |= !ids || n != 2 || omitted != 2 ||
+	       ids[0] != 0 || ids[1] != MAX_CPUS - 1;
+	free(ids);
+	return bad;
 }
 
 int main(void)
@@ -132,5 +152,5 @@ int main(void)
 
 	check_file();
 
-	return fail;
+	return check_truncated_online() || fail;
 }
