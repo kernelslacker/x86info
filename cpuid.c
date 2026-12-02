@@ -72,7 +72,7 @@ enum subleaf_state {
 	SUBLEAF_SKIP,
 };
 
-/* Whether a subleaf of leaf holds data, given its registers and subleaf 0's. */
+/* With r == NULL, check only the rules that can be applied before a read. */
 static enum subleaf_state subleaf_state(unsigned int leaf, unsigned int sub,
 					const unsigned int r[4],
 					const unsigned int r0[4])
@@ -80,7 +80,7 @@ static enum subleaf_state subleaf_state(unsigned int leaf, unsigned int sub,
 	switch (leaf) {
 	case 4:
 	case 0x8000001d:
-		return (r[0] & 0x1f) ? SUBLEAF_SHOW : SUBLEAF_END;
+		return (!r || (r[0] & 0x1f)) ? SUBLEAF_SHOW : SUBLEAF_END;
 	case 7:
 	case 0x14:
 	case 0x17:
@@ -93,15 +93,16 @@ static enum subleaf_state subleaf_state(unsigned int leaf, unsigned int sub,
 	case 0xb:
 	case 0x1f:
 	case 0x80000026:
-		return (r[2] >> 8) & 0xff ? SUBLEAF_SHOW : SUBLEAF_END;
+		return (!r || ((r[2] >> 8) & 0xff)) ? SUBLEAF_SHOW : SUBLEAF_END;
 	case 0xd:
 		if (sub >= 32)
 			return SUBLEAF_END;
-		return sub < 2 || r[0] || r[1] || r[2] || r[3] ? SUBLEAF_SHOW : SUBLEAF_SKIP;
+		return !r || sub < 2 || r[0] || r[1] || r[2] || r[3] ?
+			SUBLEAF_SHOW : SUBLEAF_SKIP;
 	case 0x12:
 		if (sub >= 32)
 			return SUBLEAF_END;
-		return sub < 2 || (r[0] & 0xf) ? SUBLEAF_SHOW : SUBLEAF_END;
+		return !r || sub < 2 || (r[0] & 0xf) ? SUBLEAF_SHOW : SUBLEAF_END;
 	case 0xf:
 		if (sub >= 32)
 			return SUBLEAF_END;
@@ -134,6 +135,12 @@ static int dump_subleaves(unsigned int cpunum, unsigned int leaf,
 	unsigned int r[4];
 
 	for (sub = 1; sub < 64; sub++) {
+		enum subleaf_state state = subleaf_state(leaf, sub, NULL, r0);
+
+		if (state == SUBLEAF_END)
+			break;
+		if (state == SUBLEAF_SKIP)
+			continue;
 		if (cpuid_count(cpunum, leaf, sub, &r[0], &r[1], &r[2], &r[3])) {
 			report_cpuid_failure(cpunum, leaf);
 			return -1;
