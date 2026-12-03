@@ -470,5 +470,5 @@ int MHz_matches(unsigned int measured, unsigned int nominal)
 	unsigned int diff = measured > nominal ? measured - nominal :
 						 nominal - measured;
 
-	return nominal != 0 && diff * 100 <= nominal;
+	return nominal != 0 && diff <= nominal / 100;
 }

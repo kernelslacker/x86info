@@ -5,12 +5,6 @@ use the existing fixtures unless an item specifies a synthetic input.
 
 ## 🔴 Correctness
 
-- A28. `MHz.c:473` — The percentage tolerance multiplies an unsigned
-  difference by 100 before comparing. A difference of 42,949,673 MHz
-  wraps the product to 4, accepting an unrelated SKU for a replay rate
-  within the parser's supported range. Compare diff to nominal / 100.
-  (Haiku)
-
 ## 🟡 Features
 
 ## 🟡 Performance

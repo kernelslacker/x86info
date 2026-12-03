@@ -92,3 +92,9 @@ run --mtrr
 test "$(grep -c '^MTRR registers:' "$tmp/out")" -eq 2
 grep -q 'default type:0x06 (write-back)' "$tmp/out"
 grep -q 'default type:0x00 (uncacheable)' "$tmp/out"
+
+# A large replay rate must not wrap into the tolerance for a known SKU.
+sed -e '/^CPU #0:/a MHz: 42952603' \
+    -e 's/eax = 000006f5/eax = 000006f7/' "$fixture" > "$tmp/pair.dump"
+run
+grep -q 'Core 2 Quad (Kentsfield)$' "$tmp/out"
