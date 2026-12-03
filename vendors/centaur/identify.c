@@ -108,7 +108,7 @@ static int has_leaf4_caches(struct cpudata *cpu)
 	return (eax & 0x1f) != 0;
 }
 
-void show_centaur_cache(struct cpudata *cpu)
+void show_centaur_cache(FILE *out, struct cpudata *cpu)
 {
 	unsigned int ebx = 0, ecx = 0, edx = 0;
 	bool legacy = cpu->maxei >= 0x80000005;
@@ -119,13 +119,13 @@ void show_centaur_cache(struct cpudata *cpu)
 	if (legacy)
 		cpuid(cpu->number, 0x80000005, NULL, &ebx, &ecx, &edx);
 
-	printf("Cache info\n");
+	fprintf(out, "Cache info\n");
 	if (leaf4) {
-		show_leaf4_caches(cpu);
+		show_leaf4_caches(out, cpu);
 	} else {
-		print_legacy_cache("L1 Instruction cache", edx >> 24, false,
+		print_legacy_cache(out, "L1 Instruction cache", edx >> 24, false,
 				   (edx >> 16) & 0xff, (edx >> 8) & 0xff, edx & 0xff);
-		print_legacy_cache("L1 Data cache", ecx >> 24, false,
+		print_legacy_cache(out, "L1 Data cache", ecx >> 24, false,
 				   (ecx >> 16) & 0xff, (ecx >> 8) & 0xff, ecx & 0xff);
 		if (cpu->maxei >= 0x80000006) {
 			unsigned int l2;
@@ -137,15 +137,15 @@ void show_centaur_cache(struct cpudata *cpu)
 				size_shift = 24;
 				assoc_shift = 16;
 			}
-			print_legacy_cache("L2 (on CPU) cache", l2 >> size_shift, true,
+			print_legacy_cache(out, "L2 (on CPU) cache", l2 >> size_shift, true,
 					   (l2 >> assoc_shift) & 0xf, (l2 >> 8) & 0xf, l2 & 0xff);
 		}
 	}
 
 	if (legacy) {
-		printf("TLB info\n");
-		print_legacy_tlb("Instruction TLB:", false, (ebx >> 8) & 0xff, ebx & 0xff);
-		print_legacy_tlb("Data TLB:", false, ebx >> 24, (ebx >> 16) & 0xff);
+		fprintf(out, "TLB info\n");
+		print_legacy_tlb(out, "Instruction TLB:", false, (ebx >> 8) & 0xff, ebx & 0xff);
+		print_legacy_tlb(out, "Data TLB:", false, ebx >> 24, (ebx >> 16) & 0xff);
 	}
 }
 

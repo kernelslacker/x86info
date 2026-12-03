@@ -209,7 +209,7 @@ unsigned int *read_cpu_list_file(const char *path, unsigned int *count,
 
 int get_cpu_info_basics(struct cpudata *cpu);
 void identify(struct cpudata *cpu);
-void show_cache_info(struct cpudata *cpu);
+void show_cache_info(FILE *out, struct cpudata *cpu);
 #define MAX_DETERMINISTIC_CACHES 32
 
 struct cache_info {

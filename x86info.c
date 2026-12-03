@@ -51,7 +51,7 @@ static void separator(void)
 }
 
 
-struct feature_output {
+struct group_output {
 	char *text;
 	size_t details_len;
 };
@@ -62,10 +62,10 @@ static void display_feature_details(const struct cpudata *cpu, FILE *out)
 		display_amd_cpuid_extras(cpu, out);
 }
 
-/* Keep the vendor details and feature flags in their usual output sections. */
-static struct feature_output capture_features(const struct cpudata *cpu)
+/* The raw dump goes between vendor feature details and the cache report. */
+static struct group_output capture_group_output(struct cpudata *cpu)
 {
-	struct feature_output output = { 0 };
+	struct group_output output = { 0 };
 	size_t len;
 	long details_len;
 	int failed;
@@ -75,12 +75,16 @@ static struct feature_output capture_features(const struct cpudata *cpu)
 		perror("open_memstream");
 		exit(EXIT_FAILURE);
 	}
-	display_feature_details(cpu, out);
+	if (opts.show_feature_flags)
+		display_feature_details(cpu, out);
 	details_len = ftell(out);
-	display_feature_flags(cpu, out);
+	if (opts.show_cacheinfo)
+		show_cache_info(out, cpu);
+	if (opts.show_feature_flags)
+		display_feature_flags(cpu, out);
 	failed = ferror(out);
 	if (fclose(out) || details_len < 0 || failed) {
-		fprintf(stderr, "CPU #%u: cannot collect feature output.\n", cpu->number);
+		fprintf(stderr, "CPU #%u: cannot collect CPU report.\n", cpu->number);
 		exit(EXIT_FAILURE);
 	}
 	output.details_len = details_len;
@@ -105,26 +109,27 @@ static int dump_all_cpuid(const struct cpudata *cpu)
 }
 
 static int display_detailed_info(struct cpudata *cpu, int header,
-				  const struct feature_output *features)
+				  const struct group_output *report)
 {
 	int status = 0;
 
 	show_info(cpu, header);
-	if (features)
-		fwrite(features->text, 1, features->details_len, stdout);
+	if (report)
+		fwrite(report->text, 1, report->details_len, stdout);
 	else if (opts.show_feature_flags)
 		display_feature_details(cpu, stdout);
 
 	if (opts.show_cpuid)
 		status = dump_all_cpuid(cpu);
 
-	if (opts.show_cacheinfo)
-		show_cache_info(cpu);
-
-	if (features)
-		fputs(features->text + features->details_len, stdout);
-	else if (opts.show_feature_flags)
-		display_feature_flags(cpu, stdout);
+	if (report) {
+		fputs(report->text + report->details_len, stdout);
+	} else {
+		if (opts.show_cacheinfo)
+			show_cache_info(stdout, cpu);
+		if (opts.show_feature_flags)
+			display_feature_flags(cpu, stdout);
+	}
 
 	if (opts.show_connector)
 		decode_connector(cpu->connector);
@@ -173,20 +178,20 @@ static int same_cpu(const struct cpudata *a, const struct cpudata *b)
  * Set leader[i] to the index of the first CPU that is the same as cpus[i],
  * count[] to the size of each group, and return the number of groups.
  */
-static unsigned int find_groups(const struct cpudata *cpus, unsigned int n,
+static unsigned int find_groups(struct cpudata *cpus, unsigned int n,
 				unsigned int *leader, unsigned int *count,
-				struct feature_output *features)
+				struct group_output *report)
 {
 	unsigned int i, j, groups = 0;
 
 	for (i = 0; i < n; i++) {
-		if (features)
-			features[i] = capture_features(&cpus[i]);
+		if (report)
+			report[i] = capture_group_output(&cpus[i]);
 		for (j = 0; j < i; j++) {
 			if (leader[j] != j || !same_cpu(&cpus[j], &cpus[i]))
 				continue;
-			if (!features || (features[j].details_len == features[i].details_len &&
-			    !strcmp(features[j].text, features[i].text)))
+			if (!report || (report[j].details_len == report[i].details_len &&
+			    !strcmp(report[j].text, report[i].text)))
 				break;
 		}
 		leader[i] = j;
@@ -194,9 +199,9 @@ static unsigned int find_groups(const struct cpudata *cpus, unsigned int n,
 		count[j]++;
 		if (j == i) {
 			groups++;
-		} else if (features) {
-			free(features[i].text);
-			features[i].text = NULL;
+		} else if (report) {
+			free(report[i].text);
+			report[i].text = NULL;
 		}
 	}
 	return groups;
@@ -333,7 +338,7 @@ static struct cpudata *collect_cpus(unsigned int *count, bool *partial)
 static int display_cpus(struct cpudata *cpus, unsigned int n, bool partial)
 {
 	unsigned int *leader, *group_size;
-	struct feature_output *features = NULL;
+	struct group_output *report = NULL;
 	unsigned int i, nr_groups;
 	int display_one_cpu;
 	int nrSMPCPUs;
@@ -349,9 +354,9 @@ static int display_cpus(struct cpudata *cpus, unsigned int n, bool partial)
 		perror("malloc");
 		exit(EXIT_FAILURE);
 	}
-	if (opts.show_feature_flags && !per_cpu) {
-		features = calloc(n, sizeof(*features));
-		if (!features) {
+	if ((opts.show_feature_flags || opts.show_cacheinfo) && !per_cpu) {
+		report = calloc(n, sizeof(*report));
+		if (!report) {
 			perror("calloc");
 			exit(EXIT_FAILURE);
 		}
@@ -361,7 +366,7 @@ static int display_cpus(struct cpudata *cpus, unsigned int n, bool partial)
 			leader[i] = i;
 		nr_groups = n;
 	} else {
-		nr_groups = find_groups(cpus, n, leader, group_size, features);
+		nr_groups = find_groups(cpus, n, leader, group_size, report);
 	}
 	if (opts.show_MHz)
 		estimate_MHz_cpus(cpus, n, leader);
@@ -387,7 +392,7 @@ static int display_cpus(struct cpudata *cpus, unsigned int n, bool partial)
 				printf("Found %d CPUs in MPTable!\n", nrSMPCPUs);
 		}
 
-		status = display_detailed_info(&cpus[0], 1, features);
+		status = display_detailed_info(&cpus[0], 1, report);
 	} else if (!per_cpu) {
 		int common = groups_share_header(cpus, n);
 
@@ -403,7 +408,7 @@ static int display_cpus(struct cpudata *cpus, unsigned int n, bool partial)
 			       group_size[i]);
 
 			status |= display_detailed_info(&cpus[i], !common,
-							features ? &features[i] : NULL);
+							report ? &report[i] : NULL);
 		}
 	} else {
 		printf("Found %u CPUs.\n", n);
@@ -422,10 +427,10 @@ static int display_cpus(struct cpudata *cpus, unsigned int n, bool partial)
 
 	display_topology(&cpus[0], n, partial);
 
-	if (features) {
+	if (report) {
 		for (i = 0; i < n; i++)
-			free(features[i].text);
-		free(features);
+			free(report[i].text);
+		free(report);
 	}
 	free(leader);
 	free(group_size);

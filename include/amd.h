@@ -21,11 +21,11 @@ void identify_amd(struct cpudata *cpu);
 void display_amd_info(struct cpudata *cpu);
 void display_amd_cpuid_extras(const struct cpudata *cpu, FILE *out);
 void display_amd_package(struct cpudata *cpu);
-void decode_amd_cacheinfo(struct cpudata *cpu);
+void decode_amd_cacheinfo(FILE *out, struct cpudata *cpu);
 
-void print_legacy_tlb(const char *label, bool encoded_assoc,
+void print_legacy_tlb(FILE *out, const char *label, bool encoded_assoc,
 		      unsigned int assoc, unsigned int entries);
-void print_legacy_cache(const char *label, unsigned int size_kb,
+void print_legacy_cache(FILE *out, const char *label, unsigned int size_kb,
 			bool encoded_assoc, unsigned int assoc,
 			unsigned int lines_per_tag, unsigned int line_size);
 

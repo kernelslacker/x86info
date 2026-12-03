@@ -9,16 +9,16 @@
 #include "cyrix.h"
 
 /* Decode TLB and cache info descriptors */
-static void decode_cyrix_tlb(int x)
+static void decode_cyrix_tlb(FILE *out, int x)
 {
 	switch (x & 0xff) {
 	case 0:
 		break;
 	case 0x70:
-		printf("TLB: 32 entries 4-way associative 4KB pages\n");
+		fprintf(out, "TLB: 32 entries 4-way associative 4KB pages\n");
 		break;
 	case 0x80:
-		printf("L1 Cache: 16KB 4-way associative 16 bytes/line\n");
+		fprintf(out, "L1 Cache: 16KB 4-way associative 16 bytes/line\n");
 		break;
 	}
 }
@@ -61,46 +61,46 @@ void identify_cyrix(struct cpudata *cpu)
 	add_to_cpuname(name ? name : "Unknown CPU");
 }
 
-void show_cyrix_cache(struct cpudata *cpu)
+void show_cyrix_cache(FILE *out, struct cpudata *cpu)
 {
 	unsigned int i, ntlb;
 	unsigned int eax, ebx, ecx, edx;
 
 	if (cpu->cpuid_level >= 2) {
-		printf("TLB & L1 Cache info\n");
+		fprintf(out, "TLB & L1 Cache info\n");
 		/* TLB and L1 Cache info */
 		ntlb = 255;
 		for (i = 0; i < ntlb; i++) {
 			cpuid (cpu->number, 2, &eax, &ebx, &ecx, &edx);
 			ntlb = eax & 0xff;
-			decode_cyrix_tlb(eax >> 8);
-			decode_cyrix_tlb(eax >> 16);
-			decode_cyrix_tlb(eax >> 24);
+			decode_cyrix_tlb(out, eax >> 8);
+			decode_cyrix_tlb(out, eax >> 16);
+			decode_cyrix_tlb(out, eax >> 24);
 
 			/* ebx and ecx are reserved */
 			if ((edx & 0x80000000) == 0) {
-				decode_cyrix_tlb(edx);
-				decode_cyrix_tlb(edx >> 8);
-				decode_cyrix_tlb(edx >> 16);
-				decode_cyrix_tlb(edx >> 24);
+				decode_cyrix_tlb(out, edx);
+				decode_cyrix_tlb(out, edx >> 8);
+				decode_cyrix_tlb(out, edx >> 16);
+				decode_cyrix_tlb(out, edx >> 24);
 			}
 		}
 	}
 
 	if (cpu->maxei >= 0x80000005) {
-		printf("TLB & L1 Cache info from extended info\n");
+		fprintf(out, "TLB & L1 Cache info from extended info\n");
 		/* TLB and L1 Cache info */
 		cpuid (cpu->number, 0x80000005, &eax, &ebx, &ecx, &edx);
-		decode_cyrix_tlb(ebx >> 8);
-		decode_cyrix_tlb(ebx >> 16);
-		decode_cyrix_tlb(ebx >> 24);
+		decode_cyrix_tlb(out, ebx >> 8);
+		decode_cyrix_tlb(out, ebx >> 16);
+		decode_cyrix_tlb(out, ebx >> 24);
 
 		/* eax and edx are reserved */
 		if ((ecx & 0x80000000) == 0) {
-			decode_cyrix_tlb(ecx);
-			decode_cyrix_tlb(ecx >> 8);
-			decode_cyrix_tlb(ecx >> 16);
-			decode_cyrix_tlb(ecx >> 24);
+			decode_cyrix_tlb(out, ecx);
+			decode_cyrix_tlb(out, ecx >> 8);
+			decode_cyrix_tlb(out, ecx >> 16);
+			decode_cyrix_tlb(out, ecx >> 24);
 		}
 	}
 }

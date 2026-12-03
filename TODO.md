@@ -5,11 +5,6 @@ use the existing fixtures unless an item specifies a synthetic input.
 
 ## 🔴 Correctness
 
-- A24. `x86info.c:149` — Cache geometry is absent from the grouping
-  comparison for --cache. The mixed-L2/L3 case in test-grouping.sh says
-  both CPUs are identical and prints CPU 0's cache hierarchy for both.
-  Compare the requested cache details or show them per CPU. Extend that
-  case to assert the detailed report as well as the sharing list. (Sonnet)
 - A25. `x86info.c:340` — --mtrr alone reads registers only on group
   leaders. A second CPU with a different default memory type or variable
   range silently disappears from the diagnostic. Handle MTRRs per CPU,

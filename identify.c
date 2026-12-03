@@ -146,7 +146,7 @@ struct vendor_ops {
 	void (*identify)(struct cpudata *cpu);
 	void (*show_header)(struct cpudata *cpu);
 	void (*show_info)(struct cpudata *cpu);
-	void (*show_cache)(struct cpudata *cpu);
+	void (*show_cache)(FILE *out, struct cpudata *cpu);
 };
 
 static const struct vendor_ops vendor_ops[] = {
@@ -197,12 +197,12 @@ void identify(struct cpudata *cpu)
 	get_brand_string(cpu);
 }
 
-void show_cache_info(struct cpudata *cpu)
+void show_cache_info(FILE *out, struct cpudata *cpu)
 {
 	const struct vendor_ops *ops = ops_for(cpu);
 
 	if (ops && ops->show_cache)
-		ops->show_cache(cpu);
+		ops->show_cache(out, cpu);
 }
 
 /* What identifies the CPU model, shared by every core type. */

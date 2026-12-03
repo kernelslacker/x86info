@@ -168,7 +168,7 @@ static const char *cache_types[32] =
 };
 
 /* Print the caches CPUID leaf 4 describes. */
-void show_leaf4_caches(struct cpudata *cpu)
+void show_leaf4_caches(FILE *out, struct cpudata *cpu)
 {
 	struct cache_info caches[MAX_DETERMINISTIC_CACHES];
 	unsigned int n = enum_caches(cpu, caches, ARRAY_SIZE(caches)), i;
@@ -180,7 +180,7 @@ void show_leaf4_caches(struct cpudata *cpu)
 
 		if (!type)
 			type = "Unknown Cache Type";
-		printf(" L%u %s: %s, %u-way associative, %u byte line size\n",
+		fprintf(out, " L%u %s: %s, %u-way associative, %u byte line size\n",
 		       c->level, type, format_cache_size(c->kb, size, sizeof(size)),
 		       c->ways, c->line);
 	}
@@ -214,14 +214,14 @@ static const char * const pagenames[] = {
 	"1GB/4MB/2MB/4KB",
 };
 
-static void decode_general_tlb(struct cpudata *cpu)
+static void decode_general_tlb(FILE *out, struct cpudata *cpu)
 {
 	unsigned int i = 0;
 	unsigned int max = 0xffffffff;
 	unsigned int a, b, c, d;
 
 	if (cpu->cpuid_level < 0x18) {
-		printf("Leaf 0x18 not supported\n");
+		fprintf(out, "Leaf 0x18 not supported\n");
 		return;
 	}
 
@@ -252,7 +252,7 @@ static void decode_general_tlb(struct cpudata *cpu)
 		typename = tlbnames[type];
 		if (!typename)
 			typename = "Unknown";
-		printf(" L%u %s TLB: %s pages, %s associative, "
+		fprintf(out, " L%u %s TLB: %s pages, %s associative, "
 			"%u entries\n", level, typename,
 			pagenames[page_size], assoc, entries);
 	}
@@ -354,7 +354,7 @@ static void sum_cache_sizes(struct cpudata *cpu, const unsigned char *bytes,
 }
 
 /* Print the descriptors of one kind, in CPUID order. */
-static void print_kind(const struct cpudata *cpu, const unsigned char *bytes,
+static void print_kind(FILE *out, const struct cpudata *cpu, const unsigned char *bytes,
 		       unsigned int count, enum desc_kind kind)
 {
 	unsigned int i;
@@ -363,7 +363,7 @@ static void print_kind(const struct cpudata *cpu, const unsigned char *bytes,
 		const struct cache_desc *d = lookup_desc(bytes[i], cpu);
 
 		if (d && d->kind == kind)
-			printf(" %s\n", d->string);
+			fprintf(out, " %s\n", d->string);
 	}
 }
 
@@ -405,7 +405,7 @@ unsigned int enum_intel_legacy_caches(const struct cpudata *cpu,
 	return n;
 }
 
-static void print_unknown(const struct cpudata *cpu, const unsigned char *bytes,
+static void print_unknown(FILE *out, const struct cpudata *cpu, const unsigned char *bytes,
 			  unsigned int count)
 {
 	unsigned char seen[256] = { 0 };
@@ -419,15 +419,15 @@ static void print_unknown(const struct cpudata *cpu, const unsigned char *bytes,
 		    des == DESC_USE_LEAF18 || seen[des] || lookup_desc(des, cpu))
 			continue;
 		seen[des] = 1;
-		printf(any ? " %02x" : "Found unknown cache descriptors: %02x", des);
+		fprintf(out, any ? " %02x" : "Found unknown cache descriptors: %02x", des);
 		any = 1;
 	}
 	if (any)
-		printf("\n");
+		fprintf(out, "\n");
 }
 
 /* Sizes summed from the CPUID 2 descriptors; levels the CPU lacks are left out. */
-static void print_cache_totals(const struct cpudata *cpu)
+static void print_cache_totals(FILE *out, const struct cpudata *cpu)
 {
 	const struct {
 		const char *label;
@@ -444,11 +444,11 @@ static void print_cache_totals(const struct cpudata *cpu)
 	for (i = 0; i < ARRAY_SIZE(levels); i++) {
 		if (!levels[i].kb)
 			continue;
-		printf("%s %s %uKB", sep, levels[i].label, levels[i].kb);
+		fprintf(out, "%s %s %uKB", sep, levels[i].label, levels[i].kb);
 		sep = ",";
 	}
 	if (sep[0] == ',')
-		printf("\n");
+		fprintf(out, "\n");
 }
 
 /* Fill in cachesize_* from the CPUID 2 descriptors. */
@@ -469,7 +469,7 @@ void size_intel_caches(struct cpudata *cpu)
 	sum_cache_sizes(cpu, bytes, count);
 }
 
-void show_intel_caches(struct cpudata *cpu)
+void show_intel_caches(FILE *out, struct cpudata *cpu)
 {
 	unsigned char bytes[16 * MAX_LEAF2_ITER];
 	unsigned int count;
@@ -482,27 +482,27 @@ void show_intel_caches(struct cpudata *cpu)
 	use_leaf4 = has_descriptor(bytes, count, DESC_USE_LEAF4);
 	use_leaf18 = has_descriptor(bytes, count, DESC_USE_LEAF18);
 
-	printf("Cache info\n");
+	fprintf(out, "Cache info\n");
 
-	print_kind(cpu, bytes, count, K_TRACE);
-	print_kind(cpu, bytes, count, K_L1I);
-	print_kind(cpu, bytes, count, K_L1D);
-	print_kind(cpu, bytes, count, K_L2);
-	print_kind(cpu, bytes, count, K_L3);
+	print_kind(out, cpu, bytes, count, K_TRACE);
+	print_kind(out, cpu, bytes, count, K_L1I);
+	print_kind(out, cpu, bytes, count, K_L1D);
+	print_kind(out, cpu, bytes, count, K_L2);
+	print_kind(out, cpu, bytes, count, K_L3);
 	/* The cache descriptor 0xff means the CPU doesn't provide any
 	 * cache information in cpuid.2. It is instead provided in
 	 * cpuid.4.
 	 */
 	if (use_leaf4)
-		show_leaf4_caches(cpu);
+		show_leaf4_caches(out, cpu);
 	else
-		print_cache_totals(cpu);
-	print_kind(cpu, bytes, count, K_PREFETCH);
-	printf("TLB info\n");
+		print_cache_totals(out, cpu);
+	print_kind(out, cpu, bytes, count, K_PREFETCH);
+	fprintf(out, "TLB info\n");
 	if (use_leaf18)
-		decode_general_tlb(cpu);
-	print_kind(cpu, bytes, count, K_ITLB);
-	print_kind(cpu, bytes, count, K_DTLB);
+		decode_general_tlb(out, cpu);
+	print_kind(out, cpu, bytes, count, K_ITLB);
+	print_kind(out, cpu, bytes, count, K_DTLB);
 
-	print_unknown(cpu, bytes, count);
+	print_unknown(out, cpu, bytes, count);
 }

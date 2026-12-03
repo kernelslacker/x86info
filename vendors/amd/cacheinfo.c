@@ -52,18 +52,18 @@ static const char *do_l2assoc(unsigned int assoc, char *buf, size_t size)
 	return "";
 }
 
-void print_legacy_tlb(const char *label, bool encoded_assoc,
+void print_legacy_tlb(FILE *out, const char *label, bool encoded_assoc,
 		      unsigned int assoc, unsigned int entries)
 {
 	char buf[32];
 	const char *text = encoded_assoc ? do_l2assoc(assoc, buf, sizeof(buf)) :
 		do_assoc(assoc, buf, sizeof(buf));
 
-	printf("%-28s%s%s%u entries.\n", label, text, *text ? " " : "",
+	fprintf(out, "%-28s%s%s%u entries.\n", label, text, *text ? " " : "",
 	       entries);
 }
 
-void print_legacy_cache(const char *label, unsigned int size_kb,
+void print_legacy_cache(FILE *out, const char *label, unsigned int size_kb,
 			bool encoded_assoc, unsigned int assoc,
 			unsigned int lines_per_tag, unsigned int line_size)
 {
@@ -71,11 +71,11 @@ void print_legacy_cache(const char *label, unsigned int size_kb,
 	const char *text = encoded_assoc ? do_l2assoc(assoc, buf, sizeof(buf)) :
 		do_assoc(assoc, buf, sizeof(buf));
 
-	printf("%s:\n\tSize: %s", label,
+	fprintf(out, "%s:\n\tSize: %s", label,
 	       format_cache_size(size_kb, size, sizeof(size)));
 	if (*text)
-		printf("\t%s", text);
-	printf("\n\tlines per tag=%u\tline size=%u bytes.\n",
+		fprintf(out, "\t%s", text);
+	fprintf(out, "\n\tlines per tag=%u\tline size=%u bytes.\n",
 	       lines_per_tag, line_size);
 }
 
@@ -120,7 +120,7 @@ unsigned int enum_legacy_extended_caches(const struct cpudata *cpu, struct cache
 	return n;
 }
 
-static void show_deterministic_caches(const struct cpudata *cpu)
+static void show_deterministic_caches(FILE *out, const struct cpudata *cpu)
 {
 	static const char * const types[] = { "", "data", "instruction", "unified" };
 	struct cache_info caches[MAX_DETERMINISTIC_CACHES];
@@ -128,19 +128,19 @@ static void show_deterministic_caches(const struct cpudata *cpu)
 
 	if (n == 0)
 		return;
-	printf("Caches (CPUID 0x8000001D):\n");
+	fprintf(out, "Caches (CPUID 0x8000001D):\n");
 	for (i = 0; i < n; i++) {
 		const struct cache_info *c = &caches[i];
 		const char *type = c->type < ARRAY_SIZE(types) ? types[c->type] : "unknown";
 		char size[24];
 
-		printf("\tL%u %s: %s, %u-way, line size=%u bytes, shared by %u threads\n",
+		fprintf(out, "\tL%u %s: %s, %u-way, line size=%u bytes, shared by %u threads\n",
 		       c->level, type, format_cache_size(c->kb, size, sizeof(size)),
 		       c->ways, c->line, c->sharing);
 	}
 }
 
-void decode_amd_cacheinfo(struct cpudata *cpu)
+void decode_amd_cacheinfo(FILE *out, struct cpudata *cpu)
 {
 	unsigned int eax, ebx, ecx, edx;
 	unsigned int tlb1g_eax = 0, tlb1g_ebx = 0;
@@ -151,9 +151,9 @@ void decode_amd_cacheinfo(struct cpudata *cpu)
 		cpuid(cpu->number, 0x80000019, &tlb1g_eax, &tlb1g_ebx, NULL, NULL);
 		have_1g = 1;
 
-		print_legacy_tlb("L1 Data TLB (1G):", true, tlb1g_eax >> 28,
+		print_legacy_tlb(out, "L1 Data TLB (1G):", true, tlb1g_eax >> 28,
 			  (tlb1g_eax >> 16) & 0xfff);
-		print_legacy_tlb("L1 Instruction TLB (1G):", true,
+		print_legacy_tlb(out, "L1 Instruction TLB (1G):", true,
 			  (tlb1g_eax >> 12) & 0xf, tlb1g_eax & 0xfff);
 	}
 
@@ -161,25 +161,25 @@ void decode_amd_cacheinfo(struct cpudata *cpu)
 		/* TLB and cache info */
 		cpuid(cpu->number, 0x80000005, &eax, &ebx, &ecx, &edx);
 
-		print_legacy_tlb("L1 Data TLB (2M/4M):", false, eax >> 24,
+		print_legacy_tlb(out, "L1 Data TLB (2M/4M):", false, eax >> 24,
 			  (eax >> 16) & 0xff);
-		print_legacy_tlb("L1 Instruction TLB (2M/4M):", false,
+		print_legacy_tlb(out, "L1 Instruction TLB (2M/4M):", false,
 			  (eax >> 8) & 0xff, eax & 0xff);
-		print_legacy_tlb("L1 Data TLB (4K):", false, ebx >> 24,
+		print_legacy_tlb(out, "L1 Data TLB (4K):", false, ebx >> 24,
 			  (ebx >> 16) & 0xff);
-		print_legacy_tlb("L1 Instruction TLB (4K):", false,
+		print_legacy_tlb(out, "L1 Instruction TLB (4K):", false,
 			  (ebx >> 8) & 0xff, ebx & 0xff);
 
-		print_legacy_cache("L1 Data cache", ecx >> 24, false,
+		print_legacy_cache(out, "L1 Data cache", ecx >> 24, false,
 			    (ecx >> 16) & 0xff, (ecx >> 8) & 0xff, ecx & 0xff);
-		print_legacy_cache("L1 Instruction cache", edx >> 24, false,
+		print_legacy_cache(out, "L1 Instruction cache", edx >> 24, false,
 			    (edx >> 16) & 0xff, (edx >> 8) & 0xff, edx & 0xff);
 	}
 
 	if (have_1g) {
-		print_legacy_tlb("L2 Data TLB (1G):", true, tlb1g_ebx >> 28,
+		print_legacy_tlb(out, "L2 Data TLB (1G):", true, tlb1g_ebx >> 28,
 			  (tlb1g_ebx >> 16) & 0xfff);
-		print_legacy_tlb("L2 Instruction TLB (1G):", true,
+		print_legacy_tlb(out, "L2 Instruction TLB (1G):", true,
 			  (tlb1g_ebx >> 12) & 0xf, tlb1g_ebx & 0xfff);
 	}
 
@@ -196,28 +196,28 @@ void decode_amd_cacheinfo(struct cpudata *cpu)
 				shift = 5;
 		}
 
-		print_legacy_tlb("L2 Data TLB (2M/4M):", true, eax >> 28,
+		print_legacy_tlb(out, "L2 Data TLB (2M/4M):", true, eax >> 28,
 			  ((eax >> 16) & 0xfff) << shift);
-		print_legacy_tlb("L2 Instruction TLB (2M/4M):", true,
+		print_legacy_tlb(out, "L2 Instruction TLB (2M/4M):", true,
 			  (eax >> 12) & 0xf, (eax & 0xfff) << shift);
-		print_legacy_tlb("L2 Data TLB (4K):", true, ebx >> 28,
+		print_legacy_tlb(out, "L2 Data TLB (4K):", true, ebx >> 28,
 			  ((ebx >> 16) & 0xfff) << shift);
-		print_legacy_tlb("L2 Instruction TLB (4K):", true,
+		print_legacy_tlb(out, "L2 Instruction TLB (4K):", true,
 			  (ebx >> 12) & 0xf, (ebx & 0xfff) << shift);
 
-		print_legacy_cache("L2 cache", ecx >> 16, true,
+		print_legacy_cache(out, "L2 cache", ecx >> 16, true,
 			    (ecx >> 12) & 0x0f, (ecx >> 8) & 0x0f, ecx & 0xff);
 		if (family(cpu) >= 0x10) {
 			if (!(edx >> 18))
-				printf("L3 (shared) cache:\n\tnone/disabled\n");
+				fprintf(out, "L3 (shared) cache:\n\tnone/disabled\n");
 			else
-				print_legacy_cache("L3 (shared) cache", (edx >> 18) * 512,
+				print_legacy_cache(out, "L3 (shared) cache", (edx >> 18) * 512,
 					    true, (edx >> 12) & 0x0f,
 					    (edx >> 8) & 0x0f, edx & 0xff);
 		}
 	}
 
-	show_deterministic_caches(cpu);
+	show_deterministic_caches(out, cpu);
 
-	printf("\n");
+	fprintf(out, "\n");
 }
