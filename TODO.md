@@ -5,15 +5,6 @@ make check and make check-asan pass.
 
 ## 🔴 Correctness
 
-- A1. `x86info.c:346` — `--apic` and `-m` print per-CPU registers, but CPUs
-  with the same identity are still grouped, so only the first CPU's registers
-  are shown. APIC IDs always differ between CPUs. This is the same fault that
-  `--mtrr` had. (sonnet)
-  - Add `opts.show_apic` and `opts.show_msr` to the `per_cpu` condition.
-  - Add a case to `tests/test-grouping.sh` that uses `-m` with an MSR that
-    differs between two otherwise identical CPUs. `--apic` prints nothing in
-    replay.
-
 ## 🟡 Features
 
 ## 🟡 Performance

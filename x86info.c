@@ -343,8 +343,10 @@ static int display_cpus(struct cpudata *cpus, unsigned int n, bool partial)
 	int display_one_cpu;
 	int nrSMPCPUs;
 	int status = 0;
+	/* Register dumps are only printed for CPUs that get their own report. */
 	bool per_cpu = opts.all_cpus ||
-		(n > 1 && (opts.show_machine_check || opts.show_mtrr));
+		(n > 1 && (opts.show_machine_check || opts.show_mtrr ||
+			   opts.show_msr || opts.show_apic));
 
 	if (!opts.nr_cpu_list)
 		clear_uniform_core_types(cpus, n);

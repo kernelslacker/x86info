@@ -93,6 +93,16 @@ test "$(grep -c '^MTRR registers:' "$tmp/out")" -eq 2
 grep -q 'default type:0x06 (write-back)' "$tmp/out"
 grep -q 'default type:0x00 (uncacheable)' "$tmp/out"
 
+# The same applies to the registers that -m dumps.
+{
+	printf 'root\n'
+	sed -e '/^CPU #0:/a MSR 0x198: 0x1111' \
+	    -e '/^CPU #1:/a MSR 0x198: 0x2222' "$fixture"
+} > "$tmp/pair.dump"
+run -m
+grep -qx '  MSR_IA32_PERF_STATUS: 0x1111' "$tmp/out"
+grep -qx '  MSR_IA32_PERF_STATUS: 0x2222' "$tmp/out"
+
 # A large replay rate must not wrap into the tolerance for a known SKU.
 sed -e '/^CPU #0:/a MHz: 42952603' \
     -e 's/eax = 000006f5/eax = 000006f7/' "$fixture" > "$tmp/pair.dump"
