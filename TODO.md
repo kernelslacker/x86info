@@ -5,11 +5,6 @@ use the existing fixtures unless an item specifies a synthetic input.
 
 ## 🔴 Correctness
 
-- A25. `x86info.c:340` — --mtrr alone reads registers only on group
-  leaders. A second CPU with a different default memory type or variable
-  range silently disappears from the diagnostic. Handle MTRRs per CPU,
-  as for machine-check banks. Test differing per-CPU MSR 0x2ff values
-  with matching signatures and microcode. (Sonnet)
 - A26. `vendor.c:17` — Any vendor ID starting with Genu falls through to
   Intel unless its middle word matches Transmeta. Other vendors match
   just four bytes. This selects vendor-specific decoders for unknown

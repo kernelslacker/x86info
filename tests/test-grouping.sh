@@ -80,3 +80,15 @@ run
 grep -qx 'Found 2 CPUs of 2 kinds\.' "$tmp/out"
 grep -q 'QX6800$' "$tmp/out"
 grep -q 'QX6700$' "$tmp/out"
+
+# Even otherwise identical CPUs may have different MTRR settings.
+{
+	printf 'root\nMSR 0xfe: 0x0\n'
+	sed -e '/^CPU #0:/a MSR 0x2ff: 0x806' \
+	    -e '/^CPU #2:/a MSR 0x2ff: 0x800' \
+	    "$dir/dumps/amd/zen5-identical-pair.dump"
+} > "$tmp/pair.dump"
+run --mtrr
+test "$(grep -c '^MTRR registers:' "$tmp/out")" -eq 2
+grep -q 'default type:0x06 (write-back)' "$tmp/out"
+grep -q 'default type:0x00 (uncacheable)' "$tmp/out"

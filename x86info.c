@@ -343,7 +343,8 @@ static int display_cpus(struct cpudata *cpus, unsigned int n, bool partial)
 	int display_one_cpu;
 	int nrSMPCPUs;
 	int status = 0;
-	bool per_cpu = opts.all_cpus || (n > 1 && opts.show_machine_check);
+	bool per_cpu = opts.all_cpus ||
+		(n > 1 && (opts.show_machine_check || opts.show_mtrr));
 
 	if (!opts.nr_cpu_list)
 		clear_uniform_core_types(cpus, n);
