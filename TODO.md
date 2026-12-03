@@ -15,10 +15,4 @@ use the existing fixtures unless an item specifies a synthetic input.
 
 ## 🟡 Tests & docs
 
-- F7. `lsmsr/Makefile:25` — Changing CC or SYSROOT between builds can
-  leave lsmsr linked from the previous toolchain's objects. The top-level
-  binary tracks these changes via a build-flags stamp. Track effective
-  compile and link flags in the submake too, and verify consecutive
-  builds with different compilers without cleaning. (Sonnet)
-
 ## 🟢 Minor

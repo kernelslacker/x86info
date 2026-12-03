@@ -6,3 +6,4 @@ tags
 tests/build
 *.d
 tests/build-asan
+/lsmsr/obj/build-flags
