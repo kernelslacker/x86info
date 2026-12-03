@@ -4,39 +4,33 @@
  *  Vendor identification from the CPUID leaf 0 vendor string.
  */
 
+#include <string.h>
 #include <x86info.h>
 
-/* The first four characters of a vendor string, as EBX holds them. */
-#define VENDOR_WORD(a, b, c, d) \
-	((unsigned int)(a) | (unsigned int)(b) << 8 | \
-	 (unsigned int)(c) << 16 | (unsigned int)(d) << 24)
-
-/* Map the CPUID leaf 0 vendor string registers to a vendor. */
-enum vendor vendor_from_cpuid(unsigned int ebx, unsigned int edx)
+enum vendor vendor_from_cpuid(unsigned int ebx, unsigned int edx, unsigned int ecx)
 {
-	switch (ebx) {
-	case VENDOR_WORD('G', 'e', 'n', 'u'):
-		/* "GenuineTMx86" shares "Genu" with "GenuineIntel"; EDX is "ineT" */
-		if (edx == VENDOR_WORD('i', 'n', 'e', 'T'))
-			return VENDOR_TRANSMETA;
-		return VENDOR_INTEL;
-	case VENDOR_WORD('T', 'r', 'a', 'n'):	/* "TransmetaCPU" */
-		return VENDOR_TRANSMETA;
-	case VENDOR_WORD('H', 'y', 'g', 'o'):	/* "HygonGenuine" */
-	case VENDOR_WORD('A', 'u', 't', 'h'):	/* "AuthenticAMD" */
-		return VENDOR_AMD;
-	case VENDOR_WORD('C', 'y', 'r', 'i'):	/* "CyrixInstead" */
-		return VENDOR_CYRIX;
-	case VENDOR_WORD('C', 'e', 'n', 't'):	/* "CentaurHauls" */
-	case VENDOR_WORD(' ', ' ', 'S', 'h'):	/* "  Shanghai  " (Zhaoxin) */
-		return VENDOR_CENTAUR;
-	case VENDOR_WORD('G', 'e', 'o', 'd'):	/* "Geode by NSC" */
-		return VENDOR_NATSEMI;
-	case VENDOR_WORD('R', 'i', 's', 'e'):	/* "RiseRiseRise" */
-		return VENDOR_RISE;
-	case VENDOR_WORD('S', 'i', 'S', ' '):	/* "SiS SiS SiS " */
-		return VENDOR_SIS;
-	default:
-		return VENDOR_UNKNOWN;
-	}
+	static const struct {
+		char id[12];
+		enum vendor vendor;
+	} vendors[] = {
+		{ "GenuineIntel", VENDOR_INTEL },
+		{ "GenuineTMx86", VENDOR_TRANSMETA },
+		{ "TransmetaCPU", VENDOR_TRANSMETA },
+		{ "AuthenticAMD", VENDOR_AMD },
+		{ "HygonGenuine", VENDOR_AMD },
+		{ "CyrixInstead", VENDOR_CYRIX },
+		{ "CentaurHauls", VENDOR_CENTAUR },
+		{ "  Shanghai  ", VENDOR_CENTAUR },
+		{ "Geode by NSC", VENDOR_NATSEMI },
+		{ "RiseRiseRise", VENDOR_RISE },
+		{ "SiS SiS SiS ", VENDOR_SIS },
+	};
+	const unsigned int id[] = { ebx, edx, ecx };
+	unsigned int i;
+
+	for (i = 0; i < ARRAY_SIZE(vendors); i++)
+		if (!memcmp(vendors[i].id, id, sizeof(id)))
+			return vendors[i].vendor;
+
+	return VENDOR_UNKNOWN;
 }

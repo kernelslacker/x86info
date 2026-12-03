@@ -74,7 +74,7 @@ int get_cpu_info_basics(struct cpudata *cpu)
 	memcpy(cpu->vendor_id + 8, &vendor_ecx, 4);
 	cpu->vendor_id[12] = '\0';
 	sanitize_vendor_id(cpu->vendor_id);
-	cpu->vendor = vendor_from_cpuid(vendor, vendor_edx);
+	cpu->vendor = vendor_from_cpuid(vendor, vendor_edx, vendor_ecx);
 	if (cpu->vendor == VENDOR_UNKNOWN && !unknown_vendor_reported) {
 		fprintf(opts.json || opts.capture ? stderr : stdout, "Unknown vendor (%s)\n",
 		       cpu->vendor_id);

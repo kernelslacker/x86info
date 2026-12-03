@@ -240,7 +240,7 @@ void binary32(uint32_t value);
 void binary64(uint64_t value);
 void dumpmsr(unsigned int cpunum, unsigned int msr, int size, bool labelled);
 void dump_mc_banks(unsigned int cpunum, unsigned int banks, bool smca);
-enum vendor vendor_from_cpuid(unsigned int ebx, unsigned int edx);
+enum vendor vendor_from_cpuid(unsigned int ebx, unsigned int edx, unsigned int ecx);
 unsigned int sane_max_leaf(unsigned int max, unsigned int base);
 struct cpu_signature {
 	unsigned int stepping, model, family, efamily, emodel;

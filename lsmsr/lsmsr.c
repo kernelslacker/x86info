@@ -184,10 +184,10 @@ get_name(vendor, enum vendor, vendor_names);
 
 static void set_vendor(void)
 {
-	unsigned int b, d;
-	cpuid(g.cpu, 0, NULL, &b, NULL, &d);
+	unsigned int b, c, d;
+	cpuid(g.cpu, 0, NULL, &b, &c, &d);
 
-	g.vendor = vendor_from_cpuid(b, d);
+	g.vendor = vendor_from_cpuid(b, d, c);
 }
 
 static void set_family_model(void)

@@ -5,11 +5,6 @@ use the existing fixtures unless an item specifies a synthetic input.
 
 ## 🔴 Correctness
 
-- A26. `vendor.c:17` — Any vendor ID starting with Genu falls through to
-  Intel unless its middle word matches Transmeta. Other vendors match
-  just four bytes. This selects vendor-specific decoders for unknown
-  virtual CPUs. Match all 12 bytes and retain the supported aliases in
-  both x86info and lsmsr. (Sonnet)
 - A27. `lsmsr/lsmsr.c:188` — CPUID failures are ignored during table
   selection. Querying an unavailable CPU reports an unsupported vendor
   with family and model zero. A leaf 1 failure after successful vendor
