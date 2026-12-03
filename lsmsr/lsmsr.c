@@ -182,32 +182,40 @@ static const struct vendor_string {
 };
 get_name(vendor, enum vendor, vendor_names);
 
-static void set_vendor(void)
-{
-	unsigned int b, c, d;
-	cpuid(g.cpu, 0, NULL, &b, &c, &d);
-
-	g.vendor = vendor_from_cpuid(b, d, c);
-}
-
-static void set_family_model(void)
+static int identify_cpu(void)
 {
 	struct cpu_signature sig;
-	unsigned int a;
+	unsigned int a, b, c, d;
+	unsigned int leaf = 0;
+	int status;
 
-	cpuid(g.cpu, 1, &a, NULL, NULL, NULL);
+	status = cpuid(g.cpu, leaf, NULL, &b, &c, &d);
+	if (status == 0) {
+		g.vendor = vendor_from_cpuid(b, d, c);
+		leaf = 1;
+		status = cpuid(g.cpu, leaf, &a, NULL, NULL, NULL);
+	}
+	if (status) {
+		fprintf(stderr, "CPU #%d: CPUID leaf 0x%x: %s: %s\n", g.cpu, leaf,
+			status == CPUID_AFFINITY_ERROR ? "cannot set CPU affinity" :
+						       "device read failed",
+			strerror(errno));
+		return 1;
+	}
+
 	decode_cpu_signature(a, g.vendor == VENDOR_AMD, &sig);
 	if (!g.family)
 		g.family = sig.family + sig.efamily;
 	g.model = sig.model | sig.emodel << 4;
+	return 0;
 }
 
 static int set_msr_table(void)
 {
 	int supported = 0;
 
-	set_vendor();
-	set_family_model();
+	if (identify_cpu())
+		return 1;
 
 	if (g.vendor == VENDOR_AMD) {
 		supported = 1;

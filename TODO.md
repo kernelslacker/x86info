@@ -5,11 +5,6 @@ use the existing fixtures unless an item specifies a synthetic input.
 
 ## 🔴 Correctness
 
-- A27. `lsmsr/lsmsr.c:188` — CPUID failures are ignored during table
-  selection. Querying an unavailable CPU reports an unsupported vendor
-  with family and model zero. A leaf 1 failure after successful vendor
-  detection can select the generic table. Propagate the read status and
-  report which CPU and leaf failed. (Haiku)
 - A28. `MHz.c:473` — The percentage tolerance multiplies an unsigned
   difference by 100 before comparing. A difference of 42,949,673 MHz
   wraps the product to 4, accepting an unrelated SKU for a replay rate
