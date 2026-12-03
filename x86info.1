@@ -34,6 +34,7 @@ Report every CPU separately, even when they are identical.
 .TP
 .B \-\-apic
 Dump the local APIC registers.
+With more than one CPU, each is reported separately.
 .I (root)
 .TP
 .B \-\-bios
@@ -156,10 +157,12 @@ Dump the MP table showing the CPUs the BIOS knows about.
 .TP
 .BR \-m ", " \-\-msr
 Dump model specific registers.  Only supported on some processors.
+With more than one CPU, each is reported separately.
 .I (root)
 .TP
 .B \-\-mtrr
 Dump the memory type range registers.
+With more than one CPU, each is reported separately.
 .I (root)
 .TP
 .B \-\-pm
@@ -170,6 +173,7 @@ Show raw CPUID register values, including the advertised hypervisor range.
 .TP
 .B \-\-show\-machine\-check
 Show machine check exception information.
+With more than one CPU, each is reported separately.
 .I (root)
 .TP
 .BR \-v ", " \-\-verbose
