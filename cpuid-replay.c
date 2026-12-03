@@ -217,7 +217,7 @@ static void replay_load(void)
 	char line[256];
 	int current = ALL_CPUS;
 	unsigned int lineno = 0;
-	size_t msr_capacity = 0;
+	size_t entry_capacity = 0, msr_capacity = 0;
 	FILE *f;
 
 	if (loaded)
@@ -301,7 +301,10 @@ static void replay_load(void)
 			exit(EXIT_FAILURE);
 		}
 
-		entries = xrealloc(entries, nr_entries + 1, sizeof(*entries));
+		if (nr_entries == entry_capacity) {
+			entry_capacity = entry_capacity ? entry_capacity * 2 : 128;
+			entries = xrealloc(entries, entry_capacity, sizeof(*entries));
+		}
 		e.seq = nr_entries;
 		entries[nr_entries++] = e;
 	}

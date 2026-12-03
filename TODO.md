@@ -9,11 +9,6 @@ use the existing fixtures unless an item specifies a synthetic input.
 
 ## 🟡 Performance
 
-- C3. `cpuid-replay.c:304` — Loading a capture calls realloc once per
-  CPUID record. Large multi-CPU dumps incur an allocator call for every
-  leaf and can repeatedly copy the growing table. Grow capacity
-  geometrically as the adjacent MSR loader does. (Haiku)
-
 ## 🟡 Maintainability
 
 ## 🟡 Clean-ups / Style
