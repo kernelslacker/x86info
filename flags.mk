@@ -1,4 +1,16 @@
-# Compiler flags shared by x86info and lsmsr.
+# Compiler flags and build helpers shared by x86info and lsmsr.
+# Only definitions here: a rule would become the default goal.
+
+quote = '$(subst ','"'"',$(1))'
+
+# $(call record_flags,<variable names>): write their values to the target,
+# keeping its timestamp when they are unchanged.
+define record_flags
+@mkdir -p $(@D)
+@tmp=$@.$$$$; trap 'rm -f "$$tmp"' EXIT; \
+	printf '%s\n' $(foreach v,$(1),$(call quote,$($(v)))) > "$$tmp" && \
+	{ cmp -s "$$tmp" $@ || mv -f "$$tmp" $@; }
+endef
 
 COMMON_CFLAGS = -Wall -W -g -O2 -D_FORTIFY_SOURCE=2 -D_FILE_OFFSET_BITS=64 -pthread
 ifneq ($(SYSROOT),)

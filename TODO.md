@@ -11,11 +11,6 @@ make check and make check-asan pass.
 
 ## 🟡 Maintainability
 
-- D1. `lsmsr/Makefile:13` — `quote`, `FORCE` and the build-flags stamp recipe
-  are copies of those in `Makefile:21`. Put `quote` and a `define` for the
-  recipe in `flags.mk`, and pass the list of variables to record. Do not add a
-  rule to `flags.mk`, because it is included before `all`. (sonnet)
-
 ## 🟡 Clean-ups / Style
 
 ## 🟡 Tests & docs

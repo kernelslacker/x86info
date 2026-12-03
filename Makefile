@@ -19,7 +19,6 @@ endif
 
 DEPDIR = .deps
 BUILD_FLAGS = $(DEPDIR)/build-flags
-quote = '$(subst ','"'"',$(1))'
 
 SHELL = /bin/sh
 
@@ -32,14 +31,8 @@ all: x86info lsmsr
 .PHONY: FORCE
 FORCE:
 
-# Preserve the stamp's timestamp when the effective build options match.
 $(BUILD_FLAGS): FORCE
-	@mkdir -p $(@D)
-	@tmp=$@.$$$$; trap 'rm -f "$$tmp"' EXIT; \
-		printf '%s\n' $(call quote,$(CC)) $(call quote,$(CFLAGS)) \
-		    $(call quote,$(SAN_FLAGS)) $(call quote,$(LDFLAGS)) \
-		    $(call quote,$(LIBPCI)) > "$$tmp" && \
-		{ cmp -s "$$tmp" $@ || mv -f "$$tmp" $@; }
+	$(call record_flags,CC CFLAGS SAN_FLAGS LDFLAGS LIBPCI)
 
 .PHONY: lsmsr check check-asan check-qemu record clean tarball sparse cscope scan tags coverity
 

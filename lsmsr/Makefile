@@ -11,18 +11,12 @@ LDFLAGS = -Wl,-z,relro,-z,now
 all: lsmsr
 
 BUILD_FLAGS = obj/build-flags
-quote = '$(subst ','"'"',$(1))'
 
 .PHONY: FORCE
 FORCE:
 
-# Keep the stamp's timestamp when the effective build options match.
 $(BUILD_FLAGS): FORCE
-	@mkdir -p $(@D)
-	@tmp=$@.$$$$; trap 'rm -f "$$tmp"' EXIT; \
-		printf '%s\n' $(call quote,$(CC)) $(call quote,$(CFLAGS)) \
-		    $(call quote,$(LDFLAGS)) > "$$tmp" && \
-		{ cmp -s "$$tmp" $@ || mv -f "$$tmp" $@; }
+	$(call record_flags,CC CFLAGS LDFLAGS)
 
 LSMSR_TMP_HEADERS=AMD_k8.h \
 	AMD_fam10h.h \
