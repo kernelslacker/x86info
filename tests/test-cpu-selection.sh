@@ -82,3 +82,14 @@ eax in: 0x8000001e, eax = 00000001 ebx = 00000100 ecx = 00000000 edx = 00000000
 DUMP
 X86INFO_CPUID_DUMP=$tmp/fam15.dump "$bin" > "$tmp/out"
 grep -qx 'This system has 1 socket, 2 cores, 2 threads' "$tmp/out"
+
+# The P-core's two SMT threads share one identity. The E-core must keep
+# its own identity even though it uses a different number of SMT bits.
+fixture=$dir/dumps/intel/intel-hybrid-pair.dump
+{
+	sed -n '/^CPU #1:/q; /0x0000001f/s/edx = 00000000/edx = 00000004/; p' "$fixture"
+	sed -n '/^CPU #1:/,$ { /0x0000001f/s/edx = 00000010/edx = 00000002/; p; }' "$fixture"
+	sed -n '/^CPU #1:/q; s/^CPU #0:/CPU #2:/; /0x0000001f/s/edx = 00000000/edx = 00000005/; p' "$fixture"
+} > "$tmp/hybrid.dump"
+run --json
+grep -q '"cores": 2,' "$tmp/out"
