@@ -82,9 +82,10 @@ tests/build/test-opts tests/build-asan/test-opts: commandline.c
 
 # Build x86info against the CPUID replay backend and diff its output with
 # the goldens in tests/dumps.
-check: $(CHECK_BIN) $(UNIT_TESTS:%=tests/build/test-%)
+check: $(CHECK_BIN) $(UNIT_TESTS:%=tests/build/test-%) lsmsr
 	@for t in $(UNIT_TESTS); do tests/build/test-$$t > /dev/null || exit 1; done
 	@sh tests/test-runner.sh
+	@sh tests/test-lsmsr-cpuid.sh lsmsr/lsmsr
 	@sh tests/test-grouping.sh $(CHECK_BIN)
 	@sh tests/test-hypervisor.sh $(CHECK_BIN)
 	@sh tests/test-cpu-selection.sh $(CHECK_BIN)
