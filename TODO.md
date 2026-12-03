@@ -5,11 +5,6 @@ use the existing fixtures unless an item specifies a synthetic input.
 
 ## 🔴 Correctness
 
-- A23. `x86info.c:162` — Grouping ignores the decoded CPU name. With
-  signature 0x6f7 and recorded rates of 2930 and 2660 MHz, the per-CPU
-  report identifies a QX6800 and a QX6700. The default report calls
-  them identical and shows only the QX6800. Compare the names already
-  computed during identification. (Haiku)
 - A24. `x86info.c:149` — Cache geometry is absent from the grouping
   comparison for --cache. The mixed-L2/L3 case in test-grouping.sh says
   both CPUs are identical and prints CPU 0's cache hierarchy for both.

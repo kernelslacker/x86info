@@ -162,6 +162,7 @@ static int same_cpu(const struct cpudata *a, const struct cpudata *b)
 	       a->efamily == b->efamily && a->family == b->family &&
 	       model(a) == model(b) && a->stepping == b->stepping &&
 	       a->core_type == b->core_type &&
+	       !strcmp(a->name, b->name) &&
 	       !strcmp(a->brand_string, b->brand_string) &&
 	       !strcmp(a->hypervisor_vendor, b->hypervisor_vendor) &&
 	       (!opts.show_cpuid || (a->hypervisor_max_leaf == b->hypervisor_max_leaf &&

@@ -65,3 +65,15 @@ sed '/^Microcode:/d' "$dir/dumps/amd/amd-replay-msr-scopes.dump" > "$tmp/pair.du
 run --show-machine-check
 test "$(grep -c '^MC0CTL:' "$tmp/out")" -eq 2
 grep -qx 'CPU #4:' "$tmp/out"
+
+# Identical signatures can resolve to different frequency-keyed SKUs.
+fixture=$dir/dumps/intel/intel-conroe-xe-e6800.dump
+{
+	sed -e '/^CPU #0:/a MHz: 2930' -e 's/eax = 000006f5/eax = 000006f7/' "$fixture"
+	sed -e 's/^CPU #0:/CPU #1:/' -e '/^CPU #1:/a MHz: 2660' \
+	    -e 's/eax = 000006f5/eax = 000006f7/' "$fixture"
+} > "$tmp/pair.dump"
+run
+grep -qx 'Found 2 CPUs of 2 kinds\.' "$tmp/out"
+grep -q 'QX6800$' "$tmp/out"
+grep -q 'QX6700$' "$tmp/out"
