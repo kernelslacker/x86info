@@ -728,6 +728,8 @@ static void decode_feature_flags(const struct cpudata *cpu, FILE *out,
 			flag_decode(out, collector, cpu->flags_ecx, "1:ecx", cap_generic_ecx_flags);
 			if (out)
 				fprintf(out, "\n");
+			if (cpu->maxei < 0x80000001 && cpu->maxei2 < 0xc0000001)
+				break;
 			if (out)
 				fprintf(out, "Extended feature flags:\n");
 			if (cpu->maxei >= 0x80000001)

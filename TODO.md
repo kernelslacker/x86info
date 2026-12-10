@@ -14,10 +14,6 @@
 
 ## 🟢 Minor
 
-- G1. `features.c:209` prints the "Extended feature flags:" header for
-  Centaur even when the CPU has neither 0x80000001 nor 0xC0000001. Print
-  it only when one of the two leaves is decoded. Model: haiku.
-
 - G2. `vendors/intel/misc-enable.c:226` `decode_misc_enable_brief()`
   prints `[Enabled: ...]`, but several of the labels it lists (`noBTS`,
   `noPEBS`, `XD-disable`, `Limit-CPUID`) mean "disabled" or
