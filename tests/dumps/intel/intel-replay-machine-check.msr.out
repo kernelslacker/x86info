@@ -2,8 +2,6 @@ Extended Family: 0 Extended Model: 1 Family: 6 Model: 26 Stepping: 3
 Type: 0 (Original OEM)
 CPU Model (x86info's best guess): Core i7 (Nehalem)
 
-Performance msrs:
-
 Machine check MSRs:
 Number of reporting banks : 2
 Bank: 0 (0x400)

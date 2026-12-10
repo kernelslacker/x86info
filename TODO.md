@@ -14,11 +14,6 @@
 
 ## 🟢 Minor
 
-- G3. `vendors/intel/info.c:278` runs `dump_performance_msrs()` for every
-  Intel family. Pre-P6 parts do not have those MSRs, so the output is an
-  empty "Performance msrs:" header. Print the header only if at least
-  one MSR was read. Model: haiku.
-
 - G4. `vendors/cyrix/identify.c:369` calls `cpuid(cpu, 2, ...)` in its
   leaf 2 loop instead of `cpuid_leaf2()`. Replay therefore cannot supply
   the later iterations, as it does for Intel. Use `cpuid_leaf2(cpu, i,
