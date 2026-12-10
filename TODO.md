@@ -10,9 +10,6 @@
 
 ## 🟡 Clean-ups / Style
 
-- E4. `include/x86info.h:152` the `get_name` macro body mixes spaces and
-  tabs; use tabs as in the rest of the tree. Model: haiku.
-
 ## 🟡 Tests & docs
 
 - F1. `CLAUDE.md` "Golden tests" names the `.out`, `.v.out` and `.msr.out`

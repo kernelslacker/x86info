@@ -153,10 +153,10 @@ void cpu_name_append(struct cpudata *cpu, const char *str);
 static const char *get_##title##_name(type id) \
 { \
 	size_t i; \
-        for (i = 0; i < ARRAY_SIZE(table); i++) \
-                if (id == table[i].id) \
-                        return table[i].name;   \
-        return NULL; \
+	for (i = 0; i < ARRAY_SIZE(table); i++) \
+		if (id == table[i].id) \
+			return table[i].name; \
+	return NULL; \
 }
 
 void identify_misc(struct cpudata *cpu);
