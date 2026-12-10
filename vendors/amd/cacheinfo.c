@@ -79,6 +79,23 @@ void print_legacy_cache(FILE *out, const char *label, unsigned int size_kb,
 	       lines_per_tag, line_size);
 }
 
+void legacy_l2_fields(const struct cpudata *cpu, unsigned int ecx,
+		      unsigned int *kb, unsigned int *assoc)
+{
+	/* VIA C3 models 7 and 8 moved both fields. */
+	bool c3 = cpu->vendor == VENDOR_CENTAUR && cpu->family == 6 &&
+		  (cpu->model == 7 || cpu->model == 8);
+
+	*kb = ecx >> (c3 ? 24 : 16);
+	*assoc = (ecx >> (c3 ? 16 : 12)) & 0xf;
+}
+
+static void legacy_l3_fields(unsigned int edx, unsigned int *kb, unsigned int *assoc)
+{
+	*kb = (edx >> 18) * 512;
+	*assoc = (edx >> 12) & 0xf;
+}
+
 /* AMD and Centaur share the legacy extended cache formats. */
 unsigned int enum_legacy_extended_caches(const struct cpudata *cpu, struct cache_info *c,
 				unsigned int max)
@@ -96,17 +113,14 @@ unsigned int enum_legacy_extended_caches(const struct cpudata *cpu, struct cache
 	}
 	if (cpu->maxei >= 0x80000006 &&
 	    !cpuid(cpu->number, 0x80000006, NULL, NULL, &ecx, &edx)) {
-		bool c3 = cpu->vendor == VENDOR_CENTAUR && cpu->family == 6 &&
-			  (cpu->model == 7 || cpu->model == 8);
-		unsigned int assoc = (ecx >> (c3 ? 16 : 12)) & 0xf;
+		unsigned int kb, assoc;
 
-		caches[2] = (struct cache_info){ .level = 2, .type = 3,
-			.kb = ecx >> (c3 ? 24 : 16),
+		legacy_l2_fields(cpu, ecx, &kb, &assoc);
+		caches[2] = (struct cache_info){ .level = 2, .type = 3, .kb = kb,
 			.ways = assoc == 1 ? 1 : l2assoc_ways[assoc], .line = ecx & 0xff };
 		if (cpu->vendor == VENDOR_AMD && family(cpu) >= 0x10) {
-			assoc = (edx >> 12) & 0xf;
-			caches[3] = (struct cache_info){ .level = 3, .type = 3,
-				.kb = (edx >> 18) * 512,
+			legacy_l3_fields(edx, &kb, &assoc);
+			caches[3] = (struct cache_info){ .level = 3, .type = 3, .kb = kb,
 				.ways = assoc == 1 ? 1 : l2assoc_ways[assoc], .line = edx & 0xff };
 		}
 	}
@@ -184,6 +198,8 @@ void decode_amd_cacheinfo(FILE *out, struct cpudata *cpu)
 	}
 
 	if (cpu->maxei >= 0x80000006) {
+		unsigned int kb, assoc;
+
 		/* K6-III (and later) on-chip L2 cache size */
 		cpuid(cpu->number, 0x80000006, &eax, &ebx, &ecx, &edx);
 
@@ -205,14 +221,15 @@ void decode_amd_cacheinfo(FILE *out, struct cpudata *cpu)
 		print_legacy_tlb(out, "L2 Instruction TLB (4K):", true,
 			  (ebx >> 12) & 0xf, (ebx & 0xfff) << shift);
 
-		print_legacy_cache(out, "L2 cache", ecx >> 16, true,
-			    (ecx >> 12) & 0x0f, (ecx >> 8) & 0x0f, ecx & 0xff);
+		legacy_l2_fields(cpu, ecx, &kb, &assoc);
+		print_legacy_cache(out, "L2 cache", kb, true, assoc,
+			    (ecx >> 8) & 0x0f, ecx & 0xff);
 		if (family(cpu) >= 0x10) {
-			if (!(edx >> 18))
+			legacy_l3_fields(edx, &kb, &assoc);
+			if (!kb)
 				fprintf(out, "L3 (shared) cache:\n\tnone/disabled\n");
 			else
-				print_legacy_cache(out, "L3 (shared) cache", (edx >> 18) * 512,
-					    true, (edx >> 12) & 0x0f,
+				print_legacy_cache(out, "L3 (shared) cache", kb, true, assoc,
 					    (edx >> 8) & 0x0f, edx & 0xff);
 		}
 	}

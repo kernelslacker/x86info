@@ -8,17 +8,6 @@
 
 ## 🟡 Maintainability
 
-- D1. The legacy CPUID 0x80000005/6 decoding exists three times:
-  `vendors/amd/cacheinfo.c:83` (`enum_legacy_extended_caches`, for JSON),
-  `vendors/amd/cacheinfo.c:143` (`decode_amd_cacheinfo`) and
-  `vendors/centaur/identify.c:111` (`show_centaur_cache`). The VIA C3 L2
-  field quirk is coded twice (`cacheinfo.c:99`, `identify.c:135`), so a
-  fix to one can miss the other. Model: sonnet.
-  1. Add a `legacy_l2_fields(cpu, ecx, &kb, &assoc)` helper in
-     `cacheinfo.c` that applies the C3 shifts, and a matching L3 helper
-     for `(edx >> 18) * 512`.
-  2. Use the helpers in all three callers; goldens must not change.
-
 - D2. `x86info.c:454` calls `estimate_MHz_cpus(cpus, n, NULL)`. This is
   safe only because `--capture` also sets `opts.all_cpus`, which keeps
   `MHz.c:412` from reading `leader[i]`. Make `leader == NULL` mean

@@ -128,17 +128,12 @@ void show_centaur_cache(FILE *out, struct cpudata *cpu)
 		print_legacy_cache(out, "L1 Data cache", ecx >> 24, false,
 				   (ecx >> 16) & 0xff, (ecx >> 8) & 0xff, ecx & 0xff);
 		if (cpu->maxei >= 0x80000006) {
-			unsigned int l2;
-			unsigned int size_shift = 16, assoc_shift = 12;
+			unsigned int l2, kb, assoc;
 
 			cpuid(cpu->number, 0x80000006, NULL, NULL, &l2, NULL);
-			if (cpu->family == 6 && (cpu->model == 7 || cpu->model == 8)) {
-				/* C3 reports the size and associativity in different bits. */
-				size_shift = 24;
-				assoc_shift = 16;
-			}
-			print_legacy_cache(out, "L2 (on CPU) cache", l2 >> size_shift, true,
-					   (l2 >> assoc_shift) & 0xf, (l2 >> 8) & 0xf, l2 & 0xff);
+			legacy_l2_fields(cpu, l2, &kb, &assoc);
+			print_legacy_cache(out, "L2 (on CPU) cache", kb, true, assoc,
+					   (l2 >> 8) & 0xf, l2 & 0xff);
 		}
 	}
 

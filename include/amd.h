@@ -23,6 +23,8 @@ void display_amd_cpuid_extras(const struct cpudata *cpu, FILE *out);
 void display_amd_package(struct cpudata *cpu);
 void decode_amd_cacheinfo(FILE *out, struct cpudata *cpu);
 
+void legacy_l2_fields(const struct cpudata *cpu, unsigned int ecx,
+		      unsigned int *kb, unsigned int *assoc);
 void print_legacy_tlb(FILE *out, const char *label, bool encoded_assoc,
 		      unsigned int assoc, unsigned int entries);
 void print_legacy_cache(FILE *out, const char *label, unsigned int size_kb,
