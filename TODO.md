@@ -14,11 +14,6 @@
 
 ## 🟢 Minor
 
-- G4. `vendors/cyrix/identify.c:369` calls `cpuid(cpu, 2, ...)` in its
-  leaf 2 loop instead of `cpuid_leaf2()`. Replay therefore cannot supply
-  the later iterations, as it does for Intel. Use `cpuid_leaf2(cpu, i,
-  regs)`. Model: haiku.
-
 - G5. `MHz.c:464` `ensure_MHz()` rounds with `(unsigned int)(x + 0.5)`;
   use `round_MHz()` as `measure_MHz()` does, which also handles values
   out of range. Model: haiku.

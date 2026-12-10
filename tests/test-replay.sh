@@ -98,6 +98,17 @@ test ! -s "$tmp/out"
 X86INFO_CPUID_DUMP=$fixture "$bin" --json --all --msr > "$tmp/out" 2> "$tmp/err"
 X86INFO_CPUID_DUMP=$fixture "$bin" --json > "$tmp/json"
 cmp "$tmp/out" "$tmp/json"
+
+# Cyrix leaf 2 cache descriptors can span more than one CPUID response.
+cat > "$tmp/cyrix.dump" <<'EOF'
+eax in: 0x00000000, eax = 00000002 ebx = 69727943 ecx = 64616574 edx = 736e4978
+eax in: 0x00000001, eax = 00000620 ebx = 00000000 ecx = 00000000 edx = 00000000
+eax in: 0x00000002, eax = 00007002 ebx = 00000000 ecx = 00000000 edx = 00000000
+eax in: 0x00000002, ecx in: 0x1, eax = 00008002 ebx = 00000000 ecx = 00000000 edx = 00000000
+EOF
+X86INFO_CPUID_DUMP=$tmp/cyrix.dump "$bin" --cache > "$tmp/cyrix.out"
+test "$(grep -Fxc 'TLB: 32 entries 4-way associative 4KB pages' "$tmp/cyrix.out")" -eq 1
+test "$(grep -Fxc 'L1 Cache: 16KB 4-way associative 16 bytes/line' "$tmp/cyrix.out")" -eq 1
 test ! -s "$tmp/err"
 
 if X86INFO_CPUID_DUMP=$fixture "$bin" --json unexpected > "$tmp/out" 2> "$tmp/err"; then

@@ -67,12 +67,17 @@ void show_cyrix_cache(FILE *out, struct cpudata *cpu)
 	unsigned int eax, ebx, ecx, edx;
 
 	if (cpu->cpuid_level >= 2) {
+		unsigned int regs[4];
+
 		fprintf(out, "TLB & L1 Cache info\n");
-		/* TLB and L1 Cache info */
-		ntlb = 255;
+		ntlb = 1;
 		for (i = 0; i < ntlb; i++) {
-			cpuid (cpu->number, 2, &eax, &ebx, &ecx, &edx);
-			ntlb = eax & 0xff;
+			if (cpuid_leaf2(cpu->number, i, regs))
+				break;
+			eax = regs[0];
+			edx = regs[3];
+			if (i == 0)
+				ntlb = eax & 0xff;
 			decode_cyrix_tlb(out, eax >> 8);
 			decode_cyrix_tlb(out, eax >> 16);
 			decode_cyrix_tlb(out, eax >> 24);
