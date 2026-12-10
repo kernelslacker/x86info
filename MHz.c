@@ -461,7 +461,7 @@ void ensure_MHz(struct cpudata *cpu)
 	}
 
 	if (!bind_cpu(cpu->number))
-		cpu->MHz = (unsigned int)(read_tsc_rate(0) + 0.5);
+		cpu->MHz = round_MHz(read_tsc_rate(0));
 }
 
 /* True if a measured MHz is within 1% of a nominal SKU frequency. */
