@@ -167,8 +167,13 @@ struct flag_info {
 };
 
 extern const struct flag_info cpuid_80000007_edx_flags[32];
+struct flag_entry {
+	const char *name;
+	bool owned;
+};
+
 struct flag_list {
-	char **names;
+	struct flag_entry *entries;
 	size_t count;
 };
 struct flag_list collect_feature_flags(const struct cpudata *cpu);

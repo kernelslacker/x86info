@@ -6,17 +6,6 @@
 
 ## 🟡 Performance
 
-- C1. `features.c:12` `flag_list_add()` grows the array by one entry per
-  flag and does a linear duplicate scan, so `--json` costs O(flags²) per
-  CPU (about 200 flags, thousands of CPUs on large hosts).
-  Model: sonnet.
-  1. Grow the array geometrically, as `capture.c` does.
-  2. Store table names as `const char *` and `strdup()` only the
-     synthesized `reg:bit` names (keep a per-entry "owned" flag for
-     `free_flag_list()`).
-  3. Replace the linear scan with a small open-addressing set keyed on
-     the name, keeping the first-seen order the JSON output uses.
-
 ## 🟡 Maintainability
 
 - D1. The legacy CPUID 0x80000005/6 decoding exists three times:

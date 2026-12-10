@@ -9,24 +9,67 @@
 #include <string.h>
 #include <x86info.h>
 
-static void flag_list_add(struct flag_list *list, const char *name)
-{
-	size_t i;
-	char *copy;
+struct flag_collector {
+	struct flag_list list;
+	const char **slots;
+	size_t capacity;
+};
 
-	for (i = 0; i < list->count; i++)
-		if (!strcmp(list->names[i], name))
-			return;
-	list->names = xrealloc(list->names, list->count + 1, sizeof(*list->names));
-	copy = strdup(name);
-	if (!copy) {
-		perror("strdup");
-		exit(EXIT_FAILURE);
-	}
-	list->names[list->count++] = copy;
+/* Find the matching name or the next empty slot. */
+static size_t flag_slot(const char *const *slots, size_t mask, const char *name)
+{
+	const unsigned char *p = (const unsigned char *)name;
+	uint32_t hash = UINT32_C(2166136261);
+	size_t slot;
+
+	for (; *p; p++)
+		hash = (hash ^ *p) * UINT32_C(16777619);
+	slot = hash & mask;
+	while (slots[slot] && strcmp(slots[slot], name))
+		slot = (slot + 1) & mask;
+	return slot;
 }
 
-static void flag_collect(struct flag_list *collector, uint32_t reg, const char *reg_desc,
+static void flag_list_add(struct flag_collector *collector, const char *name,
+			  bool copy_name)
+{
+	struct flag_list *list = &collector->list;
+	size_t slot;
+
+	if (list->count == collector->capacity) {
+		size_t i, slots;
+		const char **table;
+
+		collector->capacity = collector->capacity ? collector->capacity * 2 : 32;
+		slots = collector->capacity * 2;
+		list->entries = xrealloc(list->entries, collector->capacity,
+					 sizeof(*list->entries));
+		table = xrealloc(NULL, slots, sizeof(*table));
+		for (i = 0; i < slots; i++)
+			table[i] = NULL;
+		for (i = 0; i < list->count; i++) {
+			const char *entry = list->entries[i].name;
+
+			table[flag_slot(table, slots - 1, entry)] = entry;
+		}
+		free(collector->slots);
+		collector->slots = table;
+	}
+	slot = flag_slot(collector->slots, collector->capacity * 2 - 1, name);
+	if (collector->slots[slot])
+		return;
+	if (copy_name) {
+		name = strdup(name);
+		if (!name) {
+			perror("strdup");
+			exit(EXIT_FAILURE);
+		}
+	}
+	collector->slots[slot] = name;
+	list->entries[list->count++] = (struct flag_entry){ .name = name, .owned = copy_name };
+}
+
+static void flag_collect(struct flag_collector *collector, uint32_t reg, const char *reg_desc,
 			 const struct flag_info flags[])
 {
 	unsigned int i;
@@ -37,15 +80,15 @@ static void flag_collect(struct flag_list *collector, uint32_t reg, const char *
 		if (!(reg & (UINT32_C(1) << i)))
 			continue;
 		if (flags[i].name) {
-			flag_list_add(collector, flags[i].name);
+			flag_list_add(collector, flags[i].name, false);
 		} else {
 			snprintf(buf, sizeof(buf), "%s:%u", reg_desc, i);
-			flag_list_add(collector, buf);
+			flag_list_add(collector, buf, true);
 		}
 	}
 }
 
-static void flag_decode(FILE *out, struct flag_list *collector, uint32_t reg, const char *reg_desc,
+static void flag_decode(FILE *out, struct flag_collector *collector, uint32_t reg, const char *reg_desc,
 			const struct flag_info flags[])
 {
 	unsigned int i;
@@ -434,7 +477,7 @@ static const struct flag_info cpuid_80000022_eax_flags[32] = {
 };
 
 static void show_extra_flags(const struct cpudata *cpu, FILE *out,
-			    struct flag_list *collector)
+			    struct flag_collector *collector)
 {
 	unsigned int eax = 0, ebx = 0, ecx = 0, edx = 0;
 
@@ -658,7 +701,7 @@ static const struct flag_info transmeta_cap_flags[32] = {
 
 
 static void decode_feature_flags(const struct cpudata *cpu, FILE *out,
-			    struct flag_list *collector)
+			    struct flag_collector *collector)
 {
 	unsigned int eax, ebx, ecx, edx;
 
@@ -756,7 +799,7 @@ static const struct flag_info kvm_hints[32] = {
 };
 
 static void show_kvm_flags(const struct cpudata *cpu, FILE *out,
-			    struct flag_list *collector)
+			    struct flag_collector *collector)
 {
 	const unsigned int leaf = CPUID_HYPERVISOR_BASE + 1;
 	unsigned int eax, edx;
@@ -798,11 +841,12 @@ void display_feature_flags(const struct cpudata *cpu, FILE *out)
 /* Every flag name display_feature_flags() would show, without repeats. */
 struct flag_list collect_feature_flags(const struct cpudata *cpu)
 {
-	struct flag_list list = { NULL, 0 };
+	struct flag_collector collector = { 0 };
 
-	decode_feature_flags(cpu, NULL, &list);
-	show_kvm_flags(cpu, NULL, &list);
-	return list;
+	decode_feature_flags(cpu, NULL, &collector);
+	show_kvm_flags(cpu, NULL, &collector);
+	free(collector.slots);
+	return collector.list;
 }
 
 void free_flag_list(struct flag_list *list)
@@ -810,8 +854,9 @@ void free_flag_list(struct flag_list *list)
 	size_t i;
 
 	for (i = 0; i < list->count; i++)
-		free(list->names[i]);
-	free(list->names);
-	list->names = NULL;
+		if (list->entries[i].owned)
+			free((void *)list->entries[i].name);
+	free(list->entries);
+	list->entries = NULL;
 	list->count = 0;
 }

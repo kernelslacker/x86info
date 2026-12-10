@@ -135,7 +135,7 @@ static void json_cpu(const struct cpudata *cpu)
 	printf(",\n      \"features\": [");
 	for (i = 0; i < flags.count; i++) {
 		printf("%s", i ? ", " : "");
-		json_string(flags.names[i]);
+		json_string(flags.entries[i].name);
 	}
 	printf("],\n");
 	json_caches(cpu);
