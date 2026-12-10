@@ -136,7 +136,6 @@ static void processor_entry(struct mp_scan *mp, const unsigned char *raw)
 
 	if (!mp->silent) {
 		struct cpu_signature sig;
-		int t;
 
 		printf("#\t%2d", (int) entry.apic_id);
 		printf("\t 0x%2x", (unsigned int) entry.apic_version);
@@ -145,8 +144,7 @@ static void processor_entry(struct mp_scan *mp, const unsigned char *raw)
 			(entry.cpu_flags & PROCENTRY_FLAG_BP) ? "BSP" : "AP",
 			(entry.cpu_flags & PROCENTRY_FLAG_EN) ? "usable" : "unusable");
 
-		t = (int) entry.cpu_signature;
-		decode_cpu_signature(t, false, &sig);
+		decode_cpu_signature(entry.cpu_signature, false, &sig);
 
 		printf("\t %u\t %u\t %u", sig.family + sig.efamily,
 		       sig.model | sig.emodel << 4, sig.stepping);
