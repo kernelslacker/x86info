@@ -388,9 +388,9 @@ static void *measure_thread(void *arg)
 }
 
 /*
- * Measure the clocks of every CPU with --all-cpus, otherwise of the first
- * CPU of each group, all at once. The rest take their group leader's
- * figures. leader[i] is the index of the first CPU like cpus[i].
+ * Measure the clocks of all group leaders in parallel. Each other CPU
+ * takes the figures from its group leader, whose index is leader[i].
+ * A NULL leader array measures every CPU.
  */
 void estimate_MHz_cpus(struct cpudata *cpus, unsigned int n,
 		       const unsigned int *leader)
@@ -409,11 +409,11 @@ void estimate_MHz_cpus(struct cpudata *cpus, unsigned int n,
 	pthread_attr_setstacksize(&attr, WORKER_STACK_SIZE);
 
 	for (i = 0; i < n; i++)
-		if (opts.all_cpus || leader[i] == i)
+		if (!leader || leader[i] == i)
 			probe_msr_access(&cpus[i]);
 
 	for (i = 0; i < n; i++) {
-		if (!opts.all_cpus && leader[i] != i)
+		if (leader && leader[i] != i)
 			continue;
 		workers[i].cpu = &cpus[i];
 		if (pthread_create(&workers[i].tid, &attr, measure_thread, &workers[i]) == 0)
@@ -432,7 +432,7 @@ void estimate_MHz_cpus(struct cpudata *cpus, unsigned int n,
 				cpus[i].number, strerror(workers[i].bind_errno));
 	}
 
-	if (!opts.all_cpus) {
+	if (leader) {
 		for (i = 0; i < n; i++) {
 			unsigned int lead = leader[i];
 

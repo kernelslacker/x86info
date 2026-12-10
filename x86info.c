@@ -371,7 +371,7 @@ static int display_cpus(struct cpudata *cpus, unsigned int n, bool partial)
 		nr_groups = find_groups(cpus, n, leader, group_size, report);
 	}
 	if (opts.show_MHz)
-		estimate_MHz_cpus(cpus, n, leader);
+		estimate_MHz_cpus(cpus, n, per_cpu ? NULL : leader);
 	display_one_cpu = nr_groups == 1 && !per_cpu;
 
 	if (opts.show_mptable && is_root())

@@ -8,12 +8,6 @@
 
 ## 🟡 Maintainability
 
-- D2. `x86info.c:454` calls `estimate_MHz_cpus(cpus, n, NULL)`. This is
-  safe only because `--capture` also sets `opts.all_cpus`, which keeps
-  `MHz.c:412` from reading `leader[i]`. Make `leader == NULL` mean
-  "measure every CPU" in `estimate_MHz_cpus()` and test that, not
-  `opts.all_cpus`, for the NULL case. Model: haiku.
-
 ## 🟡 Clean-ups / Style
 
 - E1. Remove the unused `<unistd.h>` and `<sys/types.h>` includes from

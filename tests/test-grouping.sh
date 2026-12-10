@@ -103,6 +103,16 @@ run -m
 grep -qx '  MSR_IA32_PERF_STATUS: 0x1111' "$tmp/out"
 grep -qx '  MSR_IA32_PERF_STATUS: 0x2222' "$tmp/out"
 
+# Per-CPU MSR reports also measure each CPU's clock without --all-cpus.
+{
+	printf 'root\n'
+	sed -e '/^CPU #0:$/a MHz: 2100' -e '/^CPU #2:$/a MHz: 2200' \
+	    "$dir/dumps/amd/zen5-identical-pair.dump"
+} > "$tmp/pair.dump"
+run -m --mhz
+grep -Fxq '2.10GHz TSC frequency.' "$tmp/out"
+grep -Fxq '2.20GHz TSC frequency.' "$tmp/out"
+
 # A large replay rate must not wrap into the tolerance for a known SKU.
 sed -e '/^CPU #0:/a MHz: 42952603' \
     -e 's/eax = 000006f5/eax = 000006f7/' "$fixture" > "$tmp/pair.dump"
