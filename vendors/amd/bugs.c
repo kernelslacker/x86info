@@ -5,8 +5,6 @@
  */
 
 #include <stdio.h>
-#include <unistd.h>
-#include <sys/types.h>
 #include <x86info.h>
 #include "amd.h"
 

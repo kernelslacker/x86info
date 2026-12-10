@@ -10,12 +10,6 @@
 
 ## 🟡 Clean-ups / Style
 
-- E1. Remove the unused `<unistd.h>` and `<sys/types.h>` includes from
-  `vendors/amd/bugs.c`, `vendors/amd/machine_check.c`,
-  `vendors/intel/machine_check.c`, `vendors/intel/msr-p4.c`,
-  `vendors/intel/msr-performance.c` and `vendors/intel/msr-thermal.c`.
-  Build with the full warning set after each removal. Model: haiku.
-
 - E2. `include/machine_check.h` uses an `#ifndef` include guard; every other
   header uses `#pragma once`. Change it to match. Model: haiku.
 
