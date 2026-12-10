@@ -65,7 +65,7 @@ static struct {
 "  -a, --all                  show info for all known MSRs\n"\
 "  -c, --cpu <CPU>            specify CPU for which MSRs are shown (default 0)\n"\
 "  -f, --family <cpu family>  set cpu family to be used\n"\
-"  -l, --list                 list info about MSR(s), its addresses and fields\n"\
+"  -l, --list                 list addresses and fields (all by default)\n"\
 "  -r, --register <name|addr> select register by name or address\n"\
 "  -h, --help                 show help\n"\
 "  -v, --version              show version info\n"\
@@ -344,7 +344,8 @@ int main(int argc, char *argv[])
 		ret = _show_msr(reg);
 	} else if (g.msr_search) {
 		ret = show_matching(g.msr_search);
-	} else if (g.show_all) {
+	} else if (g.show_all || g.list) {
+		g.show_all = 1;
 		for (i = 0; g.msr_table[i].name; i++)
 			ret |= _show_msr(&g.msr_table[i]);
 	}
