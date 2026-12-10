@@ -5,7 +5,7 @@ Processor name string (BIOS programmed): Intel Core i7 9xx (Nehalem Class Core i
 
 Performance msrs:
   MSR_IA32_PERF_STATUS: 0x1c00
-  MSR_IA32_MISC_ENABLE: 0x8 [Enabled: TCC ]
+  MSR_IA32_MISC_ENABLE: 0x8 [Set: TCC ]
 
 Thermal msrs:
   MSR_PM_THERM2_CTL: 0x10000 [Thermal monitor: 2]

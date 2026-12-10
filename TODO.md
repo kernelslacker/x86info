@@ -14,12 +14,6 @@
 
 ## 🟢 Minor
 
-- G2. `vendors/intel/misc-enable.c:226` `decode_misc_enable_brief()`
-  prints `[Enabled: ...]`, but several of the labels it lists (`noBTS`,
-  `noPEBS`, `XD-disable`, `Limit-CPUID`) mean "disabled" or
-  "unavailable". Change the label to `[Set: ...]` and regenerate the
-  goldens. Model: haiku.
-
 - G3. `vendors/intel/info.c:278` runs `dump_performance_msrs()` for every
   Intel family. Pre-P6 parts do not have those MSRs, so the output is an
   empty "Performance msrs:" header. Print the header only if at least

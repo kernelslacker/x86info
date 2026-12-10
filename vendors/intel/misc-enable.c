@@ -52,12 +52,12 @@ void decode_misc_enable(unsigned long long val)
 	}
 }
 
-/* "[Enabled: a b c ]" form listing the set bits that have a short label. */
+/* "[Set: a b c ]" form listing the set bits that have a short label. */
 void decode_misc_enable_brief(unsigned long long val)
 {
 	unsigned int i;
 
-	printf(" [Enabled: ");
+	printf(" [Set: ");
 	for (i = 0; i < ARRAY_SIZE(misc_enable_bits); i++) {
 		const struct misc_enable_bit *b = &misc_enable_bits[i];
 

@@ -32,7 +32,7 @@ Turbo mode disable is set
 Instruction pointer prefetch disable is set
 
 Performance msrs:
-  MSR_IA32_MISC_ENABLE: 0xe400cd2089 [Enabled: TCC PerfMon EnhancedSpeedStep Limit-CPUID XD-disable ]
+  MSR_IA32_MISC_ENABLE: 0xe400cd2089 [Set: TCC PerfMon EnhancedSpeedStep Limit-CPUID XD-disable ]
 
 Thermal msrs:
 
