@@ -12,11 +12,6 @@
 
 ## 🟡 Tests & docs
 
-- F1. `CLAUDE.md` "Golden tests" names the `.out`, `.v.out` and `.msr.out`
-  goldens, but `tests/run-tests.sh` also checks a `<name>.json` golden
-  for each dump. Add it to the list and to the "Keep each dump and its
-  goldens together" rule. Model: haiku.
-
 ## 🟢 Minor
 
 - G1. `features.c:209` prints the "Extended feature flags:" header for

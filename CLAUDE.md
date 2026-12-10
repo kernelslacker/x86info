@@ -17,13 +17,13 @@ Plain C, plain Makefile (`flags.mk` holds the shared warning flags; the build is
 
 `make check` builds a second binary, `tests/build/x86info`, with `-DCPUID_REPLAY`. That swaps the live CPUID/MSR backends (`cpuid-linux.c`, `cpudev-linux.c`, `rdmsr-linux.c`, `host.c`) for `cpuid-replay.c`, which reads the dump named by `$X86INFO_CPUID_DUMP`.
 
-Each `tests/dumps/<vendor>/<name>.dump` has `<name>.out` (default options) and `<name>.v.out` (`-v`) goldens; the runner also checks that `-r --all-cpus` output replays to an identical dump, and that verbose output has no trailing whitespace. The first line (version) is stripped before diffing.
+Each `tests/dumps/<vendor>/<name>.dump` has `<name>.out` (default options), `<name>.v.out` (`-v`), and `<name>.json` (`--json`) goldens; the runner also checks that `-r --all-cpus` output replays to an identical dump, and that verbose output has no trailing whitespace. The first line (version) is stripped before diffing.
 
 - Regenerate goldens: `UPDATE=1 tests/run-tests.sh tests/build/x86info`, then check `git status` shows only the intended files changed, and review the diff.
 - Add a machine: on the target host run `x86info --capture` as root (needs the `cpuid` module, `modprobe cpuid`; it also records the TSC rate, and adds the MSRs that options such as `--pm --mtrr -m --microcode` read), which is what `make record VENDOR=<vendor> NAME=<name>` does; save as `tests/dumps/<vendor>/<name>.dump`, then generate goldens as above. Sanity-check the output against the real CPU before committing; the live `-v` output should match the replay golden.
 - A dump may carry an `MHz: <n>` line (per CPU section, or before the first one) giving the TSC rate a live run would measure. Replay uses it when CPUID 0x15/0x16 give none, so the frequency-keyed SKU rows get a fixture.
 - A dump can record MSRs as `MSR 0x<addr>: 0x<val>`, with the same scope as `MHz:`. A standalone `root` line enables root-only replay and adds a `.msr.out` golden for `--mtrr --pm -m --show-machine-check --microcode`. Replay skips live physical-memory and PCI access.
-- Dumps are grouped under `tests/dumps/<vendor>/` (`amd`, `intel`, etc.); AMD Zen fixtures also live under `amd/`. Keep each dump and both goldens together.
+- Dumps are grouped under `tests/dumps/<vendor>/` (`amd`, `intel`, etc.); AMD Zen fixtures also live under `amd/`. Keep each dump and all its goldens (`.out`, `.v.out`, `.json`, and `.msr.out` when present) together.
 - Dump names are `<vendor>-<uarch>-<part>` (e.g. `intel-silvermont-j1800`) or `zen5-...` for AMD synthetic cases.
 
 ## Architecture
