@@ -2,20 +2,6 @@
 
 ## 🔴 Correctness
 
-- A1. `x86info.c:154` `same_cpu()` and `x86info.c:211`
-  `groups_share_header()` do not compare `serialno`, `brand` or `type`,
-  but `show_header()` prints all three (`display_basic_intel_info()`). The
-  Pentium III serial number is unique per chip, so a dual PIII with PSN
-  enabled reports "Found 2 identical CPUs" and shows only CPU 0's serial;
-  the shared header also gives CPU 0's serial for every group.
-  Model: sonnet.
-  1. Extract a `same_identity(a, b)` helper holding the fields both
-     functions compare (vendor, family, model, stepping, name, brand
-     string, hypervisor) and use it in both.
-  2. Add `serialno`, `brand` and `type` to that helper.
-  3. Add a replay dump with two CPU sections that differ only in leaf 3,
-     and generate its goldens.
-
 - A2. `vendors/amd/powernow.c:187` calls `pci_init()` with libpci's default
   error handler, which prints and calls `exit(1)` when no access method
   works (e.g. a container without `/sys/bus/pci` or `/proc/bus/pci`).

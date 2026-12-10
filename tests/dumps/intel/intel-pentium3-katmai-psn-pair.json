@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "partial": false,
+  "threads": 2,
+  "sockets": 1,
+  "cores": 1,
+  "cpus": [
+    {
+      "cpu": 0,
+      "vendor_id": "GenuineIntel",
+      "family": 6,
+      "model": 7,
+      "stepping": 3,
+      "name": "Pentium III (Katmai) [kC0]",
+      "topology": { "package": 0, "core": 0 },
+      "features": ["fpu", "vme", "de", "pse", "tsc", "msr", "pae", "mce", "cx8", "apic", "sep", "mtrr", "pge", "mca", "cmov", "pat", "pse36", "psn", "mmx", "fxsr", "sse"],
+      "caches": [
+        { "level": 2, "type": "unified", "size_kb": 512, "ways": 4, "line_size": 32, "shared_by_threads": null },
+        { "level": 1, "type": "instruction", "size_kb": 16, "ways": 4, "line_size": 32, "shared_by_threads": null },
+        { "level": 1, "type": "data", "size_kb": 16, "ways": 4, "line_size": 32, "shared_by_threads": null }
+      ]
+    },
+    {
+      "cpu": 1,
+      "vendor_id": "GenuineIntel",
+      "family": 6,
+      "model": 7,
+      "stepping": 3,
+      "name": "Pentium III (Katmai) [kC0]",
+      "topology": { "package": 0, "core": 0 },
+      "features": ["fpu", "vme", "de", "pse", "tsc", "msr", "pae", "mce", "cx8", "apic", "sep", "mtrr", "pge", "mca", "cmov", "pat", "pse36", "psn", "mmx", "fxsr", "sse"],
+      "caches": [
+        { "level": 2, "type": "unified", "size_kb": 512, "ways": 4, "line_size": 32, "shared_by_threads": null },
+        { "level": 1, "type": "instruction", "size_kb": 16, "ways": 4, "line_size": 32, "shared_by_threads": null },
+        { "level": 1, "type": "data", "size_kb": 16, "ways": 4, "line_size": 32, "shared_by_threads": null }
+      ]
+    }
+  ]
+}

@@ -150,6 +150,17 @@ static int display_detailed_info(struct cpudata *cpu, int header,
 	return status;
 }
 
+static bool same_identity(const struct cpudata *a, const struct cpudata *b)
+{
+	return a->vendor == b->vendor && a->efamily == b->efamily &&
+	       a->family == b->family && model(a) == model(b) &&
+	       a->stepping == b->stepping && a->brand == b->brand &&
+	       a->type == b->type && !strcmp(a->serialno, b->serialno) &&
+	       !strcmp(a->name, b->name) &&
+	       !strcmp(a->brand_string, b->brand_string) &&
+	       !strcmp(a->hypervisor_vendor, b->hypervisor_vendor);
+}
+
 /* Compare identification and requested per-CPU data. */
 static int same_cpu(const struct cpudata *a, const struct cpudata *b)
 {
@@ -163,13 +174,8 @@ static int same_cpu(const struct cpudata *a, const struct cpudata *b)
 			return 0;
 	}
 
-	return a->vendor == b->vendor && a->microcode == b->microcode &&
-	       a->efamily == b->efamily && a->family == b->family &&
-	       model(a) == model(b) && a->stepping == b->stepping &&
+	return same_identity(a, b) && a->microcode == b->microcode &&
 	       a->core_type == b->core_type &&
-	       !strcmp(a->name, b->name) &&
-	       !strcmp(a->brand_string, b->brand_string) &&
-	       !strcmp(a->hypervisor_vendor, b->hypervisor_vendor) &&
 	       (!opts.show_cpuid || (a->hypervisor_max_leaf == b->hypervisor_max_leaf &&
 				    a->transmeta_max_leaf == b->transmeta_max_leaf));
 }
@@ -212,16 +218,9 @@ static int groups_share_header(const struct cpudata *cpus, unsigned int n)
 {
 	unsigned int i;
 
-	for (i = 1; i < n; i++) {
-		const struct cpudata *a = &cpus[0], *b = &cpus[i];
-
-		if (a->vendor != b->vendor || a->efamily != b->efamily ||
-		    model(a) != model(b) || a->family != b->family ||
-		    a->stepping != b->stepping || strcmp(a->name, b->name) ||
-		    strcmp(a->brand_string, b->brand_string) ||
-		    strcmp(a->hypervisor_vendor, b->hypervisor_vendor))
+	for (i = 1; i < n; i++)
+		if (!same_identity(&cpus[0], &cpus[i]))
 			return 0;
-	}
 	return 1;
 }
 
