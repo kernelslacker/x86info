@@ -10,9 +10,6 @@
 
 ## 🟡 Clean-ups / Style
 
-- E2. `include/machine_check.h` uses an `#ifndef` include guard; every other
-  header uses `#pragma once`. Change it to match. Model: haiku.
-
 - E3. `mptable.c:148` casts `entry.cpu_signature` to `int t` and then
   passes it to `decode_cpu_signature()`, which takes `unsigned int`. Pass
   the field directly and remove `t`. Model: haiku.

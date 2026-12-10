@@ -4,8 +4,7 @@
  *  Machine check MSR numbers and MCG_CAP bits.
  */
 
-#ifndef X86INFO_MACHINE_CHECK_H
-#define X86INFO_MACHINE_CHECK_H
+#pragma once
 
 #define MCG_CAP		0x0179
 #define MCG_STATUS	0x017a
@@ -18,5 +17,3 @@
 #define MC_STATUS	0x0401
 #define MC_ADDR		0x0402
 #define MC_MISC		0x0403
-
-#endif
