@@ -2,16 +2,6 @@
 
 ## 🔴 Correctness
 
-- A2. `vendors/amd/powernow.c:187` calls `pci_init()` with libpci's default
-  error handler, which prints and calls `exit(1)` when no access method
-  works (e.g. a container without `/sys/bus/pci` or `/proc/bus/pci`).
-  Then `x86info --pm` as root on family 10h-15h with CPB stops in the
-  middle of the report. Model: sonnet.
-  1. Confirm the behaviour in the pciutils source (`lib/init.c`).
-  2. Set `pacc->error` to a handler that `siglongjmp`s back to
-     `read_amd_pci_byte()`, which then reports "PCI access unavailable"
-     and returns 0. Clean up `pacc` on that path and do not retry.
-
 ## 🟡 Features
 
 ## 🟡 Performance

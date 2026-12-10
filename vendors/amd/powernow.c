@@ -9,6 +9,7 @@
 #include <unistd.h>
 #include <sys/types.h>
 #if defined(HAVE_LIBPCI) && !defined(CPUID_REPLAY)
+#include <setjmp.h>
 #include <pci/pci.h>
 #endif
 #include <x86info.h>
@@ -165,11 +166,23 @@ static int get_did(int family, union msr_pstate pstate)
  */
 #if defined(HAVE_LIBPCI) && !defined(CPUID_REPLAY)
 static struct pci_access *pacc;
+static sigjmp_buf pci_error_env;
+static bool pci_unavailable;
+
+static void PCI_NONRET handle_pci_error(char *message, ...)
+{
+	(void)message;
+	siglongjmp(pci_error_env, 1);
+}
 
 static void free_pci_access(void)
 {
-	pci_cleanup(pacc);
-	pacc = NULL;
+	if (pacc) {
+		struct pci_access *access = pacc;
+
+		pacc = NULL;
+		pci_cleanup(access);
+	}
 }
 
 /*
@@ -182,28 +195,36 @@ static int read_amd_pci_byte(const int *ids, unsigned int nr_ids,
 {
 	struct pci_dev *z;
 	unsigned int i;
-	int found = 0;
+
+	if (pci_unavailable)
+		return 0;
+	if (sigsetjmp(pci_error_env, 1)) {
+		pci_unavailable = true;
+		free_pci_access();
+		fputs("PCI access unavailable\n", stderr);
+		return 0;
+	}
 
 	if (!pacc) {
 		pacc = pci_alloc();
+		pacc->error = handle_pci_error;
 		pci_init(pacc);
 		pci_scan_bus(pacc);
 		atexit(free_pci_access);
 	}
 
-	for (i = 0; i < nr_ids && !found; i++) {
+	for (i = 0; i < nr_ids; i++) {
 		struct pci_filter filter = { .domain = -1, .bus = -1, .slot = -1, .func = -1, .vendor = 0x1022, .device = ids[i], };
 
 		for (z = pacc->devices; z; z = z->next) {
 			if (pci_filter_match(&filter, z)) {
 				*val = pci_read_byte(z, reg);
-				found = 1;
-				break;
+				return 1;
 			}
 		}
 	}
 
-	return found;
+	return 0;
 }
 #else
 static int read_amd_pci_byte(const int *ids, unsigned int nr_ids,
