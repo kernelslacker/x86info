@@ -17,11 +17,11 @@ L1 Instruction TLB (2M/4M): 0 entries.
 L1 Data TLB (4K):           0 entries.
 L1 Instruction TLB (4K):    0 entries.
 L1 Data cache:
-	Size: 0KB
-	lines per tag=0	line size=0 bytes.
+ Size: 0KB
+ lines per tag=0	line size=0 bytes.
 L1 Instruction cache:
-	Size: 0KB
-	lines per tag=0	line size=0 bytes.
+ Size: 0KB
+ lines per tag=0	line size=0 bytes.
 L2 Data TLB (1G):           Disabled. 0 entries.
 L2 Instruction TLB (1G):    Disabled. 0 entries.
 L2 Data TLB (2M/4M):        Disabled. 0 entries.
@@ -29,10 +29,10 @@ L2 Instruction TLB (2M/4M): Disabled. 0 entries.
 L2 Data TLB (4K):           Disabled. 0 entries.
 L2 Instruction TLB (4K):    Disabled. 0 entries.
 L2 cache:
-	Size: 0KB	Disabled.
-	lines per tag=0	line size=0 bytes.
+ Size: 0KB	Disabled.
+ lines per tag=0	line size=0 bytes.
 L3 (shared) cache:
-	none/disabled
+ none/disabled
 
 Feature flags:
  fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflsh mmx fxsr sse sse2 ht
@@ -59,11 +59,11 @@ L1 Instruction TLB (2M/4M): 0 entries.
 L1 Data TLB (4K):           0 entries.
 L1 Instruction TLB (4K):    0 entries.
 L1 Data cache:
-	Size: 0KB
-	lines per tag=0	line size=0 bytes.
+ Size: 0KB
+ lines per tag=0	line size=0 bytes.
 L1 Instruction cache:
-	Size: 0KB
-	lines per tag=0	line size=0 bytes.
+ Size: 0KB
+ lines per tag=0	line size=0 bytes.
 L2 Data TLB (1G):           Disabled. 0 entries.
 L2 Instruction TLB (1G):    Disabled. 0 entries.
 L2 Data TLB (2M/4M):        Disabled. 0 entries.
@@ -71,10 +71,10 @@ L2 Instruction TLB (2M/4M): Disabled. 0 entries.
 L2 Data TLB (4K):           Disabled. 0 entries.
 L2 Instruction TLB (4K):    Disabled. 0 entries.
 L2 cache:
-	Size: 0KB	Disabled.
-	lines per tag=0	line size=0 bytes.
+ Size: 0KB	Disabled.
+ lines per tag=0	line size=0 bytes.
 L3 (shared) cache:
-	none/disabled
+ none/disabled
 
 Feature flags:
  fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflsh mmx fxsr sse sse2 ht

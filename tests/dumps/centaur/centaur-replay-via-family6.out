@@ -5,14 +5,14 @@ CPU Model (x86info's best guess): VIA Cyrix 3 (Samuel) [C5A]
 
 Cache info
 L1 Instruction cache:
-	Size: 64KB	4-way associative.
-	lines per tag=1	line size=64 bytes.
+ Size: 64KB	4-way associative.
+ lines per tag=1	line size=64 bytes.
 L1 Data cache:
-	Size: 64KB	4-way associative.
-	lines per tag=1	line size=64 bytes.
+ Size: 64KB	4-way associative.
+ lines per tag=1	line size=64 bytes.
 L2 (on CPU) cache:
-	Size: 0KB	Disabled.
-	lines per tag=0	line size=0 bytes.
+ Size: 0KB	Disabled.
+ lines per tag=0	line size=0 bytes.
 TLB info
 Instruction TLB:            Fully associative. 32 entries.
 Data TLB:                   Fully associative. 32 entries.
@@ -30,14 +30,14 @@ CPU Model (x86info's best guess): VIA C3 (Samuel 2) [C5B]
 
 Cache info
 L1 Instruction cache:
-	Size: 64KB	4-way associative.
-	lines per tag=1	line size=64 bytes.
+ Size: 64KB	4-way associative.
+ lines per tag=1	line size=64 bytes.
 L1 Data cache:
-	Size: 64KB	4-way associative.
-	lines per tag=1	line size=64 bytes.
+ Size: 64KB	4-way associative.
+ lines per tag=1	line size=64 bytes.
 L2 (on CPU) cache:
-	Size: 64KB	4-way associative.
-	lines per tag=0	line size=32 bytes.
+ Size: 64KB	4-way associative.
+ lines per tag=0	line size=32 bytes.
 TLB info
 Instruction TLB:            Fully associative. 32 entries.
 Data TLB:                   Fully associative. 32 entries.
@@ -55,14 +55,14 @@ CPU Model (x86info's best guess): VIA C3 (Ezra) [C5C]
 
 Cache info
 L1 Instruction cache:
-	Size: 64KB	4-way associative.
-	lines per tag=1	line size=64 bytes.
+ Size: 64KB	4-way associative.
+ lines per tag=1	line size=64 bytes.
 L1 Data cache:
-	Size: 64KB	4-way associative.
-	lines per tag=1	line size=64 bytes.
+ Size: 64KB	4-way associative.
+ lines per tag=1	line size=64 bytes.
 L2 (on CPU) cache:
-	Size: 64KB	4-way associative.
-	lines per tag=0	line size=32 bytes.
+ Size: 64KB	4-way associative.
+ lines per tag=0	line size=32 bytes.
 TLB info
 Instruction TLB:            Fully associative. 32 entries.
 Data TLB:                   Fully associative. 32 entries.
@@ -80,14 +80,14 @@ CPU Model (x86info's best guess): VIA C3 (Ezra-T) [C5M/C5N]
 
 Cache info
 L1 Instruction cache:
-	Size: 64KB	4-way associative.
-	lines per tag=1	line size=64 bytes.
+ Size: 64KB	4-way associative.
+ lines per tag=1	line size=64 bytes.
 L1 Data cache:
-	Size: 64KB	4-way associative.
-	lines per tag=1	line size=64 bytes.
+ Size: 64KB	4-way associative.
+ lines per tag=1	line size=64 bytes.
 L2 (on CPU) cache:
-	Size: 64KB	4-way associative.
-	lines per tag=0	line size=32 bytes.
+ Size: 64KB	4-way associative.
+ lines per tag=0	line size=32 bytes.
 TLB info
 Instruction TLB:            Fully associative. 32 entries.
 Data TLB:                   Fully associative. 32 entries.
@@ -105,14 +105,14 @@ CPU Model (x86info's best guess): VIA C3 (Nehemiah) [C5XL]
 
 Cache info
 L1 Instruction cache:
-	Size: 64KB	4-way associative.
-	lines per tag=1	line size=64 bytes.
+ Size: 64KB	4-way associative.
+ lines per tag=1	line size=64 bytes.
 L1 Data cache:
-	Size: 64KB	4-way associative.
-	lines per tag=1	line size=64 bytes.
+ Size: 64KB	4-way associative.
+ lines per tag=1	line size=64 bytes.
 L2 (on CPU) cache:
-	Size: 64KB	4-way associative.
-	lines per tag=0	line size=32 bytes.
+ Size: 64KB	4-way associative.
+ lines per tag=0	line size=32 bytes.
 TLB info
 Instruction TLB:            Fully associative. 32 entries.
 Data TLB:                   Fully associative. 32 entries.
@@ -130,14 +130,14 @@ CPU Model (x86info's best guess): VIA C7/Eden (Esther)
 
 Cache info
 L1 Instruction cache:
-	Size: 64KB	4-way associative.
-	lines per tag=1	line size=64 bytes.
+ Size: 64KB	4-way associative.
+ lines per tag=1	line size=64 bytes.
 L1 Data cache:
-	Size: 64KB	4-way associative.
-	lines per tag=1	line size=64 bytes.
+ Size: 64KB	4-way associative.
+ lines per tag=1	line size=64 bytes.
 L2 (on CPU) cache:
-	Size: 128KB	4-way associative.
-	lines per tag=0	line size=64 bytes.
+ Size: 128KB	4-way associative.
+ lines per tag=0	line size=64 bytes.
 TLB info
 Instruction TLB:            Fully associative. 32 entries.
 Data TLB:                   Fully associative. 32 entries.
@@ -155,14 +155,14 @@ CPU Model (x86info's best guess): VIA C7/Eden (Esther)
 
 Cache info
 L1 Instruction cache:
-	Size: 64KB	4-way associative.
-	lines per tag=1	line size=64 bytes.
+ Size: 64KB	4-way associative.
+ lines per tag=1	line size=64 bytes.
 L1 Data cache:
-	Size: 64KB	4-way associative.
-	lines per tag=1	line size=64 bytes.
+ Size: 64KB	4-way associative.
+ lines per tag=1	line size=64 bytes.
 L2 (on CPU) cache:
-	Size: 128KB	4-way associative.
-	lines per tag=0	line size=64 bytes.
+ Size: 128KB	4-way associative.
+ lines per tag=0	line size=64 bytes.
 TLB info
 Instruction TLB:            Fully associative. 32 entries.
 Data TLB:                   Fully associative. 32 entries.
@@ -180,14 +180,14 @@ CPU Model (x86info's best guess): VIA Nano (Isaiah)
 
 Cache info
 L1 Instruction cache:
-	Size: 64KB	4-way associative.
-	lines per tag=1	line size=64 bytes.
+ Size: 64KB	4-way associative.
+ lines per tag=1	line size=64 bytes.
 L1 Data cache:
-	Size: 64KB	4-way associative.
-	lines per tag=1	line size=64 bytes.
+ Size: 64KB	4-way associative.
+ lines per tag=1	line size=64 bytes.
 L2 (on CPU) cache:
-	Size: 1MB	16-way associative.
-	lines per tag=0	line size=64 bytes.
+ Size: 1MB	16-way associative.
+ lines per tag=0	line size=64 bytes.
 TLB info
 Instruction TLB:            Fully associative. 32 entries.
 Data TLB:                   Fully associative. 32 entries.

@@ -14,11 +14,11 @@ L1 Instruction TLB (2M/4M): Direct mapped. 255 entries.
 L1 Data TLB (4K):           Direct mapped. 255 entries.
 L1 Instruction TLB (4K):    Direct mapped. 255 entries.
 L1 Data cache:
-	Size: 32KB	8-way associative.
-	lines per tag=1	line size=64 bytes.
+ Size: 32KB	8-way associative.
+ lines per tag=1	line size=64 bytes.
 L1 Instruction cache:
-	Size: 64KB	4-way associative.
-	lines per tag=1	line size=64 bytes.
+ Size: 64KB	4-way associative.
+ lines per tag=1	line size=64 bytes.
 L2 Data TLB (1G):           Disabled. 0 entries.
 L2 Instruction TLB (1G):    Disabled. 0 entries.
 L2 Data TLB (2M/4M):        Disabled. 0 entries.
@@ -26,16 +26,16 @@ L2 Instruction TLB (2M/4M): Disabled. 0 entries.
 L2 Data TLB (4K):           4-way associative. 512 entries.
 L2 Instruction TLB (4K):    4-way associative. 512 entries.
 L2 cache:
-	Size: 512KB	8-way associative.
-	lines per tag=1	line size=64 bytes.
+ Size: 512KB	8-way associative.
+ lines per tag=1	line size=64 bytes.
 L3 (shared) cache:
-	Size: 8MB	16-way associative.
-	lines per tag=1	line size=64 bytes.
+ Size: 8MB	16-way associative.
+ lines per tag=1	line size=64 bytes.
 Caches (CPUID 0x8000001D):
-	L1 data: 32KB, 8-way, line size=64 bytes, shared by 1 threads
-	L1 instruction: 64KB, 4-way, line size=64 bytes, shared by 1 threads
-	L2 unified: 512KB, 8-way, line size=64 bytes, shared by 1 threads
-	L3 unified: 8MB, 16-way, line size=64 bytes, shared by 1 threads
+ L1 data: 32KB, 8-way, line size=64 bytes, shared by 1 threads
+ L1 instruction: 64KB, 4-way, line size=64 bytes, shared by 1 threads
+ L2 unified: 512KB, 8-way, line size=64 bytes, shared by 1 threads
+ L3 unified: 8MB, 16-way, line size=64 bytes, shared by 1 threads
 
 Feature flags:
  fpu de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflsh mmx fxsr sse sse2 sse3 pclmulqdq monitor ssse3 fma cx16 sse4_1 sse4_2 movbe popcnt aes xsave avx f16c rdrnd hypervisor

@@ -71,11 +71,11 @@ void print_legacy_cache(FILE *out, const char *label, unsigned int size_kb,
 	const char *text = encoded_assoc ? do_l2assoc(assoc, buf, sizeof(buf)) :
 		do_assoc(assoc, buf, sizeof(buf));
 
-	fprintf(out, "%s:\n\tSize: %s", label,
+	fprintf(out, "%s:\n Size: %s", label,
 	       format_cache_size(size_kb, size, sizeof(size)));
 	if (*text)
 		fprintf(out, "\t%s", text);
-	fprintf(out, "\n\tlines per tag=%u\tline size=%u bytes.\n",
+	fprintf(out, "\n lines per tag=%u\tline size=%u bytes.\n",
 	       lines_per_tag, line_size);
 }
 
@@ -148,7 +148,7 @@ static void show_deterministic_caches(FILE *out, const struct cpudata *cpu)
 		const char *type = c->type < ARRAY_SIZE(types) ? types[c->type] : "unknown";
 		char size[24];
 
-		fprintf(out, "\tL%u %s: %s, %u-way, line size=%u bytes, shared by %u threads\n",
+		fprintf(out, " L%u %s: %s, %u-way, line size=%u bytes, shared by %u threads\n",
 		       c->level, type, format_cache_size(c->kb, size, sizeof(size)),
 		       c->ways, c->line, c->sharing);
 	}
@@ -227,7 +227,7 @@ void decode_amd_cacheinfo(FILE *out, struct cpudata *cpu)
 		if (family(cpu) >= 0x10) {
 			legacy_l3_fields(edx, &kb, &assoc);
 			if (!kb)
-				fprintf(out, "L3 (shared) cache:\n\tnone/disabled\n");
+				fprintf(out, "L3 (shared) cache:\n none/disabled\n");
 			else
 				print_legacy_cache(out, "L3 (shared) cache", kb, true, assoc,
 					    (edx >> 8) & 0x0f, edx & 0xff);
