@@ -2,14 +2,14 @@ Found 2 CPUs of 2 kinds.
 CPU #0 (1 in this group):
 Family: 6 Model: 7 Stepping: 3
 Type: 0 (Original OEM)
-	Brand: 2 (Intel® Pentium® III processor)
+ Brand: 2 (Intel® Pentium® III processor)
 Processor serial: 0000-0673-0003-0004-0001-0002
 CPU Model (x86info's best guess): Pentium III (Katmai) [kC0]
 
 CPU #1 (1 in this group):
 Family: 6 Model: 7 Stepping: 3
 Type: 0 (Original OEM)
-	Brand: 2 (Intel® Pentium® III processor)
+ Brand: 2 (Intel® Pentium® III processor)
 Processor serial: 0000-0673-0003-0004-0001-0003
 CPU Model (x86info's best guess): Pentium III (Katmai) [kC0]
 

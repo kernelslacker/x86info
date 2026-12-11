@@ -6,7 +6,7 @@ The physical package has 4 of 16 possible threads implemented (4 cores).
 
 PowerNOW! Technology information
 Available features:
-	Invariant/nonstop/constant TSC
+ Invariant/nonstop/constant TSC
 
 Monitor/Mwait: min/max line size 0/0
 SVM: revision 1, 8 ASIDs, np, lbrVirt, NRIPSave, TscRateMsr, VmcbClean, FlushByAsid, PauseFilter, PauseFilterThreshold, V_VMSAVE_VMLOAD, vGIF, GMET, VNMI, SvmeAddrChk

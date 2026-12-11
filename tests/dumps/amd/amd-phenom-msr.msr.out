@@ -7,8 +7,8 @@ Microcode version: 0x10000c8
 
 PowerNOW! Technology information
 Available features:
-	Hardware P-state control
-	Invariant/nonstop/constant TSC
+ Hardware P-state control
+ Invariant/nonstop/constant TSC
 
 Pstate-P0:  2600MHz
 Pstate-P1:  1200MHz (current)

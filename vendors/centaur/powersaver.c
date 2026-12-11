@@ -11,19 +11,19 @@
 
 static void show_bit(const char *name, const char *sep, unsigned int v)
 {
-	printf("\t%s%s%s\n", name, sep, v ? "1" : "0");
+	printf(" %s%s%s\n", name, sep, v ? "1" : "0");
 }
 
 static void show_field(const char *name, const char *sep, unsigned int width,
 		       unsigned int v)
 {
-	printf("\t%s%s", name, sep);
+	printf(" %s%s", name, sep);
 	binary(width, v);
 }
 
 static void show_vrm(unsigned int v)
 {
-	printf("\tVRM Rev=%s\n", v ? "Mobile VRM" : "VRM 8.5");
+	printf(" VRM Rev=%s\n", v ? "Mobile VRM" : "VRM 8.5");
 }
 
 static void show_bus_ratio(const union msr_powersaver *ps)
@@ -35,18 +35,18 @@ static void show_bus_ratio(const union msr_powersaver *ps)
 static void decode_longhaul(const union msr_powersaver *lh)
 {
 	if (lh->bits.RevisionID & 1)
-		printf("\tSoftVID support\n");
+		printf(" SoftVID support\n");
 	if (lh->bits.RevisionID & 2)
-		printf("\tSoftBSEL support\n");
+		printf(" SoftBSEL support\n");
 	if (lh->bits.RevisionID == 0)
-		printf("\tSoftware clock multiplier only: No Softvid\n");
+		printf(" Software clock multiplier only: No Softvid\n");
 
 	if (lh->bits.EnableSoftBusRatio == 1)
-		printf("\tEnableSoftBusRatio=Enabled\n");
+		printf(" EnableSoftBusRatio=Enabled\n");
 	if (lh->bits.EnableSoftVID == 1)
-		printf("\tEnableSoftVID=Enabled\n");
+		printf(" EnableSoftVID=Enabled\n");
 	if (lh->bits.EnableSoftBSEL == 1)
-		printf("\tEnableSoftBSEL=Enabled\n");
+		printf(" EnableSoftBSEL=Enabled\n");
 
 	show_bus_ratio(lh);
 
@@ -104,7 +104,7 @@ static void decode_powersaver(const union msr_powersaver *ps)
 	}
 
 	if (ps->bits.EnableSoftBusRatio == 1) {
-		printf("\tEnableSoftBusRatio=Enabled\n");
+		printf(" EnableSoftBusRatio=Enabled\n");
 		show_field("MaxMHzFSB", ": ", 2, ps->bits.MaxMHzFSB);
 		show_field("MinMHzFSB", ": ", 2, ps->bits.MinMHzFSB);
 	}

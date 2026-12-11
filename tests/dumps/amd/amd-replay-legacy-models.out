@@ -447,8 +447,8 @@ CPU Model (x86info's best guess): Mobile Duron (Morgan core) [A1]
 
 PowerNOW! Technology information
 Available features:
-	Frequency ID control
-	Voltage ID control
+ Frequency ID control
+ Voltage ID control
 
 L1 Data TLB (2M/4M):        0 entries.
 L1 Instruction TLB (2M/4M): 0 entries.

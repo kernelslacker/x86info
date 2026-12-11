@@ -427,7 +427,7 @@ void decode_powernow(struct cpudata *cpu)
 		const char *desc = cpuid_80000007_edx_flags[i].desc;
 
 		if (desc && (edx & (1U << i))) {
-			printf("\n\t%s", desc);
+			printf("\n %s", desc);
 			listed = true;
 		}
 	}
@@ -441,7 +441,7 @@ void decode_powernow(struct cpudata *cpu)
 	if (cpu->cpuid_level >= 6) {
 		cpuid(cpu->number, 6, &eax, &ebx, &ecx, &edx);
 		if (ecx & 1)
-			printf("\n\tEffective Frequency Interface");
+			printf("\n Effective Frequency Interface");
 	}
 
 	printf("\n\n");

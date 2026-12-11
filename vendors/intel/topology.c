@@ -58,9 +58,9 @@ void get_intel_topology(struct cpudata *cpu)
 	if (opts.debug) {
 		if ((cpu->x86_max_cores * cpu->num_siblings) > 1) {
 			fprintf(stderr, "%s:\n", __func__);
-			fprintf(stderr, "\tSiblings: %u\n", cpu->num_siblings);
-			fprintf(stderr, "\tPhysical Processor ID: %u\n", cpu->phys_proc_id);
-			fprintf(stderr, "\tProcessor Core ID: %u\n", cpu->cpu_core_id);
+			fprintf(stderr, " Siblings: %u\n", cpu->num_siblings);
+			fprintf(stderr, " Physical Processor ID: %u\n", cpu->phys_proc_id);
+			fprintf(stderr, " Processor Core ID: %u\n", cpu->cpu_core_id);
 		}
 	}
 }

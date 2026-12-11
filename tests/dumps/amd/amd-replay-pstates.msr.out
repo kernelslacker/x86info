@@ -6,7 +6,7 @@ CPU Model (x86info's best guess): AMD Zen3/Zen3+/Zen4 Series Processor (Bergamo/
 MSR dump not supported for this family.
 PowerNOW! Technology information
 Available features:
-	Hardware P-state control
+ Hardware P-state control
 
 Pstate-P0:  4500MHz (current)
 
@@ -18,7 +18,7 @@ CPU Model (x86info's best guess): AMD Zen5/Zen6 Series Processor (Granite Ridge)
 MSR dump not supported for this family.
 PowerNOW! Technology information
 Available features:
-	Hardware P-state control
+ Hardware P-state control
 
 Pstate-P0:  4280MHz (current)
 Pstate-P1:  0MHz
@@ -31,7 +31,7 @@ CPU Model (x86info's best guess): AMD A/E2-Series Processor (LN1-B0)
 MSR dump not supported for this family.
 PowerNOW! Technology information
 Available features:
-	Hardware P-state control
+ Hardware P-state control
 
 Pstate-P0:  1000MHz (current)
 Pstate-P1:  800MHz
@@ -44,7 +44,7 @@ CPU Model (x86info's best guess): AMD C/E/G-Series Processor (ON-C0)
 MSR dump not supported for this family.
 PowerNOW! Technology information
 Available features:
-	Hardware P-state control
+ Hardware P-state control
 
 Pstate-P0:  unavailable (current)
 
@@ -61,8 +61,8 @@ MSR: 0xc001001b=0x600aaaaa : 01100000 00001010 10101010 10101010
 
 PowerNOW! Technology information
 Available features:
-	Frequency ID control
-	Voltage ID control
+ Frequency ID control
+ Voltage ID control
 
 MSR: 0xc0010041=0x0000000000031a08 : 00000000 00000000 00000000 00000000
            00000000 00000011 00011010 00001000
@@ -83,9 +83,9 @@ CPU Model (x86info's best guess): Athlon 64 X2 Dual-Core (BH-G2)
 MSR dump not supported for this family.
 PowerNOW! Technology information
 Available features:
-	Frequency ID control
-	Voltage ID control
-	100MHz multiplier control
+ Frequency ID control
+ Voltage ID control
+ 100MHz multiplier control
 
 MSR: 0xc0010041=0x0000000000000000 : 00000000 00000000 00000000 00000000
            00000000 00000000 00000000 00000000
@@ -105,7 +105,7 @@ Write allocate 15-16M bytes: enabled
 
 PowerNOW! Technology information
 Available features:
-	Frequency ID control
-	Voltage ID control
+ Frequency ID control
+ Voltage ID control
 
 --------------------------------------------------------------------------
