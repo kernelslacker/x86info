@@ -4,6 +4,21 @@
   "threads": 8,
   "sockets": 1,
   "cores": 4,
+  "cache_groups": [
+    { "level": 1, "type": "data", "size_kb": 32, "cpus": [0, 4] },
+    { "level": 1, "type": "data", "size_kb": 32, "cpus": [1, 5] },
+    { "level": 1, "type": "data", "size_kb": 32, "cpus": [2, 6] },
+    { "level": 1, "type": "data", "size_kb": 32, "cpus": [3, 7] },
+    { "level": 1, "type": "instruction", "size_kb": 32, "cpus": [0, 4] },
+    { "level": 1, "type": "instruction", "size_kb": 32, "cpus": [1, 5] },
+    { "level": 1, "type": "instruction", "size_kb": 32, "cpus": [2, 6] },
+    { "level": 1, "type": "instruction", "size_kb": 32, "cpus": [3, 7] },
+    { "level": 2, "type": "unified", "size_kb": 256, "cpus": [0, 4] },
+    { "level": 2, "type": "unified", "size_kb": 256, "cpus": [1, 5] },
+    { "level": 2, "type": "unified", "size_kb": 256, "cpus": [2, 6] },
+    { "level": 2, "type": "unified", "size_kb": 256, "cpus": [3, 7] },
+    { "level": 3, "type": "unified", "size_kb": 8192, "cpus": [0, 1, 2, 3, 4, 5, 6, 7] }
+  ],
   "cpus": [
     {
       "cpu": 0,

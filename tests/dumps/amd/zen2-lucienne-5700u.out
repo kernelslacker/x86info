@@ -61,8 +61,32 @@ Long NOPs supported: not recorded
 Address sizes : 48 bits physical, 48 bits virtual
 unknown TSC frequency. Run as root for the core clock.
 
-Last-level cache: L3, 2 instances
-	4MB shared by CPUs 0-7
-	4MB shared by CPUs 8-15
+Cache sharing:
+	L1 data 32KB shared by CPUs 0-1
+	L1 data 32KB shared by CPUs 2-3
+	L1 data 32KB shared by CPUs 4-5
+	L1 data 32KB shared by CPUs 6-7
+	L1 data 32KB shared by CPUs 8-9
+	L1 data 32KB shared by CPUs 10-11
+	L1 data 32KB shared by CPUs 12-13
+	L1 data 32KB shared by CPUs 14-15
+	L1 instruction 32KB shared by CPUs 0-1
+	L1 instruction 32KB shared by CPUs 2-3
+	L1 instruction 32KB shared by CPUs 4-5
+	L1 instruction 32KB shared by CPUs 6-7
+	L1 instruction 32KB shared by CPUs 8-9
+	L1 instruction 32KB shared by CPUs 10-11
+	L1 instruction 32KB shared by CPUs 12-13
+	L1 instruction 32KB shared by CPUs 14-15
+	L2 unified 512KB shared by CPUs 0-1
+	L2 unified 512KB shared by CPUs 2-3
+	L2 unified 512KB shared by CPUs 4-5
+	L2 unified 512KB shared by CPUs 6-7
+	L2 unified 512KB shared by CPUs 8-9
+	L2 unified 512KB shared by CPUs 10-11
+	L2 unified 512KB shared by CPUs 12-13
+	L2 unified 512KB shared by CPUs 14-15
+	L3 unified 4MB shared by CPUs 0-7
+	L3 unified 4MB shared by CPUs 8-15
 
 This system has 1 socket, 8 cores, 16 threads (2 threads per core)

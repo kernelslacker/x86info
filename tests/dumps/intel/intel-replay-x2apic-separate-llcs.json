@@ -4,6 +4,10 @@
   "threads": 4,
   "sockets": 1,
   "cores": 2,
+  "cache_groups": [
+    { "level": 3, "type": "unified", "size_kb": 2048, "cpus": [0, 1] },
+    { "level": 3, "type": "unified", "size_kb": 2048, "cpus": [2, 3] }
+  ],
   "cpus": [
     {
       "cpu": 0,

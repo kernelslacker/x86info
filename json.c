@@ -57,20 +57,6 @@ static void json_string(const char *s)
 	putchar('"');
 }
 
-static const char *cache_type_name(unsigned int type)
-{
-	switch (type) {
-	case 1:
-		return "data";
-	case 2:
-		return "instruction";
-	case 3:
-		return "unified";
-	default:
-		return "unknown";
-	}
-}
-
 static void json_cache_value(unsigned int value)
 {
 	if (value)
@@ -99,6 +85,25 @@ static void json_caches(const struct cpudata *cpu)
 		printf(" }");
 	}
 	printf("%s]", n ? "\n      " : "");
+}
+
+static void json_cache_group(const struct cache_info *cache, const unsigned int *ids,
+			     unsigned int n, void *arg)
+{
+	bool *started = arg;
+	unsigned int i;
+
+	if (!*started) {
+		printf(",\n  \"cache_groups\": [");
+		*started = true;
+	} else {
+		putchar(',');
+	}
+	printf("\n    { \"level\": %u, \"type\": \"%s\", \"size_kb\": %llu, \"cpus\": [",
+	       cache->level, cache_type_name(cache->type), cache->kb);
+	for (i = 0; i < n; i++)
+		printf("%s%u", i ? ", " : "", ids[i]);
+	printf("] }");
 }
 
 static void json_isa_level(const struct cpudata *cpu, bool summary)
@@ -170,6 +175,7 @@ static void json_cpu(const struct cpudata *cpu)
 void print_json(const struct cpudata *cpus, unsigned int n, bool partial)
 {
 	unsigned int i;
+	bool groups = false;
 
 	printf("{\n  \"schema_version\": %d,\n  \"x86info_version\": ",
 	       JSON_SCHEMA_VERSION);
@@ -185,6 +191,9 @@ void print_json(const struct cpudata *cpus, unsigned int n, bool partial)
 		topology_counts(cpus, n, &sockets, &cores);
 		printf(",\n  \"sockets\": %u,\n  \"cores\": %u", sockets, cores);
 	}
+	for_each_cache_group(cpus, n, json_cache_group, &groups);
+	if (groups)
+		printf("\n  ]");
 	printf(",\n  \"cpus\": [\n");
 	for (i = 0; i < n; i++) {
 		json_cpu(&cpus[i]);

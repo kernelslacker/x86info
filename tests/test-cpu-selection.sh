@@ -66,7 +66,31 @@ grep -qx 'Successfully queried 1 of 2 requested CPUs\.' "$tmp/err"
 test ! -s "$tmp/out"
 
 run --cpu-list 4 --cache
-grep -q "^Selected CPUs' last-level cache:" "$tmp/out"
+grep -qx "Selected CPUs' cache sharing:" "$tmp/out"
+
+# The same CPU selection crosses two L3 instances and leaves one SMT
+# sibling pair intact at L1 and L2. Keep split L1 caches distinct.
+X86INFO_CPUID_DUMP=$smt "$bin" --cache --cpu-list=0,1,8 > "$tmp/out"
+grep -q 'L1 data 32KB shared by CPUs 0-1$' "$tmp/out"
+grep -q 'L1 instruction 32KB shared by CPUs 0-1$' "$tmp/out"
+grep -q 'L2 unified 512KB shared by CPUs 0-1$' "$tmp/out"
+grep -q 'L3 unified 4MB shared by CPUs 0-1$' "$tmp/out"
+grep -q 'L3 unified 4MB shared by CPUs 8$' "$tmp/out"
+X86INFO_CPUID_DUMP=$smt "$bin" --json --cpu-list=0,1,8 > "$tmp/out"
+python3 - "$tmp/out" <<'PY'
+import json
+import sys
+
+with open(sys.argv[1], encoding="utf-8") as fixture:
+    groups = json.load(fixture)["cache_groups"]
+assert groups == [
+    dict(level=level, type=kind, size_kb=size, cpus=cpus)
+    for level, kind, size in (
+        (1, "data", 32), (1, "instruction", 32), (2, "unified", 512), (3, "unified", 4096)
+    )
+    for cpus in ([0, 1], [8])
+]
+PY
 
 # Family 15h reports two cores in a compute unit, with distinct APIC IDs.
 cat > "$tmp/fam15.dump" <<'DUMP'

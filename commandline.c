@@ -62,7 +62,7 @@ static struct option long_options[] = {
 /* Indexed by option value, so entries need not follow long_options order. */
 static const char *const help_text[] = {
 	['a'] = "Show everything (non-root skips root-only output)",
-	['c'] = "Show TLBs, caches, and last-level cache sharing",
+	['c'] = "Show TLBs, caches, and sharing at every cache level",
 	['f'] = "Show CPU feature flags",
 	['h'] = "Show a summary of options",
 	['m'] = "Dump model specific registers (root)",

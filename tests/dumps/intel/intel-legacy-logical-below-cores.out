@@ -16,8 +16,8 @@ Long NOPs supported: not recorded
 Address sizes : 0 bits physical, 0 bits virtual
 unknown processor (estimate).
 
-Last-level cache: L1, 2 instances
-	32KB shared by CPUs 0
-	32KB shared by CPUs 1
+Cache sharing:
+	L1 data 32KB shared by CPUs 0
+	L1 data 32KB shared by CPUs 1
 
 This system has 1 socket, 2 cores, 2 threads

@@ -46,9 +46,12 @@ Show known CPU bugs.
 .TP
 .BR \-c ", " \-\-cache
 Show TLBs, cache sizes, cache associativity, and the CPUs sharing each
-last-level cache instance. With
+data, instruction, or unified cache at every level. The sharing map uses
+deterministic CPUID cache information, and includes only CPUs that were
+successfully queried. A group contains a single CPU when the cache is private,
+or when no other CPU sharing it is present in the report. With
 .B \-\-cpu\-list
-the sharing summary covers the selected CPUs.
+the map covers the selected CPUs.
 .TP
 .B \-\-capture
 Write a dump of every selected CPU in the replay format used by the test
@@ -151,6 +154,19 @@ and
 .IR shared_by_threads .
 Legacy cache records use null for geometry or sharing values that CPUID
 does not report.
+.PP
+The optional top-level
+.I cache_groups
+array lists every cache instance, including private caches.
+Each entry contains
+.IR level ,
+.IR type ,
+.IR size_kb ,
+and
+.IR cpus ,
+an array of the queried logical CPU IDs that share the instance.
+Legacy cache records do not supply sharing groups.
+.PP
 The schema version changes only when a field is removed or renamed.
 .PP
 With

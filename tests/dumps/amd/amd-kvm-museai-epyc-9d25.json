@@ -4,6 +4,15 @@
   "threads": 4,
   "sockets": 1,
   "cores": 4,
+  "cache_groups": [
+    { "level": 1, "type": "data", "size_kb": 48, "cpus": [0, 1] },
+    { "level": 1, "type": "data", "size_kb": 48, "cpus": [2, 3] },
+    { "level": 1, "type": "instruction", "size_kb": 32, "cpus": [0, 1] },
+    { "level": 1, "type": "instruction", "size_kb": 32, "cpus": [2, 3] },
+    { "level": 2, "type": "unified", "size_kb": 1024, "cpus": [0, 1] },
+    { "level": 2, "type": "unified", "size_kb": 1024, "cpus": [2, 3] },
+    { "level": 3, "type": "unified", "size_kb": 32768, "cpus": [0, 1, 2, 3] }
+  ],
   "cpus": [
     {
       "cpu": 0,

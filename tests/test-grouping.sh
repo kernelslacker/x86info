@@ -44,9 +44,26 @@ run --cache
 grep -qx 'Found 2 CPUs of 2 kinds\.' "$tmp/out"
 test "$(grep -c '^Caches (CPUID 0x8000001D):' "$tmp/out")" -eq 2
 test "$(grep -c 'L3 unified:' "$tmp/out")" -eq 1
-grep -qx 'Last-level cache: 2 instances' "$tmp/out"
-grep -q 'L3 16MB shared by CPUs 0$' "$tmp/out"
-grep -q 'L2 1MB shared by CPUs 2$' "$tmp/out"
+grep -qx 'Cache sharing:' "$tmp/out"
+grep -q 'L3 unified 16MB shared by CPUs 0$' "$tmp/out"
+grep -q 'L2 unified 1MB shared by CPUs 2$' "$tmp/out"
+
+# Early Zen keeps the L3's core complex boundary at APIC bit 3 even when
+# the cache reports fewer than eight threads sharing it.
+sed -e 's/eax = 00b20f40/eax = 00800f12/' \
+    -e '/0x8000001d, ecx in: 0x3/s/eax = 0001c163/eax = 0000c163/' \
+    "$fixture" > "$tmp/pair.dump"
+run --cache
+grep -q 'L3 unified 16MB shared by CPUs 0,2$' "$tmp/out"
+
+# More than eight sharers overrides the core complex boundary: APIC IDs 0
+# and 8 then share one L3.
+sed -e 's/eax = 00b20f40/eax = 00800f12/' \
+    -e '/0x8000001d, ecx in: 0x3/s/eax = 0001c163/eax = 0003c163/' \
+    -e '/^CPU #2:$/,${/eax in: 0x0000000b/s/edx = 00000004/edx = 00000008/}' \
+    "$fixture" > "$tmp/pair.dump"
+run --cache
+grep -q 'L3 unified 16MB shared by CPUs 0,2$' "$tmp/out"
 
 # Change only the CPUID brand string on CPU #2.
 sed '/^CPU #2:$/,$s/eax = 37342058/eax = 38342058/' "$fixture" > "$tmp/pair.dump"

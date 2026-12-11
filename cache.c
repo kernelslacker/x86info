@@ -1,12 +1,11 @@
 /*
  *  Licensed under the terms of the GNU GPL License version 2.
  *
- *  Cache size formatting shared by the vendors.
+ *  Deterministic cache enumeration and sharing.
  */
 
 #include <stdio.h>
 #include <stdlib.h>
-#include <string.h>
 #include <x86info.h>
 #include <amd.h>
 #include <intel.h>
@@ -61,145 +60,206 @@ unsigned int enum_caches(const struct cpudata *cpu, struct cache_info *c,
 	return n;
 }
 
-struct llc {
-	unsigned int level;
-	unsigned int shift;	/* APIC ID bits below the sharing domain */
-	unsigned long long kb;
-	unsigned int id;	/* x2APIC ID, or the best the CPU reports */
-	unsigned int index;
+struct cache_member {
+	struct cache_info cache;
+	unsigned int base;	/* APIC ID with the cache's sharing bits cleared */
+	unsigned int shift;
+	unsigned int cpu;
 };
 
-/* Find the last-level data/unified cache and the APIC ID of this CPU. */
-static int get_llc(const struct cpudata *cpu, struct llc *llc)
+static bool cache_apic_id(const struct cpudata *cpu, unsigned int *id)
 {
-	struct cache_info c[MAX_DETERMINISTIC_CACHES];
-	unsigned int n = enum_caches(cpu, c, ARRAY_SIZE(c)), i;
-	unsigned int share = 0, ebx, edx;
+	unsigned int ebx;
 
-	memset(llc, 0, sizeof(*llc));
-	for (i = 0; i < n; i++) {
-		if (c[i].type == 2 || c[i].level < llc->level)
-			continue;
-		llc->level = c[i].level;
-		llc->kb = c[i].kb;
-		share = c[i].sharing;
-	}
-	if (!llc->level)
-		return 0;
-	llc->shift = get_count_order(share);
-
-	if (cpu->topology == TOPOLOGY_X2APIC) {
-		cpuid_count(cpu->number, cpu->x2apic_leaf, 0, NULL, NULL, NULL, &edx);
-		llc->id = edx;
-	} else {
-		struct amd_threads t;
-
-		if (cpu->vendor == VENDOR_AMD && amd_thread_info(cpu, &t) &&
-		    t.topoext) {
-			llc->id = t.ext_apic_id;
-		} else {
-			cpuid(cpu->number, 1, NULL, &ebx, NULL, NULL);
-			llc->id = ebx >> 24;
-		}
-	}
-	return 1;
+	if (cpu->topology == TOPOLOGY_X2APIC)
+		return !cpuid_count(cpu->number, cpu->x2apic_leaf, 0,
+				    NULL, NULL, NULL, id);
+	if (cpu->vendor == VENDOR_AMD && cpu->maxei >= 0x8000001e &&
+	    (cpu->eflags_ecx & AMD_ECX_TOPOEXT))
+		return !cpuid(cpu->number, 0x8000001e, id, NULL, NULL, NULL);
+	if (cpuid(cpu->number, 1, NULL, &ebx, NULL, NULL))
+		return false;
+	*id = ebx >> 24;
+	return true;
 }
 
-static int compare_llc(const void *left, const void *right)
+static unsigned int cache_share_shift(const struct cpudata *cpu,
+				     const struct cache_info *cache)
 {
-	const struct llc *a = left, *b = right;
-	unsigned int a_domain, b_domain;
+	/* Early Zen uses APIC ID bit 3 for the L3's core complex. */
+	if (cache->level == 3 && cache->sharing <= 8 && cpu->vendor == VENDOR_AMD &&
+	    family(cpu) == 0x17 && model(cpu) <= 0x1f)
+		return 3;
+	return get_count_order(cache->sharing);
+}
 
-	if (a->level != b->level)
-		return a->level < b->level ? -1 : 1;
+static int compare_cache_group(const struct cache_member *a,
+			       const struct cache_member *b)
+{
+	if (a->cache.level != b->cache.level)
+		return a->cache.level < b->cache.level ? -1 : 1;
+	if (a->cache.type != b->cache.type)
+		return a->cache.type < b->cache.type ? -1 : 1;
+	if (a->base != b->base)
+		return a->base < b->base ? -1 : 1;
 	if (a->shift != b->shift)
 		return a->shift < b->shift ? -1 : 1;
-	a_domain = a->id >> a->shift;
-	b_domain = b->id >> b->shift;
-	if (a_domain != b_domain)
-		return a_domain < b_domain ? -1 : 1;
-	return (a->index > b->index) - (a->index < b->index);
+	/* Keep overlapping domains with different cache parameters distinct. */
+	if (a->cache.sharing != b->cache.sharing)
+		return a->cache.sharing < b->cache.sharing ? -1 : 1;
+	if (a->cache.kb != b->cache.kb)
+		return a->cache.kb < b->cache.kb ? -1 : 1;
+	if (a->cache.ways != b->cache.ways)
+		return a->cache.ways < b->cache.ways ? -1 : 1;
+	if (a->cache.line != b->cache.line)
+		return a->cache.line < b->cache.line ? -1 : 1;
+	return 0;
 }
 
-static bool same_llc(const struct llc *a, const struct llc *b)
+static int compare_cache_member(const void *left, const void *right)
 {
-	return a->level == b->level && a->shift == b->shift &&
-	       (a->id >> a->shift) == (b->id >> b->shift);
+	const struct cache_member *a = left, *b = right;
+	int group = compare_cache_group(a, b);
+
+	if (group)
+		return group;
+	return (a->cpu > b->cpu) - (a->cpu < b->cpu);
 }
 
-/* Print "0-3,8" style ranges for the CPUs in cpus[] selected by idx[]. */
-static void print_cpu_ranges(const struct cpudata *cpus, const struct llc *members,
-			     unsigned int count)
+struct cache_group {
+	const struct cache_member *first;	/* lowest-numbered member */
+	unsigned int count;
+};
+
+static int compare_cache_order(const void *left, const void *right)
+{
+	const struct cache_member *a = ((const struct cache_group *)left)->first;
+	const struct cache_member *b = ((const struct cache_group *)right)->first;
+
+	if (a->cache.level != b->cache.level)
+		return a->cache.level < b->cache.level ? -1 : 1;
+	if (a->cache.type != b->cache.type)
+		return a->cache.type < b->cache.type ? -1 : 1;
+	return (a->cpu > b->cpu) - (a->cpu < b->cpu);
+}
+
+void for_each_cache_group(const struct cpudata *cpus, unsigned int n,
+			  cache_group_fn emit, void *arg)
+{
+	struct cache_member *members = NULL;
+	struct cache_group *groups;
+	unsigned int *ids;
+	unsigned int i, j, count = 0, capacity = 0, ngroups = 0;
+
+	for (i = 0; i < n; i++) {
+		const struct cpudata *cpu = &cpus[i];
+		struct cache_info caches[MAX_DETERMINISTIC_CACHES];
+		unsigned int ncache = enum_caches(cpu, caches, ARRAY_SIZE(caches));
+		unsigned int apic_id;
+
+		if (!ncache || !cache_apic_id(cpu, &apic_id))
+			continue;
+		for (j = 0; j < ncache; j++) {
+			const struct cache_info *cache = &caches[j];
+			unsigned int shift;
+
+			if (!cache->level || cache->type > 3)
+				continue;
+			shift = cache_share_shift(cpu, cache);
+			if (count == capacity) {
+				capacity = capacity ? capacity * 2 : n;
+				members = xrealloc(members, capacity, sizeof(*members));
+			}
+			members[count++] = (struct cache_member){
+				.cache = *cache,
+				.base = (apic_id >> shift) << shift,
+				.shift = shift,
+				.cpu = cpu->number,
+			};
+		}
+	}
+
+	if (!count)
+		return;
+	ids = xrealloc(NULL, n, sizeof(*ids));
+	groups = xrealloc(NULL, count, sizeof(*groups));
+	qsort(members, count, sizeof(*members), compare_cache_member);
+	for (i = 0; i < count; i = j) {
+		for (j = i + 1; j < count; j++)
+			if (compare_cache_group(&members[i], &members[j]))
+				break;
+		groups[ngroups++] = (struct cache_group){ &members[i], j - i };
+	}
+	qsort(groups, ngroups, sizeof(*groups), compare_cache_order);
+	for (i = 0; i < ngroups; i++) {
+		const struct cache_member *m = groups[i].first;
+		unsigned int used = 0;
+
+		for (j = 0; j < groups[i].count; j++)
+			if (!used || ids[used - 1] != m[j].cpu)
+				ids[used++] = m[j].cpu;
+		emit(&m->cache, ids, used, arg);
+	}
+	free(groups);
+	free(ids);
+	free(members);
+}
+
+const char *cache_type_name(unsigned int type)
+{
+	switch (type) {
+	case 1:
+		return "data";
+	case 2:
+		return "instruction";
+	case 3:
+		return "unified";
+	default:
+		return "unknown";
+	}
+}
+
+/* Print "0-3,8" style ranges from sorted CPU IDs. */
+static void print_cpu_ranges(const unsigned int *ids, unsigned int count)
 {
 	unsigned int i = 0;
 
 	while (i < count) {
-		unsigned int first = cpus[members[i].index].number, last = first;
+		unsigned int first = ids[i], last = first;
 
-		while (i + 1 < count && cpus[members[i + 1].index].number == last + 1)
-			last = cpus[members[++i].index].number;
-		printf("%s%u", first != cpus[members[0].index].number ? "," : "", first);
+		while (i + 1 < count && ids[i + 1] == last + 1)
+			last = ids[++i];
+		printf("%s%u", first != ids[0] ? "," : "", first);
 		if (last != first)
 			printf("-%u", last);
 		i++;
 	}
 }
 
-/* List which CPUs share each last-level cache instance. */
+static void print_cache_group(const struct cache_info *cache, const unsigned int *ids,
+			      unsigned int n, void *arg)
+{
+	bool *started = arg;
+	char size[24];
+
+	if (!*started) {
+		puts(opts.nr_cpu_list ? "Selected CPUs' cache sharing:" : "Cache sharing:");
+		*started = true;
+	}
+
+	printf("\tL%u %s %s shared by CPUs ", cache->level, cache_type_name(cache->type),
+	       format_cache_size(cache->kb, size, sizeof(size)));
+	print_cpu_ranges(ids, n);
+	putchar('\n');
+}
+
 void show_cache_sharing(const struct cpudata *cpus, unsigned int n)
 {
-	struct llc *info = malloc(n * sizeof(*info));
-	struct {
-		unsigned int start, count;
-	} *group = calloc(n, sizeof(*group));
-	unsigned int i, end, used = 0, groups = 0;
-	bool mixed_levels = false;
+	bool started = false;
 
-	if (!info || !group) {
-		perror("malloc");
-		exit(EXIT_FAILURE);
-	}
-
-	for (i = 0; i < n; i++) {
-		if (get_llc(&cpus[i], &info[used]))
-			info[used++].index = i;
-	}
-	qsort(info, used, sizeof(*info), compare_llc);
-
-	for (i = 0; i < used; i = end) {
-		for (end = i + 1; end < used && same_llc(&info[i], &info[end]); end++)
-			;
-		group[info[i].index].start = i;
-		group[info[i].index].count = end - i;
-		mixed_levels |= info[i].level != info[0].level;
-		groups++;
-	}
-
-	if (groups) {
-		printf("%s: ", opts.nr_cpu_list ? "Selected CPUs' last-level cache" :
-		       "Last-level cache");
-		if (!mixed_levels)
-			printf("L%u, ", info[0].level);
-		printf("%u instance%s\n", groups, groups == 1 ? "" : "s");
-		for (i = 0; i < n; i++) {
-			const struct llc *members = &info[group[i].start];
-			char size[24];
-
-			if (!group[i].count)
-				continue;
-			printf("\t");
-			if (mixed_levels)
-				printf("L%u ", members->level);
-			printf("%s shared by CPUs ",
-			       format_cache_size(members->kb, size, sizeof(size)));
-			print_cpu_ranges(cpus, members, group[i].count);
-			printf("\n");
-		}
-
-		printf("\n");
-	}
-	free(info);
-	free(group);
+	for_each_cache_group(cpus, n, print_cache_group, &started);
+	if (started)
+		putchar('\n');
 }
 
 unsigned int enum_legacy_caches(const struct cpudata *cpu, struct cache_info *c,

@@ -4,6 +4,13 @@
   "threads": 2,
   "sockets": 1,
   "cores": 2,
+  "cache_groups": [
+    { "level": 1, "type": "data", "size_kb": 32, "cpus": [0] },
+    { "level": 1, "type": "data", "size_kb": 32, "cpus": [1] },
+    { "level": 1, "type": "instruction", "size_kb": 32, "cpus": [0] },
+    { "level": 1, "type": "instruction", "size_kb": 32, "cpus": [1] },
+    { "level": 2, "type": "unified", "size_kb": 4096, "cpus": [0, 1] }
+  ],
   "cpus": [
     {
       "cpu": 0,
