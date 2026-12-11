@@ -88,7 +88,7 @@ Show a summary of options.
 .TP
 .B \-\-isa\-level
 Show the highest x86-64 psABI level verified on every queried CPU, from the
-baseline (x86-64) through x86-64-v4. Report the first CPU and requirement that
+baseline (x86-64) through x86-64-v4, except CPUs skipped as below. Report the first CPU and requirement that
 block the next level. The checks use CPUID and, for v3 and v4, the register
 state the OS enables in XCR0. The baseline assumes a 64-bit Linux userspace.
 If XCR0 is unavailable, including in older captures, the report cannot
@@ -182,7 +182,10 @@ and
 .IR blocker .
 The top-level object includes
 .I limiting_cpu
-when there is a blocker.
+when there is a blocker, and
+.IR skipped_cpus ,
+an array of the CPU IDs left out because their XCR0 could not be read,
+when there are any.
 .TP
 .B \-\-mhz
 Measure the TSC rate, which is the CPU clock on older CPUs, over a tenth of a

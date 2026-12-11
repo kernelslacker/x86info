@@ -226,6 +226,15 @@ sed '/^CPU #2:$/a XCR0: 0xe7' "$pair" > "$tmp/one-xcr0.dump"
 X86INFO_CPUID_DUMP=$tmp/one-xcr0.dump "$bin" --isa-level > "$tmp/out"
 grep -qx 'Highest verified ISA level: x86-64-v4' "$tmp/out"
 grep -qx 'CPU #0 skipped: XCR0 unavailable' "$tmp/out"
+X86INFO_CPUID_DUMP=$tmp/one-xcr0.dump "$bin" --isa-level --json > "$tmp/out"
+python3 - "$tmp/out" <<'PY'
+import json
+import sys
+
+with open(sys.argv[1], encoding="utf-8") as fixture:
+    report = json.load(fixture)
+assert report["isa_level"] == {"highest_verified": "x86-64-v4", "skipped_cpus": [0]}
+PY
 
 # Capturing must preserve the XCR0 of each CPU.
 X86INFO_CPUID_DUMP=$tmp/isa.dump "$bin" --capture > "$tmp/isa-cap.dump"

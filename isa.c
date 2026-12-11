@@ -110,7 +110,7 @@ const char *isa_level_name(unsigned int level)
  * CPUs share one feature set, so a failed XCR0 read (e.g. a CPU outside our
  * cpuset) says nothing if another CPU could be read.
  */
-static bool isa_skipped(const struct cpudata *cpus, unsigned int n,
+bool isa_skipped(const struct cpudata *cpus, unsigned int n,
 			const struct cpudata *cpu)
 {
 	unsigned int i;
