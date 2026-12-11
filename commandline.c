@@ -21,6 +21,7 @@ enum {
 	OPT_CONNECTOR,
 	OPT_CPU_LIST,
 	OPT_DEBUG,
+	OPT_ISA_LEVEL,
 	OPT_JSON,
 	OPT_SHOW_MACHINE_CHECK,
 	OPT_MHZ,
@@ -44,6 +45,7 @@ static struct option long_options[] = {
 	{ "debug",              no_argument, NULL, OPT_DEBUG },
 	{ "flags",              no_argument, NULL, 'f' },
 	{ "help",               no_argument, NULL, 'h' },
+	{ "isa-level",          no_argument, NULL, OPT_ISA_LEVEL },
 	{ "json",               no_argument, NULL, OPT_JSON },
 	{ "mhz",                no_argument, NULL, OPT_MHZ },
 	{ "microcode",          no_argument, NULL, OPT_MICROCODE },
@@ -71,11 +73,12 @@ static const char *const help_text[] = {
 	[OPT_APIC] = "Dump the local APIC registers (root)",
 	[OPT_BIOS] = "Show BIOS information (root)",
 	[OPT_BUGS] = "Show known CPU bugs",
-	[OPT_CAPTURE] = "Write replayable CPUID, TSC rate, microcode, and MSR data",
+	[OPT_CAPTURE] = "Write replayable CPUID, TSC rate, microcode, XCR0, and MSR data",
 	[OPT_CONNECTOR] = "Show the CPU socket or slot type",
 	[OPT_CPU_LIST] = "Query only the specified CPU IDs or ranges (e.g. 0,4-7)",
 	[OPT_DEBUG] = "Show extra debugging output",
-	[OPT_JSON] = "Print identity, topology, features and caches as JSON; other output options are ignored",
+	[OPT_ISA_LEVEL] = "Show the highest usable x86-64 ISA level and what limits it",
+	[OPT_JSON] = "Print identity, topology, features and caches as JSON; also accepts --isa-level",
 	[OPT_SHOW_MACHINE_CHECK] = "Show machine check exception information (root)",
 	[OPT_MHZ] = "Measure the TSC rate and, with readable APERF/MPERF, the core clock after a 6-second warm-up",
 	[OPT_MICROCODE] = "Show the microcode revision (AMD MSR fallback requires root)",
@@ -180,6 +183,9 @@ void parse_command_line(int argc, char **argv)
 			case OPT_DEBUG:  /* --debug */
 				opts.debug = 1;
 				break;
+			case OPT_ISA_LEVEL:
+				opts.show_isa_level = 1;
+				break;
 			case OPT_JSON:  /* --json */
 				opts.json = 1;
 				opts.show_microcode = 1;
@@ -220,6 +226,7 @@ void parse_command_line(int argc, char **argv)
 	}
 
 	if (all && !opts.json) {
+		opts.show_isa_level = 1;
 		if (is_root()) {
 			opts.show_apic = 1;
 			opts.show_bios = 1;

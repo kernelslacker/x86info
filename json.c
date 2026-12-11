@@ -101,6 +101,26 @@ static void json_caches(const struct cpudata *cpu)
 	printf("%s]", n ? "\n      " : "");
 }
 
+static void json_isa_level(const struct cpudata *cpu, bool summary)
+{
+	const char *level = isa_level_name(cpu->isa.level);
+
+	printf("{ \"highest_verified\": ");
+	if (level)
+		json_string(level);
+	else
+		fputs("null", stdout);
+	if (cpu->isa.blocker) {
+		printf(", \"next_level\": ");
+		json_string(isa_level_name(cpu->isa.level + 1));
+		printf(", \"blocker\": ");
+		json_string(cpu->isa.blocker);
+		if (summary)
+			printf(", \"limiting_cpu\": %u", cpu->number);
+	}
+	printf(" }");
+}
+
 static void json_cpu(const struct cpudata *cpu)
 {
 	struct flag_list flags = collect_feature_flags(cpu);
@@ -132,6 +152,10 @@ static void json_cpu(const struct cpudata *cpu)
 	if (cpu->topology != TOPOLOGY_NONE)
 		printf(",\n      \"topology\": { \"package\": %u, \"core\": %u }",
 		       cpu->phys_proc_id, cpu->cpu_core_id);
+	if (opts.show_isa_level) {
+		printf(",\n      \"isa_level\": ");
+		json_isa_level(cpu, false);
+	}
 	printf(",\n      \"features\": [");
 	for (i = 0; i < flags.count; i++) {
 		printf("%s", i ? ", " : "");
@@ -151,6 +175,10 @@ void print_json(const struct cpudata *cpus, unsigned int n, bool partial)
 	       JSON_SCHEMA_VERSION);
 	json_string(__stringify(VERSION));
 	printf(",\n  \"partial\": %s,\n  \"threads\": %u", partial ? "true" : "false", n);
+	if (opts.show_isa_level) {
+		printf(",\n  \"isa_level\": ");
+		json_isa_level(isa_limiting_cpu(cpus, n), true);
+	}
 	if (cpus[0].topology != TOPOLOGY_NONE) {
 		unsigned int sockets, cores;
 

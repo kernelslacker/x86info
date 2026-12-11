@@ -63,6 +63,22 @@ int host_microcode_version(unsigned int cpu, unsigned long long *ver)
 	return ret;
 }
 
+bool host_xcr0(const struct cpudata *cpu, unsigned long long *value)
+{
+	const unsigned int xsave = (1u << 26) | (1u << 27);
+	unsigned int ecx, eax, edx;
+
+	if (!cpu->cpuid_level || (cpu->flags_ecx & xsave) != xsave)
+		return false;
+	/* Check OSXSAVE locally after binding, before executing XGETBV. */
+	if (native_cpuid(cpu->number, 1, NULL, NULL, &ecx, NULL) ||
+	    (ecx & xsave) != xsave)
+		return false;
+	asm volatile("xgetbv" : "=a" (eax), "=d" (edx) : "c" (0));
+	*value = ((unsigned long long)edx << 32) | eax;
+	return true;
+}
+
 int host_can_measure(void)
 {
 	return 1;

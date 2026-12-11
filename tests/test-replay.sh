@@ -36,6 +36,7 @@ for line in \
 	'eax in: 0x1, eax = 0 ebx = 0 ecx = 0 edx = 078bfbfg' \
 	'eax in: 0x1, ecx in: 0x2, eax = 0 ebx = 0 ecx = 0 edx = 100000000' \
 	'MHz: 12abc' 'MHz: 4294967296' \
+	'XCR0: 0x6 junk' 'XCR0: 0x10000000000000000' \
 	'MSR 0x8b: 0x123 junk' 'MSR 0x8b: 0x10000000000000000' \
 	'CPU #0: bogus' 'CPU #-1:' 'CPU #8192:'
 do
@@ -183,3 +184,73 @@ for selection in '' '--cpu-list=0'; do
 	X86INFO_CPUID_DUMP=$pair "$bin" --json $selection > "$tmp/out"
 	grep -q '"core_type": "Performance"' "$tmp/out"
 done
+
+# CPUID alone cannot prove AVX usability, even if the CPU supports AVX-512.
+X86INFO_CPUID_DUMP=$pair "$bin" --isa-level > "$tmp/out"
+grep -qx 'Highest verified ISA level: x86-64-v2' "$tmp/out"
+grep -qx 'CPU #0 blocks x86-64-v3: XCR0 unavailable' "$tmp/out"
+
+# A CPU with just XMM/YMM state enabled limits a selection that also has v4.
+{
+	printf 'XCR0: 0xe7\n'
+	sed '/^CPU #2:$/a XCR0: 0x7' "$pair"
+} > "$tmp/isa.dump"
+X86INFO_CPUID_DUMP=$tmp/isa.dump "$bin" --isa-level > "$tmp/out"
+grep -qx 'Highest verified ISA level: x86-64-v3' "$tmp/out"
+grep -qx 'CPU #2 blocks x86-64-v4: XCR0 opmask state' "$tmp/out"
+X86INFO_CPUID_DUMP=$tmp/isa.dump "$bin" --isa-level --json > "$tmp/isa.json"
+X86INFO_CPUID_DUMP=$tmp/isa.dump "$bin" --isa-level --json --cpu-list=0,4 \
+	> "$tmp/selected.json" 2> "$tmp/selection.err"
+python3 - "$tmp/isa.json" "$tmp/selected.json" <<'PY'
+import json
+import sys
+
+with open(sys.argv[1], encoding="utf-8") as fixture:
+    report = json.load(fixture)
+assert report["isa_level"] == {
+    "highest_verified": "x86-64-v3",
+    "next_level": "x86-64-v4",
+    "blocker": "XCR0 opmask state",
+    "limiting_cpu": 2,
+}
+assert report["cpus"][0]["isa_level"] == {"highest_verified": "x86-64-v4"}
+assert report["cpus"][1]["isa_level"]["highest_verified"] == "x86-64-v3"
+with open(sys.argv[2], encoding="utf-8") as fixture:
+    selected = json.load(fixture)
+assert selected["partial"]
+assert selected["isa_level"] == {"highest_verified": "x86-64-v4"}
+PY
+
+# An unreadable XCR0 on one CPU must not lower the overall result.
+sed '/^CPU #2:$/a XCR0: 0xe7' "$pair" > "$tmp/one-xcr0.dump"
+X86INFO_CPUID_DUMP=$tmp/one-xcr0.dump "$bin" --isa-level > "$tmp/out"
+grep -qx 'Highest verified ISA level: x86-64-v4' "$tmp/out"
+grep -qx 'CPU #0 skipped: XCR0 unavailable' "$tmp/out"
+
+# Capturing must preserve the XCR0 of each CPU.
+X86INFO_CPUID_DUMP=$tmp/isa.dump "$bin" --capture > "$tmp/isa-cap.dump"
+X86INFO_CPUID_DUMP=$tmp/isa-cap.dump "$bin" --isa-level --json > "$tmp/isa-cap.json"
+cmp "$tmp/isa.json" "$tmp/isa-cap.json"
+
+# Keep the distinction between disabled OSXSAVE and an incomplete XCR0.
+sed 's/ecx = 7ed8320b/ecx = 76d8320b/' "$tmp/isa.dump" > "$tmp/no-osxsave.dump"
+X86INFO_CPUID_DUMP=$tmp/no-osxsave.dump "$bin" --isa-level > "$tmp/out"
+grep -qx 'CPU #0 blocks x86-64-v3: OSXSAVE' "$tmp/out"
+sed 's/XCR0: 0xe7/XCR0: 0x3/' "$tmp/isa.dump" > "$tmp/no-ymm.dump"
+X86INFO_CPUID_DUMP=$tmp/no-ymm.dump "$bin" --isa-level > "$tmp/out"
+grep -qx 'CPU #0 blocks x86-64-v3: XCR0 YMM state' "$tmp/out"
+sed 's/ebx = f1bf97ab/ebx = 71bf97ab/' "$tmp/isa.dump" > "$tmp/no-avx512vl.dump"
+X86INFO_CPUID_DUMP=$tmp/no-avx512vl.dump "$bin" --isa-level > "$tmp/out"
+grep -qx 'CPU #0 blocks x86-64-v4: AVX512VL' "$tmp/out"
+
+# Older CPUs identify the missing instruction or the lack of long mode.
+X86INFO_CPUID_DUMP=$fixture "$bin" --isa-level > "$tmp/out"
+grep -qx 'Highest verified ISA level: x86-64-v2' "$tmp/out"
+grep -qx 'CPU #0 blocks x86-64-v3: AVX' "$tmp/out"
+X86INFO_CPUID_DUMP=$debug_fixture "$bin" --isa-level > "$tmp/out"
+grep -qx 'Highest verified ISA level: x86-64' "$tmp/out"
+grep -qx 'CPU #0 blocks x86-64-v2: SSE4.1' "$tmp/out"
+X86INFO_CPUID_DUMP=$dir/dumps/intel/intel-pentium3-katmai.dump \
+	"$bin" --isa-level > "$tmp/out"
+grep -qx 'Highest verified ISA level: none' "$tmp/out"
+grep -qx 'CPU #0 blocks x86-64: long mode' "$tmp/out"

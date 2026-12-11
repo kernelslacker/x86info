@@ -234,6 +234,8 @@ static int fill_in_cpu_info(struct cpudata *cpu)
 	get_core_type(cpu);
 	cpu->MHz = 0;
 	get_feature_flags(cpu);
+	if (opts.show_isa_level && !opts.capture)
+		cpu->isa = get_isa_level(cpu);
 	identify(cpu);
 	if (opts.show_microcode)
 		get_microcode(cpu);
@@ -427,6 +429,9 @@ static int display_cpus(struct cpudata *cpus, unsigned int n, bool partial)
 	if (opts.show_cacheinfo)
 		show_cache_sharing(cpus, n);
 
+	if (opts.show_isa_level)
+		show_isa_level(cpus, n, partial);
+
 	display_topology(&cpus[0], n, partial);
 
 	if (report) {
@@ -485,6 +490,8 @@ static int capture_cpus(struct cpudata *cpus, unsigned int n)
 	if (is_root())
 		printf("root\n");
 	for (i = 0; i < n; i++) {
+		unsigned long long xcr0;
+
 		printf("CPU #%u:\n", cpus[i].number);
 		if (dump_all_cpuid(&cpus[i]))
 			return -1;
@@ -492,6 +499,8 @@ static int capture_cpus(struct cpudata *cpus, unsigned int n)
 			printf("MHz: %u\n", cpus[i].MHz);
 		if (cpus[i].microcode)
 			printf("Microcode: 0x%llx\n", cpus[i].microcode);
+		if (host_xcr0(&cpus[i], &xcr0))
+			printf("XCR0: 0x%llx\n", xcr0);
 		capture_msr_emit(cpus[i].number);
 	}
 	return 0;

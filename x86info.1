@@ -54,8 +54,8 @@ the sharing summary covers the selected CPUs.
 Write a dump of every selected CPU in the replay format used by the test
 suite, instead of the report: the raw CPUID leaves, the measured TSC rate
 (as with
-.BR \-\-mhz )
-the microcode revision when available, and the MSRs read by the other
+.BR \-\-mhz ),
+the microcode revision and XCR0 when available, and the MSRs read by the other
 options given, such as
 .BR \-\-pm ", " \-\-mtrr " or " \-m .
 Attach the output to a bug report so the problem can be reproduced without
@@ -83,9 +83,21 @@ when advertised.
 .BR \-h ", " \-\-help
 Show a summary of options.
 .TP
+.B \-\-isa\-level
+Show the highest x86-64 psABI level verified on every queried CPU, from the
+baseline (x86-64) through x86-64-v4. Report the first CPU and requirement that
+block the next level. The checks use CPUID and, for v3 and v4, the register
+state the OS enables in XCR0. The baseline assumes a 64-bit Linux userspace.
+If XCR0 is unavailable, including in older captures, the report cannot
+verify v3 or v4. A CPU whose XCR0 cannot be read is left out of the overall
+result when another CPU's XCR0 can be read. With a partial CPU selection the result covers only the
+CPUs that were successfully queried.
+.TP
 .B \-\-json
 Print one JSON document containing CPU identity, topology, features, and
-caches. CPU selection still applies. Text-report options are ignored.
+caches. CPU selection and
+.B \-\-isa\-level
+still apply. Text-report options are ignored.
 .B \-\-json
 and
 .B \-\-capture
@@ -140,6 +152,21 @@ and
 Legacy cache records use null for geometry or sharing values that CPUID
 does not report.
 The schema version changes only when a field is removed or renamed.
+.PP
+With
+.BR \-\-isa\-level ,
+an
+.I isa_level
+object appears at the top level and for each CPU.
+.I highest_verified
+is the level name, or null if the baseline could not be verified.
+Below v4, the object also includes
+.I next_level
+and
+.IR blocker .
+The top-level object includes
+.I limiting_cpu
+when there is a blocker.
 .TP
 .B \-\-mhz
 Measure the TSC rate, which is the CPU clock on older CPUs, over a tenth of a

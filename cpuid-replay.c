@@ -8,6 +8,7 @@
  *  such line apply to every CPU.
  *  An optional "MHz: N" line gives the TSC rate a live run would measure.
  *  "Microcode: 0xVERSION" follows the same CPU scope as "MHz: N".
+ *  "XCR0: 0xVALUE" records the enabled XSTATE components in the same scope.
  *  "MSR 0xADDR: 0xVALUE" records a register and follows the same CPU scope.
  *  A "root" line enables root-only output for the entire dump.
  */
@@ -57,6 +58,11 @@ static struct {
 	unsigned long long version;
 	bool present;
 } microcode[MAX_CPUS + 1];
+
+static struct {
+	unsigned long long value;
+	bool present;
+} xcr0[MAX_CPUS + 1];
 
 static unsigned int *cpu_ids;
 static unsigned int nr_cpu_ids;
@@ -238,7 +244,7 @@ static void replay_load(void)
 		struct replay_entry e = { .cpu = current };
 		struct replay_msr msr = { .cpu = current };
 		unsigned int cpu, mhz;
-		unsigned long long version;
+		unsigned long long value;
 		const char *p = line;
 
 		lineno++;
@@ -286,12 +292,24 @@ static void replay_load(void)
 
 		p = line;
 		if (consume(&p, "Microcode: 0x") &&
-		    parse_number(&p, 16, ULLONG_MAX, &version) && at_end(p)) {
+		    parse_number(&p, 16, ULLONG_MAX, &value) && at_end(p)) {
 			unsigned int slot = current == ALL_CPUS ? MAX_CPUS : (unsigned int)current;
 
 			if (!microcode[slot].present || current == ALL_CPUS) {
-				microcode[slot].version = version;
+				microcode[slot].version = value;
 				microcode[slot].present = true;
+			}
+			continue;
+		}
+
+		p = line;
+		if (consume(&p, "XCR0: 0x") &&
+		    parse_number(&p, 16, ULLONG_MAX, &value) && at_end(p)) {
+			unsigned int slot = current == ALL_CPUS ? MAX_CPUS : (unsigned int)current;
+
+			if (!xcr0[slot].present || current == ALL_CPUS) {
+				xcr0[slot].value = value;
+				xcr0[slot].present = true;
 			}
 			continue;
 		}
@@ -425,6 +443,19 @@ int host_microcode_version(unsigned int cpu, unsigned long long *ver)
 		return 0;
 	*ver = microcode[cpu].version;
 	return 1;
+}
+
+bool host_xcr0(const struct cpudata *cpu, unsigned long long *value)
+{
+	unsigned int slot = cpu->number;
+
+	replay_load();
+	if (slot >= MAX_CPUS || !xcr0[slot].present)
+		slot = MAX_CPUS;
+	if (!xcr0[slot].present)
+		return false;
+	*value = xcr0[slot].value;
+	return true;
 }
 
 int host_can_measure(void)

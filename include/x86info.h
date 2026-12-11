@@ -65,6 +65,18 @@ enum connector {
 #define TOPOLOGY_LEGACY	1	/* CPUID 1 / 4 derived */
 #define TOPOLOGY_X2APIC	2	/* CPUID 0x1F / 0xB */
 
+enum xcr0_status {
+	XCR0_NOT_NEEDED,
+	XCR0_READ,
+	XCR0_UNREADABLE,
+};
+
+struct isa_level {
+	unsigned int level;	/* highest verified level, 0 below the baseline */
+	const char *blocker;	/* first unmet requirement for the next level */
+	enum xcr0_status xcr0;
+};
+
 struct cpudata {
 	unsigned int number;
 	enum vendor vendor;
@@ -94,6 +106,7 @@ struct cpudata {
 	unsigned int MHz;		/* TSC rate */
 	unsigned int core_MHz;		/* from APERF/MPERF, 0 if unknown */
 	unsigned long long microcode;	/* 0 if unavailable */
+	struct isa_level isa;
 	/* Intel specific bits */
 	unsigned int brand;
 	unsigned int intel_cpuid4_cores; /* CPUID 4 package core count */
@@ -230,6 +243,10 @@ unsigned int enum_caches(const struct cpudata *cpu, struct cache_info *c,
 unsigned int enum_legacy_caches(const struct cpudata *cpu, struct cache_info *c,
 				unsigned int max);
 void print_json(const struct cpudata *cpus, unsigned int n, bool partial);
+struct isa_level get_isa_level(const struct cpudata *cpu);
+const char *isa_level_name(unsigned int level);
+const struct cpudata *isa_limiting_cpu(const struct cpudata *cpus, unsigned int n);
+void show_isa_level(const struct cpudata *cpus, unsigned int n, bool partial);
 void show_cache_sharing(const struct cpudata *cpus, unsigned int n);
 const char *format_cache_size(unsigned long long kb, char *buf, size_t len);
 void show_header(struct cpudata *cpu);
@@ -302,6 +319,7 @@ bool is_root(void);
 /* Probes of the running machine; a replay build answers without them. */
 int host_longnop(void);			/* 1 yes, 0 no, -1 unknown */
 int host_microcode_version(unsigned int cpu, unsigned long long *ver);
+bool host_xcr0(const struct cpudata *cpu, unsigned long long *value);
 unsigned int host_recorded_MHz(unsigned int cpu); /* replay only, else 0 */
 int host_can_measure(void);		/* may time or read counters */
 
@@ -323,6 +341,7 @@ struct options {
 	unsigned int show_cpuid;
 	unsigned int show_mptable;
 	unsigned int show_feature_flags;
+	unsigned int show_isa_level;
 	unsigned int show_MHz;
 	unsigned int show_addr_sizes;
 	unsigned int all_cpus;
