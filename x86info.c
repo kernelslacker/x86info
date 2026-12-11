@@ -427,7 +427,7 @@ static int display_cpus(struct cpudata *cpus, unsigned int n, bool partial)
 	}
 
 	if (opts.show_cacheinfo)
-		show_cache_sharing(cpus, n);
+		show_cache_sharing(cpus, n, partial);
 
 	if (opts.show_isa_level)
 		show_isa_level(cpus, n, partial);

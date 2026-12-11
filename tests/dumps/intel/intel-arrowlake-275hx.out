@@ -60,62 +60,10 @@ Address sizes : 42 bits physical, 48 bits virtual
 3.07GHz TSC frequency. Run as root for the core clock.
 
 Cache sharing:
-	L1 data 48KB shared by CPUs 0
-	L1 data 48KB shared by CPUs 1
-	L1 data 48KB shared by CPUs 2
-	L1 data 48KB shared by CPUs 3
-	L1 data 48KB shared by CPUs 4
-	L1 data 48KB shared by CPUs 5
-	L1 data 48KB shared by CPUs 6
-	L1 data 48KB shared by CPUs 7
-	L1 data 32KB shared by CPUs 8
-	L1 data 32KB shared by CPUs 9
-	L1 data 32KB shared by CPUs 10
-	L1 data 32KB shared by CPUs 11
-	L1 data 32KB shared by CPUs 12
-	L1 data 32KB shared by CPUs 13
-	L1 data 32KB shared by CPUs 14
-	L1 data 32KB shared by CPUs 15
-	L1 data 32KB shared by CPUs 16
-	L1 data 32KB shared by CPUs 17
-	L1 data 32KB shared by CPUs 18
-	L1 data 32KB shared by CPUs 19
-	L1 data 32KB shared by CPUs 20
-	L1 data 32KB shared by CPUs 21
-	L1 data 32KB shared by CPUs 22
-	L1 data 32KB shared by CPUs 23
-	L1 instruction 64KB shared by CPUs 0
-	L1 instruction 64KB shared by CPUs 1
-	L1 instruction 64KB shared by CPUs 2
-	L1 instruction 64KB shared by CPUs 3
-	L1 instruction 64KB shared by CPUs 4
-	L1 instruction 64KB shared by CPUs 5
-	L1 instruction 64KB shared by CPUs 6
-	L1 instruction 64KB shared by CPUs 7
-	L1 instruction 64KB shared by CPUs 8
-	L1 instruction 64KB shared by CPUs 9
-	L1 instruction 64KB shared by CPUs 10
-	L1 instruction 64KB shared by CPUs 11
-	L1 instruction 64KB shared by CPUs 12
-	L1 instruction 64KB shared by CPUs 13
-	L1 instruction 64KB shared by CPUs 14
-	L1 instruction 64KB shared by CPUs 15
-	L1 instruction 64KB shared by CPUs 16
-	L1 instruction 64KB shared by CPUs 17
-	L1 instruction 64KB shared by CPUs 18
-	L1 instruction 64KB shared by CPUs 19
-	L1 instruction 64KB shared by CPUs 20
-	L1 instruction 64KB shared by CPUs 21
-	L1 instruction 64KB shared by CPUs 22
-	L1 instruction 64KB shared by CPUs 23
-	L2 unified 3MB shared by CPUs 0
-	L2 unified 3MB shared by CPUs 1
-	L2 unified 3MB shared by CPUs 2
-	L2 unified 3MB shared by CPUs 3
-	L2 unified 3MB shared by CPUs 4
-	L2 unified 3MB shared by CPUs 5
-	L2 unified 3MB shared by CPUs 6
-	L2 unified 3MB shared by CPUs 7
+	L1 data 48KB private to each of CPUs 0-7
+	L1 data 32KB private to each of CPUs 8-23
+	L1 instruction 64KB private to each of CPUs 0-23
+	L2 unified 3MB private to each of CPUs 0-7
 	L2 unified 4MB shared by CPUs 8-11
 	L2 unified 4MB shared by CPUs 12-15
 	L2 unified 4MB shared by CPUs 16-19

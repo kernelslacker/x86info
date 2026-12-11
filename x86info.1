@@ -49,7 +49,8 @@ Show TLBs, cache sizes, cache associativity, and the CPUs sharing each
 data, instruction, or unified cache at every level. The sharing map uses
 deterministic CPUID cache information, and includes only CPUs that were
 successfully queried. A group contains a single CPU when the cache is private,
-or when no other CPU sharing it is present in the report. With
+or when no other CPU sharing it is present in the report. The text report
+combines consecutive private caches of the same kind and size into one line. With
 .B \-\-cpu\-list
 the map covers the selected CPUs.
 .TP

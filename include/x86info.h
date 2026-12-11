@@ -253,7 +253,7 @@ typedef void (*cache_group_fn)(const struct cache_info *cache,
 			       const unsigned int *ids, unsigned int count, void *arg);
 void for_each_cache_group(const struct cpudata *cpus, unsigned int n,
 			  cache_group_fn emit, void *arg);
-void show_cache_sharing(const struct cpudata *cpus, unsigned int n);
+void show_cache_sharing(const struct cpudata *cpus, unsigned int n, bool partial);
 const char *cache_type_name(unsigned int type);
 const char *format_cache_size(unsigned long long kb, char *buf, size_t len);
 void show_header(struct cpudata *cpu);

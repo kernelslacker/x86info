@@ -25,8 +25,8 @@ Address sizes : 39 bits physical, 48 bits virtual
 1.80GHz TSC frequency. Run as root for the core clock.
 
 Cache sharing:
-	L1 data 32KB shared by CPUs 0
-	L1 instruction 32KB shared by CPUs 0
+	L1 data 32KB private to CPU 0
+	L1 instruction 32KB private to CPU 0
 	L2 unified 1536KB shared by CPUs 0
 	L3 unified 4MB shared by CPUs 0
 

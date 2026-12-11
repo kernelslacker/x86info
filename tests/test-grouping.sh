@@ -45,8 +45,8 @@ grep -qx 'Found 2 CPUs of 2 kinds\.' "$tmp/out"
 test "$(grep -c '^Caches (CPUID 0x8000001D):' "$tmp/out")" -eq 2
 test "$(grep -c 'L3 unified:' "$tmp/out")" -eq 1
 grep -qx 'Cache sharing:' "$tmp/out"
-grep -q 'L3 unified 16MB shared by CPUs 0$' "$tmp/out"
-grep -q 'L2 unified 1MB shared by CPUs 2$' "$tmp/out"
+grep -q 'L3 unified 16MB private to CPU 0$' "$tmp/out"
+grep -q 'L2 unified 1MB private to each of CPUs 0,2$' "$tmp/out"
 
 # Early Zen keeps the L3's core complex boundary at APIC bit 3 even when
 # the cache reports fewer than eight threads sharing it.
