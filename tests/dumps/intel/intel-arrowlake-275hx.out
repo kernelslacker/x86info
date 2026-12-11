@@ -60,15 +60,15 @@ Address sizes : 42 bits physical, 48 bits virtual
 3.07GHz TSC frequency. Run as root for the core clock.
 
 Cache sharing:
-	L1 data 48KB private to each of CPUs 0-7
-	L1 data 32KB private to each of CPUs 8-23
-	L1 instruction 64KB private to each of CPUs 0-23
-	L2 unified 3MB private to each of CPUs 0-7
-	L2 unified 4MB shared by CPUs 8-11
-	L2 unified 4MB shared by CPUs 12-15
-	L2 unified 4MB shared by CPUs 16-19
-	L2 unified 4MB shared by CPUs 20-23
-	L3 unified 36MB shared by CPUs 0-23
+ L1 data 48KB private to each of CPUs 0-7
+ L1 data 32KB private to each of CPUs 8-23
+ L1 instruction 64KB private to each of CPUs 0-23
+ L2 unified 3MB private to each of CPUs 0-7
+ L2 unified 4MB shared by CPUs 8-11
+ L2 unified 4MB shared by CPUs 12-15
+ L2 unified 4MB shared by CPUs 16-19
+ L2 unified 4MB shared by CPUs 20-23
+ L3 unified 36MB shared by CPUs 0-23
 
 This system has 1 socket, 24 cores, 24 threads
 Hybrid: 8 Performance threads, 16 Efficiency threads

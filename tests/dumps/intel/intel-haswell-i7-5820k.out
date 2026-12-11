@@ -29,24 +29,24 @@ Address sizes : 46 bits physical, 48 bits virtual
 unknown TSC frequency. Run as root for the core clock.
 
 Cache sharing:
-	L1 data 32KB shared by CPUs 0,6
-	L1 data 32KB shared by CPUs 1,7
-	L1 data 32KB shared by CPUs 2,8
-	L1 data 32KB shared by CPUs 3,9
-	L1 data 32KB shared by CPUs 4,10
-	L1 data 32KB shared by CPUs 5,11
-	L1 instruction 32KB shared by CPUs 0,6
-	L1 instruction 32KB shared by CPUs 1,7
-	L1 instruction 32KB shared by CPUs 2,8
-	L1 instruction 32KB shared by CPUs 3,9
-	L1 instruction 32KB shared by CPUs 4,10
-	L1 instruction 32KB shared by CPUs 5,11
-	L2 unified 256KB shared by CPUs 0,6
-	L2 unified 256KB shared by CPUs 1,7
-	L2 unified 256KB shared by CPUs 2,8
-	L2 unified 256KB shared by CPUs 3,9
-	L2 unified 256KB shared by CPUs 4,10
-	L2 unified 256KB shared by CPUs 5,11
-	L3 unified 15MB shared by CPUs 0-11
+ L1 data 32KB shared by CPUs 0,6
+ L1 data 32KB shared by CPUs 1,7
+ L1 data 32KB shared by CPUs 2,8
+ L1 data 32KB shared by CPUs 3,9
+ L1 data 32KB shared by CPUs 4,10
+ L1 data 32KB shared by CPUs 5,11
+ L1 instruction 32KB shared by CPUs 0,6
+ L1 instruction 32KB shared by CPUs 1,7
+ L1 instruction 32KB shared by CPUs 2,8
+ L1 instruction 32KB shared by CPUs 3,9
+ L1 instruction 32KB shared by CPUs 4,10
+ L1 instruction 32KB shared by CPUs 5,11
+ L2 unified 256KB shared by CPUs 0,6
+ L2 unified 256KB shared by CPUs 1,7
+ L2 unified 256KB shared by CPUs 2,8
+ L2 unified 256KB shared by CPUs 3,9
+ L2 unified 256KB shared by CPUs 4,10
+ L2 unified 256KB shared by CPUs 5,11
+ L3 unified 15MB shared by CPUs 0-11
 
 This system has 1 socket, 6 cores, 12 threads (2 threads per core)

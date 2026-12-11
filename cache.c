@@ -250,7 +250,7 @@ static void print_cache_line(const struct cache_info *cache, const char *how,
 {
 	char size[24];
 
-	printf("\tL%u %s %s %s ", cache->level, cache_type_name(cache->type),
+	printf(" L%u %s %s %s ", cache->level, cache_type_name(cache->type),
 	       format_cache_size(cache->kb, size, sizeof(size)), how);
 	print_cpu_ranges(ids, n);
 	putchar('\n');

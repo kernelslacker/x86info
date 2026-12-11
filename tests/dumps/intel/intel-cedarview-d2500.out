@@ -26,8 +26,8 @@ Address sizes : 36 bits physical, 48 bits virtual
 unknown TSC frequency. Run as root for the core clock.
 
 Cache sharing:
-	L1 data 24KB private to each of CPUs 0-1
-	L1 instruction 32KB private to each of CPUs 0-1
-	L2 unified 512KB private to each of CPUs 0-1
+ L1 data 24KB private to each of CPUs 0-1
+ L1 instruction 32KB private to each of CPUs 0-1
+ L2 unified 512KB private to each of CPUs 0-1
 
 This system has 1 socket, 2 cores, 2 threads

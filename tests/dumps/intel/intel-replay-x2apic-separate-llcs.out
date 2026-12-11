@@ -16,7 +16,7 @@ Long NOPs supported: not recorded
 No TSC, MHz calculation cannot be performed.
 
 Cache sharing:
-	L3 unified 2MB shared by CPUs 0-1
-	L3 unified 2MB shared by CPUs 2-3
+ L3 unified 2MB shared by CPUs 0-1
+ L3 unified 2MB shared by CPUs 2-3
 
 This system has 1 socket, 2 cores, 4 threads (2 threads per core)
