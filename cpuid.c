@@ -190,7 +190,7 @@ int dump_raw_cpuid(const struct cpudata *cpu, unsigned int begin, unsigned int e
 		r0[1] = ebx;
 		r0[2] = ecx;
 		r0[3] = edx;
-		if (i == 2 && cpu->vendor == VENDOR_INTEL) {
+		if (i == 2 && (cpu->vendor == VENDOR_INTEL || cpu->vendor == VENDOR_CYRIX)) {
 			unsigned int sub;
 
 			for (sub = 1; sub < (eax & 0xff); sub++) {

@@ -119,10 +119,14 @@ eax in: 0x00000001, eax = 00000620 ebx = 00000000 ecx = 00000000 edx = 00000000
 eax in: 0x00000002, eax = 00007002 ebx = 00000000 ecx = 00000000 edx = 00000000
 eax in: 0x00000002, ecx in: 0x1, eax = 00008002 ebx = 00000000 ecx = 00000000 edx = 00000000
 EOF
-X86INFO_CPUID_DUMP=$tmp/cyrix.dump "$bin" --cache > "$tmp/cyrix.out"
-test "$(grep -Fxc 'TLB: 32 entries 4-way associative 4KB pages' "$tmp/cyrix.out")" -eq 1
-test "$(grep -Fxc 'L1 Cache: 16KB 4-way associative 16 bytes/line' "$tmp/cyrix.out")" -eq 1
-test ! -s "$tmp/err"
+X86INFO_CPUID_DUMP=$tmp/cyrix.dump "$bin" --capture > "$tmp/cyrix-capture.dump"
+X86INFO_CPUID_DUMP=$tmp/cyrix.dump "$bin" -r | grep '^eax in:' > "$tmp/cyrix-raw.dump"
+for dump in cyrix cyrix-capture cyrix-raw; do
+	X86INFO_CPUID_DUMP=$tmp/$dump.dump "$bin" --cache > "$tmp/cyrix.out" 2> "$tmp/err"
+	test "$(grep -Fxc 'TLB: 32 entries 4-way associative 4KB pages' "$tmp/cyrix.out")" -eq 1
+	test "$(grep -Fxc 'L1 Cache: 16KB 4-way associative 16 bytes/line' "$tmp/cyrix.out")" -eq 1
+	test ! -s "$tmp/err"
+done
 
 if X86INFO_CPUID_DUMP=$fixture "$bin" --json unexpected > "$tmp/out" 2> "$tmp/err"; then
 	echo 'Accepted an unexpected positional argument' >&2

@@ -2,12 +2,6 @@
 
 ## 🔴 Correctness
 
-- A43. `cpuid.c:193` — Only Intel retains repeated leaf 2 responses.
-  Capturing the Cyrix fixture at `tests/test-replay.sh:104` then decoding
-  it prints the TLB twice and loses the 16KB L1 cache. Include Cyrix in
-  the response loop and repeat both descriptor assertions after capture
-  and raw replay. (Haiku)
-
 - A44. `identify.c:99` — Failed extended-range probes become zero maxima.
   A transient device failure can therefore omit a whole CPUID range and
   still produce a successful capture. The hypervisor and Transmeta probes
