@@ -197,7 +197,7 @@ void print_json(const struct cpudata *cpus, unsigned int n, bool partial)
 		printf(",\n  \"isa_level\": ");
 		json_isa_level(isa_limiting_cpu(cpus, n), cpus, n);
 	}
-	if (cpus[0].topology != TOPOLOGY_NONE) {
+	if (have_topology(cpus, n)) {
 		unsigned int sockets, cores;
 
 		topology_counts(cpus, n, &sockets, &cores);

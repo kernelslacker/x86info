@@ -91,6 +91,28 @@ for case in '00000f29 1' '00300f10 0'; do
 	test "$(grep -c '^Number of extended MC registers' "$tmp/out")" -eq "${case#* }"
 done
 
+# Topology totals need every CPU, whichever is found first.
+known=$dir/dumps/intel/intel-qemu-nehalem-v1.dump
+for order in '0 1' '1 0'; do
+	{
+		printf 'CPU #%s:\n' "${order% *}"
+		sed '/^CPU #/d' "$known"
+		printf 'CPU #%s:\n' "${order#* }"
+		printf '%s\n' 'eax in: 0x00000000, eax = 0 ebx = 69727943 ecx = 64616574 edx = 736e4978'
+	} > "$tmp/mixed.dump"
+	X86INFO_CPUID_DUMP=$tmp/mixed.dump "$bin" > "$tmp/out"
+	if grep -q '^This system has' "$tmp/out"; then
+		echo 'Reported totals with a CPU lacking topology' >&2
+		exit 1
+	fi
+	X86INFO_CPUID_DUMP=$tmp/mixed.dump "$bin" --json > "$tmp/out"
+	grep -q '"topology": {' "$tmp/out"
+	if grep -q '"sockets":' "$tmp/out"; then
+		echo 'Reported JSON totals with a CPU lacking topology' >&2
+		exit 1
+	fi
+done
+
 # A range that cannot be probed must not be mistaken for an unsupported one.
 for probe in 'intel/intel-qemu-nehalem-v1 0x80000000' \
 	'intel/intel-qemu-nehalem-v1 0xc0000000' \

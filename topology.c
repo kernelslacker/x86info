@@ -346,6 +346,17 @@ static void show_topology_levels(const struct cpudata *cpu)
 	}
 }
 
+/* Totals need every CPU: a missing one would count as package 0, core 0. */
+bool have_topology(const struct cpudata *cpus, unsigned int n)
+{
+	unsigned int i;
+
+	for (i = 0; i < n; i++)
+		if (cpus[i].topology == TOPOLOGY_NONE)
+			return false;
+	return true;
+}
+
 /* Distinct packages and cores among the CPUs. */
 void topology_counts(const struct cpudata *cpus, unsigned int n,
 		     unsigned int *sockets, unsigned int *cores)
@@ -369,7 +380,7 @@ void display_topology(struct cpudata *cpus, unsigned int n, bool partial)
 	unsigned int min_siblings, max_siblings;
 	unsigned int p_threads = 0, e_threads = 0, l_threads = 0;
 
-	if (cpus[0].topology == TOPOLOGY_NONE)
+	if (!have_topology(cpus, n))
 		return;
 
 	sockets = group_cpus(cpus, n, 0, &num_sockets);

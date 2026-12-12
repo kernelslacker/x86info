@@ -2,13 +2,6 @@
 
 ## 🔴 Correctness
 
-- A45. `topology.c:372`, `json.c:200` — Only the first CPU decides whether
-  to publish topology totals. Later CPUs without topology count as package
-  0, core 0. A mixed two-CPU replay reported two threads on one core
-  despite only one CPU having a topology object. Reversing discovery order
-  suppresses totals. Require complete topology for totals or explicitly
-  scope them to the known subset. Test both orders. (Sonnet)
-
 - A46. `vendors/intel/cachesize.c:235` — The TLB decoder includes subleaf
   64 while `cpuid.c:148` stops at 63. A descriptor at index 64 appears in
   `-c` and disappears after capture. Use one shared bound for decoding,

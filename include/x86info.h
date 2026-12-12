@@ -301,6 +301,7 @@ void decode_connector(enum connector type);
 
 unsigned int get_count_order(unsigned int count);
 void get_topology(struct cpudata *head);
+bool have_topology(const struct cpudata *cpus, unsigned int n);
 void topology_counts(const struct cpudata *cpus, unsigned int n,
 		     unsigned int *sockets, unsigned int *cores);
 
