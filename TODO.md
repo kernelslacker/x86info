@@ -12,13 +12,6 @@
 
 ## 🟡 Tests & docs
 
-- F9. `tests/run-tests.sh:51` — Comparing two successive raw dumps cannot
-  detect data lost on the first pass. The capture check also compares
-  just one output mode per fixture. Compare original and recaptured JSON
-  with `--isa-level` to cover XCR0, microcode, caches and topology, and
-  check expected raw subleaves explicitly where decoding ignores them.
-  (Sonnet)
-
 - F10. `Makefile:66` — The lsmsr unit tests include
   `lsmsr/lsmsr-opts.h`, outside X86INFO_HEADERS. Editing just that header
   leaves both unit binaries stale. Add the dependency for both builds or

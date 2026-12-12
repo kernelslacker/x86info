@@ -117,8 +117,13 @@ json() {
 	fi
 }
 
+# report <dump>: everything JSON can say about a dump
+report() {
+	X86INFO_CPUID_DUMP=$1 "$bin" --json --isa-level --microcode
+}
+
 # capture <dump> <suffix> <options...>: --capture output must replay to the
-# same <dump>.<suffix> golden the dump itself does
+# same <dump>.<suffix> golden the dump itself does, and give the same JSON
 capture() {
 	dump=$1
 	suffix=$2
@@ -126,7 +131,7 @@ capture() {
 	name=$(basename "$dump")-capture
 	cap=$tmp/capture.dump
 
-	if ! X86INFO_CPUID_DUMP=$dump "$bin" --capture "$@" > "$cap"; then
+	if ! X86INFO_CPUID_DUMP=$dump "$bin" --capture --microcode "$@" > "$cap"; then
 		echo "FAIL $name: $bin exited unsuccessfully"
 		fail=1
 		return
@@ -137,12 +142,19 @@ capture() {
 		return
 	fi
 	actual=$(printf '%s\n' "$raw" | tail -n +2)
-	if printf '%s\n' "$actual" | diff -u "${dump%.dump}.$suffix" - > /dev/null; then
-		echo "PASS $name"
-	else
+	if ! printf '%s\n' "$actual" | diff -u "${dump%.dump}.$suffix" - > /dev/null; then
 		echo "FAIL $name"
 		printf '%s\n' "$actual" | diff -u "${dump%.dump}.$suffix" -
 		fail=1
+	elif ! report "$dump" > "$tmp/first.json" ||
+	     ! report "$cap" > "$tmp/second.json"; then
+		echo "FAIL $name: JSON report failed"
+		fail=1
+	elif ! diff -u "$tmp/first.json" "$tmp/second.json"; then
+		echo "FAIL $name: capture changed the JSON report"
+		fail=1
+	else
+		echo "PASS $name"
 	fi
 }
 

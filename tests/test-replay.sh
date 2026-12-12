@@ -270,6 +270,45 @@ X86INFO_CPUID_DUMP=$tmp/pconfig.dump "$bin" --capture > "$tmp/cap.dump"
 grep '^eax in: 0x0000001b,' "$tmp/cap.dump" > "$tmp/targets"
 sed -n '3,4p' "$tmp/pconfig.dump" | diff -u - "$tmp/targets"
 
+# Capture keeps the subleaves that no report decodes.
+line() {
+	printf 'eax in: 0x%08x, eax = %08x ebx = %08x ecx = %08x edx = %08x\n' "$@"
+}
+subline() {
+	printf 'eax in: 0x%08x, ecx in: 0x%x, eax = %08x ebx = %08x ecx = %08x edx = %08x\n' "$@"
+}
+{
+	line 0 0x24 0x756e6547 0x6c65746e 0x49656e69
+	line 1 0x50657 0 0 0
+	line 7 1 0 0 0
+	line 0xf 0 0 0 2
+	line 0x10 0 2 0 0
+	line 0x14 1 0 0 0
+	line 0x17 3 0 0 0
+	line 0x18 1 0 0 0
+	line 0x1b 1 0 0 0
+	line 0x1d 1 0 0 0
+	line 0x20 1 0 0 0
+	line 0x23 2 0 0 0
+	line 0x24 1 0 0 0
+	line 0x80000000 0x80000020 0 0 0
+	line 0x80000020 0 2 0 0
+	for leaf in 7 0xd 0xf 0x10 0x14 0x18 0x1b 0x1d 0x20 0x23 0x24 0x80000020; do
+		subline "$leaf" 1 0x11 0x22 0x33 0x44
+	done
+	subline 0xd 2 0x100 0x240 0 0
+	subline 0x12 2 0x1 0x2 0x3 0x4
+	for sub in 1 2 3; do
+		subline 0x17 "$sub" "$sub" 0 0 0
+	done
+} > "$tmp/subleaves.dump"
+X86INFO_CPUID_DUMP=$tmp/subleaves.dump "$bin" --capture > "$tmp/cap.dump"
+grep 'ecx in:' "$tmp/subleaves.dump" > "$tmp/expected"
+if grep -vxF -f "$tmp/cap.dump" "$tmp/expected"; then
+	echo 'Capture lost the subleaves above' >&2
+	exit 1
+fi
+
 # Leaf 2 uses the same hardware inputs for successive descriptor responses.
 sed 's/eax = 03020101/eax = 03020102/' "$dir/dumps/intel/intel-pentium3-katmai.dump" > "$tmp/leaf2.dump"
 printf '%s\n' 'eax in: 0x00000002, ecx in: 0x1, eax = 00004e02 ebx = 0 ecx = 0 edx = 0' >> "$tmp/leaf2.dump"
