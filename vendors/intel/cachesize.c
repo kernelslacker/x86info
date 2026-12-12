@@ -472,6 +472,7 @@ void size_intel_caches(struct cpudata *cpu)
 void show_intel_caches(FILE *out, struct cpudata *cpu)
 {
 	unsigned char bytes[16 * MAX_LEAF2_ITER];
+	struct cache_info legacy;
 	unsigned int count;
 	int use_leaf4, use_leaf18;
 
@@ -491,9 +492,9 @@ void show_intel_caches(FILE *out, struct cpudata *cpu)
 	print_kind(out, cpu, bytes, count, K_L3);
 	/* The cache descriptor 0xff means the CPU doesn't provide any
 	 * cache information in cpuid.2. It is instead provided in
-	 * cpuid.4.
+	 * cpuid.4.  Some CPUs report no cache there and omit 0xff too.
 	 */
-	if (use_leaf4)
+	if (use_leaf4 || !enum_intel_legacy_caches(cpu, &legacy, 1))
 		show_leaf4_caches(out, cpu);
 	else
 		print_cache_totals(out, cpu);

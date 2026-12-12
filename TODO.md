@@ -2,12 +2,6 @@
 
 ## 🔴 Correctness
 
-- A47. `vendors/intel/cachesize.c:482` — Without a leaf 2 redirect byte,
-  text can omit valid leaf 4 data. In `intel-legacy-logical-below-cores`
-  the cache heading is empty even though the sharing map and JSON report
-  a 32KB L1. Fall back to deterministic caches when legacy descriptors
-  yield no cache geometry. Keep legacy TLB and trace output. (Sonnet)
-
 - A48. `features.c:132` — A zero basic maximum stops identification in
   `identify.c`, but feature collection still reads leaf 1. Intel identity
   and legacy topology do too. Unsupported leaf responses can become

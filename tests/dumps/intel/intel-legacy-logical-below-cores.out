@@ -4,6 +4,7 @@ Type: 0 (Original OEM)
 CPU Model (x86info's best guess): Core 2 Duo
 
 Cache info
+ L1 Data Cache: 32KB, 8-way associative, 64 byte line size
 TLB info
 Feature flags:
  fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflsh ds acpi mmx fxsr sse sse2 ss ht
