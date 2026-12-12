@@ -28,13 +28,13 @@ void dump_mc_banks(unsigned int cpunum, unsigned int banks, bool smca)
 
 		printf("Bank: %u (0x%x)\n", i, ctl);
 		printf("MC%uCTL:    ", i);
-		dumpmsr(cpunum, ctl, 64, false);
+		dumpmsr(cpunum, ctl, 64, false, NULL);
 		printf("MC%uSTATUS: ", i);
-		dumpmsr(cpunum, ctl + (MC_STATUS - MC_CTL), 64, false);
+		dumpmsr(cpunum, ctl + (MC_STATUS - MC_CTL), 64, false, NULL);
 		printf("MC%uADDR:   ", i);
-		dumpmsr(cpunum, ctl + (MC_ADDR - MC_CTL), 64, false);
+		dumpmsr(cpunum, ctl + (MC_ADDR - MC_CTL), 64, false, NULL);
 		printf("MC%uMISC:   ", i);
-		dumpmsr(cpunum, ctl + (MC_MISC - MC_CTL), 64, false);
+		dumpmsr(cpunum, ctl + (MC_MISC - MC_CTL), 64, false, NULL);
 		printf("\n");
 	}
 }

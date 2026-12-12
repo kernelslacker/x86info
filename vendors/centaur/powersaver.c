@@ -117,20 +117,19 @@ void decode_c3_power(struct cpudata *cpu, enum c3_power gen)
 	union msr_powersaver ps;
 
 	if (gen == C3_POWERSAVER) {
-		dumpmsr(cpu->number, MSR_POWERSAVER, 64, true);
+		bool ok = dumpmsr(cpu->number, MSR_POWERSAVER, 64, true, &ps.val);
+
 		printf("\n");
-	}
-
-	if (!read_msr(cpu->number, MSR_POWERSAVER, &ps.val)) {
-		if (gen == C3_POWERSAVER)
+		if (!ok) {
 			printf("Something went wrong reading MSR_POWERSAVER\n");
-		return;
-	}
-
-	if (gen == C3_LONGHAUL) {
-		dumpmsr(cpu->number, MSR_POWERSAVER, 64, true);
-		decode_longhaul(&ps);
-	} else {
+			return;
+		}
 		decode_powersaver(&ps);
+	} else {
+		/* Stay silent if the register cannot be read. */
+		if (!read_msr(cpu->number, MSR_POWERSAVER, &ps.val))
+			return;
+		print_msr(MSR_POWERSAVER, ps.val, 64, true);
+		decode_longhaul(&ps);
 	}
 }

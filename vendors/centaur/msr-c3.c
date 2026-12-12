@@ -13,7 +13,7 @@ void dump_C3_MSR (struct cpudata *cpu)
 		return;
 
 	printf("FCR: ");
-	dumpmsr(cpu->number, 0x1107, 32, true);
+	dumpmsr(cpu->number, 0x1107, 32, true, NULL);
 
 	if (cpu->model==6 || cpu->model==7) {
 		printf("Power management: Longhaul\n");

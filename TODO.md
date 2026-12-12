@@ -2,13 +2,6 @@
 
 ## 🔴 Correctness
 
-- A49. `vendors/amd/powernow.c:49` — K7 and K8 dump FID/VID status then
-  read it again to decode it. A state change can make the raw value,
-  decoded clock and replay disagree because capture keeps the first read.
-  Separate formatting from reading in `rdmsr.c:11` and reuse one sample
-  for both outputs. Check K7 control too, plus MCG_STATUS
-  at `vendors/amd/machine_check.c:138`. (Sonnet)
-
 - A50. `cpuid-replay.c:383` — An empty file, including /dev/null, succeeds
   as one CPU with an empty vendor and JSON partial=false. Reject dumps
   without CPUID records and CPU sections that lack both a local and a

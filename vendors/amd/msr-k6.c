@@ -18,7 +18,7 @@ void dump_k6_MSR (struct cpudata *cpu)
 	if (cpu->model < 6)
 		return;
 
-	dumpmsr(cpu->number, 0xC0000082, 32, true);
+	dumpmsr(cpu->number, 0xC0000082, 32, true, NULL);
 
 	/* Original K6 or K6-2 (old core). */
 	if ((cpu->model < 8) || ((cpu->model == 8) && (cpu->stepping < 8))) {

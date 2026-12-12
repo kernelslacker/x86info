@@ -44,12 +44,14 @@ static void decode_fidvid(struct cpudata *cpu)
 	union msr_vidctl vidctl;
 	union msr_fidvidstatus fidvidstatus;
 	char maxfid[16], startfid[16], curfid[16];
+	bool have_ctl, have_status;
 
-	dumpmsr(cpu->number, MSR_FID_VID_CTL, 64, true);
-	dumpmsr(cpu->number, MSR_FID_VID_STATUS, 64, true);
+	have_ctl = dumpmsr(cpu->number, MSR_FID_VID_CTL, 64, true, &vidctl.val);
+	have_status = dumpmsr(cpu->number, MSR_FID_VID_STATUS, 64, true,
+			      &fidvidstatus.val);
 	printf("\n");
 
-	if (!read_msr(cpu->number, MSR_FID_VID_CTL, &vidctl.val)) {
+	if (!have_ctl) {
 		printf("Something went wrong reading MSR_FID_VID_CTL\n");
 		return;
 	}
@@ -65,11 +67,10 @@ static void decode_fidvid(struct cpudata *cpu)
 			fid_text(vidctl.bits.FID, curfid, sizeof(curfid)));
 
 	/* Now dump the status */
-	if (!read_msr(cpu->number, MSR_FID_VID_STATUS, &fidvidstatus.val)) {
+	if (!have_status) {
 		printf("Something went wrong reading MSR_FID_VID_STATUS\n");
 		return;
 	}
-
 
 	printf("Voltage ID codes: Maximum=%0.3fV Startup=%0.3fV Currently=%0.3fV\n",
 		mobile_vid_table[fidvidstatus.bits.MVID],
@@ -121,12 +122,14 @@ static void k8_decode_fidvid(struct cpudata *cpu)
 	bool fractional = npt && (cpu->apm_edx & (1U << 6));
 	int precision = npt ? 4 : 3;
 	char maxfid[16], startfid[16], curfid[16];
+	bool have_status;
 
-	dumpmsr(cpu->number, MSR_FID_VID_CTL, 64, true);
-	dumpmsr(cpu->number, MSR_FID_VID_STATUS, 64, true);
+	dumpmsr(cpu->number, MSR_FID_VID_CTL, 64, true, NULL);
+	have_status = dumpmsr(cpu->number, MSR_FID_VID_STATUS, 64, true,
+			      &fidvidstatus.val);
 	printf("\n");
 
-	if (!read_msr(cpu->number, MSR_FID_VID_STATUS, &fidvidstatus.val)) {
+	if (!have_status) {
 		printf("Something went wrong reading MSR_FID_VID_STATUS\n");
 		return;
 	}

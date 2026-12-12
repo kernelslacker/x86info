@@ -269,7 +269,10 @@ void capture_msr_emit(unsigned int cpu);
 void binary(unsigned int n, uint64_t value);
 void binary32(uint32_t value);
 void binary64(uint64_t value);
-void dumpmsr(unsigned int cpunum, unsigned int msr, int size, bool labelled);
+void print_msr(unsigned int msr, unsigned long long val, int size,
+	       bool labelled);
+bool dumpmsr(unsigned int cpunum, unsigned int msr, int size, bool labelled,
+	     unsigned long long *val);
 void dump_mc_banks(unsigned int cpunum, unsigned int banks, bool smca);
 enum vendor vendor_from_cpuid(unsigned int ebx, unsigned int edx, unsigned int ecx);
 unsigned int sane_max_leaf(unsigned int max, unsigned int base);

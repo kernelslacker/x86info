@@ -135,11 +135,9 @@ void decode_athlon_machine_check(const struct cpudata *cpu)
 
 	printf("Number of reporting banks : %u\n\n", banks);
 
-	if (read_msr(cpunum, MCG_STATUS, &val)) {
-		if (val != 0) {
-			printf("MCG_STATUS: ");
-			dumpmsr(cpunum, MCG_STATUS, 64, false);
-		}
+	if (read_msr(cpunum, MCG_STATUS, &val) && val != 0) {
+		printf("MCG_STATUS: ");
+		binary64(val);
 	}
 
 	/* The per-unit MCG_CTL bits below are the K7/K8 layout. */
