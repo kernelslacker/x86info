@@ -12,12 +12,6 @@
 
 ## 🟡 Tests & docs
 
-- F10. `Makefile:66` — The lsmsr unit tests include
-  `lsmsr/lsmsr-opts.h`, outside X86INFO_HEADERS. Editing just that header
-  leaves both unit binaries stale. Add the dependency for both builds or
-  generate unit-test dependencies. Verify with a header-only change.
-  (Haiku)
-
 - F11. `tests/test-lsmsr-cpuid.sh:9` — The test assumes CPU 4000 cannot
   exist even though the project supports 8192 CPU IDs. Inject a failed
   affinity call and missing device using a test backend so the test also

@@ -95,6 +95,8 @@ $(eval $(call lsmsr_fake,tests/build-asan,$(SAN_FLAGS)))
 
 # test-opts includes commandline.c, so rebuild it when that changes.
 tests/build/test-opts tests/build-asan/test-opts: commandline.c
+# X86INFO_HEADERS does not cover lsmsr's option header.
+tests/build/test-lsmsr tests/build-asan/test-lsmsr: lsmsr/lsmsr-opts.h
 # test-mhz includes MHz.c.
 tests/build/test-mhz tests/build-asan/test-mhz: MHz.c
 
