@@ -241,8 +241,10 @@ struct sharing_report {
 	bool complete;		/* every CPU of the system was queried */
 	unsigned int nr_cpus;
 	struct cache_info run;	/* cache type of the pending private run */
-	unsigned int *ids;	/* CPUs in that run */
+	unsigned int *ids;	/* CPU of each cache in that run, ascending */
+	unsigned int *line;	/* scratch: each CPU once */
 	unsigned int used;
+	unsigned int capacity;
 };
 
 static void print_cache_line(const struct cache_info *cache, const char *how,
@@ -256,12 +258,22 @@ static void print_cache_line(const struct cache_info *cache, const char *how,
 	putchar('\n');
 }
 
+/* A CPU with several such caches needs one line for each of them. */
 static void flush_private(struct sharing_report *r)
 {
-	if (r->used)
-		print_cache_line(&r->run, r->used > 1 ? "private to each of CPUs" :
-				 "private to CPU", r->ids, r->used);
-	r->used = 0;
+	while (r->used) {
+		unsigned int i, n = 0, rest = 0;
+
+		for (i = 0; i < r->used; i++) {
+			if (!n || r->line[n - 1] != r->ids[i])
+				r->line[n++] = r->ids[i];
+			else
+				r->ids[rest++] = r->ids[i];
+		}
+		print_cache_line(&r->run, n > 1 ? "private to each of CPUs" :
+				 "private to CPU", r->line, n);
+		r->used = rest;
+	}
 }
 
 static void print_cache_group(const struct cache_info *cache, const unsigned int *ids,
@@ -282,6 +294,10 @@ static void print_cache_group(const struct cache_info *cache, const unsigned int
 		flush_private(r);
 	if (private) {
 		r->run = *cache;
+		if (r->used == r->capacity) {
+			r->capacity = r->capacity ? r->capacity * 2 : r->nr_cpus;
+			r->ids = xrealloc(r->ids, r->capacity, sizeof(*r->ids));
+		}
 		r->ids[r->used++] = ids[0];
 	} else {
 		print_cache_line(cache, "shared by CPUs", ids, n);
@@ -293,7 +309,7 @@ void show_cache_sharing(const struct cpudata *cpus, unsigned int n, bool partial
 	struct sharing_report r = {
 		.complete = !partial && !opts.nr_cpu_list,
 		.nr_cpus = n,
-		.ids = xrealloc(NULL, n, sizeof(*r.ids)),
+		.line = xrealloc(NULL, n, sizeof(*r.line)),
 	};
 
 	for_each_cache_group(cpus, n, print_cache_group, &r);
@@ -301,6 +317,7 @@ void show_cache_sharing(const struct cpudata *cpus, unsigned int n, bool partial
 	if (r.started)
 		putchar('\n');
 	free(r.ids);
+	free(r.line);
 }
 
 unsigned int enum_legacy_caches(const struct cpudata *cpu, struct cache_info *c,

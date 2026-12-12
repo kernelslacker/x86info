@@ -48,6 +48,12 @@ grep -qx 'Cache sharing:' "$tmp/out"
 grep -q 'L3 unified 16MB private to CPU 0$' "$tmp/out"
 grep -q 'L2 unified 1MB private to each of CPUs 0,2$' "$tmp/out"
 
+# A CPU may hold two private caches that differ only in their geometry.
+sed '/8000001d, ecx in: 0x3/a eax in: 0x8000001d, ecx in: 0x4, eax = 00004143 ebx = 01c0003f ecx = 000007ff edx = 00000002' \
+	"$fixture" > "$tmp/pair.dump"
+run --cache
+test "$(grep -c 'L2 unified 1MB private to each of CPUs 0,2$' "$tmp/out")" -eq 2
+
 # Early Zen keeps the L3's core complex boundary at APIC bit 3 even when
 # the cache reports fewer than eight threads sharing it.
 sed -e 's/eax = 00b20f40/eax = 00800f12/' \

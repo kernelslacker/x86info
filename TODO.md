@@ -2,13 +2,6 @@
 
 ## 🔴 Correctness
 
-- A40. `cache.c:285` — The private-cache run has room for n CPU IDs but
-  appends once per group. Two private caches on one CPU with equal level,
-  type and size but different ways or line sizes form distinct groups and
-  enter the same run. That can write past the allocation at line 296.
-  Flush before appending a repeated CPU ID, or grow the run and preserve
-  instance boundaries. Cover multiple instances per CPU under ASan. (Sonnet)
-
 - A41. `x86info.c:348` — Grouping hides per-CPU AMD diagnostics. With two
   otherwise identical Zen CPUs and different MSR 0xc0010063 values, root
   `--pm` showed only P0 as current. `--all-cpus` also showed P1 on CPU 2.
