@@ -1,20 +1,36 @@
 /*
  * Check MHz measurement against fake counters.  The TSC is the real one.
  */
+#include <errno.h>
+#include <pthread.h>
 #include <stdio.h>
 #include <stdlib.h>
 
+/* Thread creation fails on every fail_every'th call. */
+static unsigned int creates, fail_every;
+
+static int fake_pthread_create(pthread_t *tid, const pthread_attr_t *attr,
+			       void *(*fn)(void *), void *arg)
+{
+	if (fail_every && ++creates % fail_every == 0)
+		return EAGAIN;
+	return pthread_create(tid, attr, fn, arg);
+}
+
+#define pthread_create(...)	fake_pthread_create(__VA_ARGS__)
+#define MAX_WORKERS	3
 #define WARMUP_US	1000.0
 #define MEASURE_US	1000.0
 #include "../MHz.c"
 
-#define NR_CPUS		4
+#define NR_CPUS		7
 
 struct options opts;
 
 /* Updated by the measuring threads. */
 static unsigned int msr_reads;
 static int fail;
+static int can_measure = 1;
 
 static void expect(int ok, const char *what)
 {
@@ -37,13 +53,12 @@ int bind_cpu(unsigned int cpu)
 
 int host_can_measure(void)
 {
-	return 1;
+	return can_measure;
 }
 
 unsigned int host_recorded_MHz(unsigned int cpu)
 {
-	(void)cpu;
-	return 0;
+	return 1000 + cpu;
 }
 
 /* Only leaf 6 answers: there are counters, and no leaf gives the TSC rate. */
@@ -93,6 +108,27 @@ int main(void)
 	expect(msr_reads > 0, "--mhz read no counters");
 	for (i = 0; i < NR_CPUS; i++)
 		expect(cpus[i].MHz && cpus[i].core_MHz, "--mhz rate missing");
+
+	/* Every CPU is measured however often thread creation fails. */
+	for (fail_every = 1; fail_every <= 4; fail_every++) {
+		init_cpus(cpus);
+		estimate_MHz_cpus(cpus, NR_CPUS, NULL);
+		for (i = 0; i < NR_CPUS; i++)
+			expect(cpus[i].MHz && cpus[i].core_MHz,
+			       "rate lost with a failed thread");
+	}
+
+	/* A recorded rate needs no thread at all. */
+	can_measure = 0;
+	fail_every = 1;
+	creates = 0;
+	init_cpus(cpus);
+	estimate_MHz_cpus(cpus, NR_CPUS, NULL);
+	expect(!creates, "created a thread to replay a rate");
+	for (i = 0; i < NR_CPUS; i++)
+		expect(cpus[i].MHz == 1000 + i, "recorded rate missing");
+	can_measure = 1;
+	fail_every = 0;
 
 	opts.capture = 1;
 	init_cpus(cpus);

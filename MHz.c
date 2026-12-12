@@ -329,6 +329,32 @@ static unsigned int core_clock(const struct cpudata *cpu, enum perf_source sourc
 			 (double)(mperf1 - mperf0));
 }
 
+/*
+ * Set the rate of a CPU that needs no timing, which needs no thread either.
+ * Returns false if the CPU has to be measured.
+ */
+static bool resolve_MHz(struct cpudata *cpu)
+{
+	unsigned int known_MHz;
+	bool may_count;
+
+	cpu->core_MHz = 0;
+	if (!has_tsc(cpu)) {
+		cpu->MHz = 0;
+		return true;
+	}
+
+	/* Capture records only the TSC rate, so needs no core clock. */
+	may_count = !opts.capture && has_perf_counters(cpu);
+	known_MHz = cpuid_tsc_MHz(cpu);
+	if (!host_can_measure()) {
+		cpu->MHz = known_MHz ? known_MHz : host_recorded_MHz(cpu->number);
+		return true;
+	}
+	cpu->MHz = may_count ? 0 : known_MHz;
+	return known_MHz && !may_count;
+}
+
 /* Measure the TSC rate and, if available, the core clock. */
 static void measure_MHz(struct cpudata *cpu)
 {
@@ -337,19 +363,12 @@ static void measure_MHz(struct cpudata *cpu)
 	unsigned int known_MHz;
 	double tsc_mhz;
 
-	if (!has_tsc(cpu)) {
-		cpu->MHz = 0;
-		return;
-	}
-
-	/* Capture records only the TSC rate, so needs no core clock. */
 	source = opts.capture ? PERF_NONE : select_perf_source(cpu);
 
 	/* Nothing left to measure if CPUID gives the TSC rate */
 	known_MHz = cpuid_tsc_MHz(cpu);
-	if ((known_MHz && source == PERF_NONE) || !host_can_measure()) {
-		cpu->MHz = known_MHz ? known_MHz : host_recorded_MHz(cpu->number);
-		cpu->core_MHz = 0;
+	if (known_MHz && source == PERF_NONE) {
+		cpu->MHz = known_MHz;
 		return;
 	}
 
@@ -367,12 +386,15 @@ static void measure_MHz(struct cpudata *cpu)
 }
 
 #define WORKER_STACK_SIZE	(256 * 1024)
+/* Stays well within the task limits of processes and cgroups. */
+#ifndef MAX_WORKERS
+#define MAX_WORKERS		256
+#endif
 
 struct worker {
 	pthread_t tid;
 	struct cpudata *cpu;
 	int bind_errno;
-	unsigned char started;
 };
 
 static void *measure_thread(void *arg)
@@ -388,49 +410,62 @@ static void *measure_thread(void *arg)
 	return NULL;
 }
 
+static void report_bind_failure(const struct worker *w)
+{
+	if (w->bind_errno)
+		fprintf(stderr, "CPU #%u: cannot bind to CPU for MHz measurement: %s\n",
+			w->cpu->number, strerror(w->bind_errno));
+}
+
 /*
- * Measure the clocks of all group leaders in parallel. Each other CPU
- * takes the figures from its group leader, whose index is leader[i].
- * A NULL leader array measures every CPU.
+ * Measure the clocks of all group leaders, in parallel as far as threads
+ * allow. Each other CPU takes the figures from its group leader, whose
+ * index is leader[i]. A NULL leader array measures every CPU.
  */
 void estimate_MHz_cpus(struct cpudata *cpus, unsigned int n,
 		       const unsigned int *leader)
 {
-	struct worker *workers = calloc(n, sizeof(*workers));
+	struct worker workers[MAX_WORKERS];
+	unsigned int *pending = calloc(n, sizeof(*pending));
+	unsigned int i, next, started, nr_pending = 0;
 	pthread_attr_t attr;
-	unsigned int i;
 
-	if (!workers) {
+	if (!pending) {
 		perror("calloc");
 		return;
 	}
+
+	for (i = 0; i < n; i++)
+		if ((!leader || leader[i] == i) && !resolve_MHz(&cpus[i])) {
+			probe_msr_access(&cpus[i]);
+			pending[nr_pending++] = i;
+		}
 
 	/* The workers need little stack; 8 MiB each adds up across thousands. */
 	pthread_attr_init(&attr);
 	pthread_attr_setstacksize(&attr, WORKER_STACK_SIZE);
 
-	for (i = 0; i < n; i++)
-		if (!leader || leader[i] == i)
-			probe_msr_access(&cpus[i]);
+	for (next = 0; next < nr_pending; ) {
+		for (started = 0; started < MAX_WORKERS && next < nr_pending; started++) {
+			struct worker *w = &workers[started];
 
-	for (i = 0; i < n; i++) {
-		if (leader && leader[i] != i)
-			continue;
-		workers[i].cpu = &cpus[i];
-		if (pthread_create(&workers[i].tid, &attr, measure_thread, &workers[i]) == 0)
-			workers[i].started = 1;
-		else
-			fprintf(stderr, "CPU #%u: unable to start MHz measurement.\n",
-				cpus[i].number);
-	}
+			*w = (struct worker){ .cpu = &cpus[pending[next]] };
+			if (pthread_create(&w->tid, &attr, measure_thread, w))
+				break;
+			next++;
+		}
 
-	for (i = 0; i < n; i++) {
-		if (!workers[i].started)
-			continue;
-		pthread_join(workers[i].tid, NULL);
-		if (workers[i].bind_errno)
-			fprintf(stderr, "CPU #%u: cannot bind to CPU for MHz measurement: %s\n",
-				cpus[i].number, strerror(workers[i].bind_errno));
+		/* No thread to be had: measure from this one. */
+		if (!started) {
+			workers[0] = (struct worker){ .cpu = &cpus[pending[next++]] };
+			measure_thread(&workers[0]);
+			report_bind_failure(&workers[0]);
+		}
+
+		for (i = 0; i < started; i++) {
+			pthread_join(workers[i].tid, NULL);
+			report_bind_failure(&workers[i]);
+		}
 	}
 
 	if (leader) {
@@ -445,7 +480,7 @@ void estimate_MHz_cpus(struct cpudata *cpus, unsigned int n,
 	}
 
 	pthread_attr_destroy(&attr);
-	free(workers);
+	free(pending);
 }
 
 void ensure_MHz(struct cpudata *cpu)

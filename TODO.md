@@ -6,12 +6,6 @@
 
 ## 🟡 Performance
 
-- C39. `MHz.c:419` — One thread per CPU can exhaust the process or cgroup
-  task limit. Failed starts lose even CPUID or replay rates, and capture
-  can still succeed. Resolve rates that need no measurement inline, then
-  bound outstanding workers and retry unscheduled CPUs after joining.
-  Inject a thread creation failure and check every recorded rate. (Sonnet)
-
 - C40. `isa.c:113` — Each unreadable XCR0 triggers a scan of every CPU
   when none are readable. Both the limiting CPU search and skipped list
   repeat that work on older dumps. Compute whether any XCR0 was read once
