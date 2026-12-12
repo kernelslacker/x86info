@@ -6,11 +6,6 @@
 
 ## 🟡 Performance
 
-- C40. `isa.c:113` — Each unreadable XCR0 triggers a scan of every CPU
-  when none are readable. Both the limiting CPU search and skipped list
-  repeat that work on older dumps. Compute whether any XCR0 was read once
-  per report and share the result across selection and rendering. (Haiku)
-
 - C41. `cache.c:157`, `json.c:68` — The sharing map and individual reports
   independently enumerate the same deterministic caches, duplicating
   device reads and risking inconsistent results after a read failure.

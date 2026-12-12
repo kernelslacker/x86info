@@ -247,9 +247,10 @@ unsigned int enum_legacy_caches(const struct cpudata *cpu, struct cache_info *c,
 void print_json(const struct cpudata *cpus, unsigned int n, bool partial);
 struct isa_level get_isa_level(const struct cpudata *cpu);
 const char *isa_level_name(unsigned int level);
-bool isa_skipped(const struct cpudata *cpus, unsigned int n,
-		 const struct cpudata *cpu);
-const struct cpudata *isa_limiting_cpu(const struct cpudata *cpus, unsigned int n);
+bool isa_have_xcr0(const struct cpudata *cpus, unsigned int n);
+bool isa_skipped(const struct cpudata *cpu, bool have_xcr0);
+const struct cpudata *isa_limiting_cpu(const struct cpudata *cpus, unsigned int n,
+				       bool have_xcr0);
 void show_isa_level(const struct cpudata *cpus, unsigned int n, bool partial);
 typedef void (*cache_group_fn)(const struct cache_info *cache,
 			       const unsigned int *ids, unsigned int count, void *arg);

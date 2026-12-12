@@ -106,30 +106,34 @@ const char *isa_level_name(unsigned int level)
 	return names[level];
 }
 
-/*
- * CPUs share one feature set, so a failed XCR0 read (e.g. a CPU outside our
- * cpuset) says nothing if another CPU could be read.
- */
-bool isa_skipped(const struct cpudata *cpus, unsigned int n,
-			const struct cpudata *cpu)
+/* One pass over the CPUs, so that a report need not repeat it for each. */
+bool isa_have_xcr0(const struct cpudata *cpus, unsigned int n)
 {
 	unsigned int i;
 
-	if (cpu->isa.xcr0 != XCR0_UNREADABLE)
-		return false;
 	for (i = 0; i < n; i++)
 		if (cpus[i].isa.xcr0 == XCR0_READ)
 			return true;
 	return false;
 }
 
-const struct cpudata *isa_limiting_cpu(const struct cpudata *cpus, unsigned int n)
+/*
+ * CPUs share one feature set, so a failed XCR0 read (e.g. a CPU outside our
+ * cpuset) says nothing if another CPU could be read.
+ */
+bool isa_skipped(const struct cpudata *cpu, bool have_xcr0)
+{
+	return have_xcr0 && cpu->isa.xcr0 == XCR0_UNREADABLE;
+}
+
+const struct cpudata *isa_limiting_cpu(const struct cpudata *cpus, unsigned int n,
+				       bool have_xcr0)
 {
 	const struct cpudata *limiting = NULL;
 	unsigned int i;
 
 	for (i = 0; i < n; i++)
-		if (!isa_skipped(cpus, n, &cpus[i]) &&
+		if (!isa_skipped(&cpus[i], have_xcr0) &&
 		    (!limiting || cpus[i].isa.level < limiting->isa.level))
 			limiting = &cpus[i];
 	return limiting;
@@ -137,7 +141,8 @@ const struct cpudata *isa_limiting_cpu(const struct cpudata *cpus, unsigned int 
 
 void show_isa_level(const struct cpudata *cpus, unsigned int n, bool partial)
 {
-	const struct cpudata *cpu = isa_limiting_cpu(cpus, n);
+	bool have_xcr0 = isa_have_xcr0(cpus, n);
+	const struct cpudata *cpu = isa_limiting_cpu(cpus, n, have_xcr0);
 	const char *level = isa_level_name(cpu->isa.level);
 	unsigned int i;
 
@@ -147,6 +152,6 @@ void show_isa_level(const struct cpudata *cpus, unsigned int n, bool partial)
 		printf("CPU #%u blocks %s: %s\n", cpu->number,
 		       isa_level_name(cpu->isa.level + 1), cpu->isa.blocker);
 	for (i = 0; i < n; i++)
-		if (isa_skipped(cpus, n, &cpus[i]))
+		if (isa_skipped(&cpus[i], have_xcr0))
 			printf("CPU #%u skipped: XCR0 unavailable\n", cpus[i].number);
 }

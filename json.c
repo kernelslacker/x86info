@@ -108,7 +108,7 @@ static void json_cache_group(const struct cache_info *cache, const unsigned int 
 
 /* cpus/n are given for the top-level summary only. */
 static void json_isa_level(const struct cpudata *cpu, const struct cpudata *cpus,
-			   unsigned int n)
+			   unsigned int n, bool have_xcr0)
 {
 	const char *sep = ", \"skipped_cpus\": [";
 	unsigned int i;
@@ -128,7 +128,7 @@ static void json_isa_level(const struct cpudata *cpu, const struct cpudata *cpus
 			printf(", \"limiting_cpu\": %u", cpu->number);
 	}
 	for (i = 0; i < n; i++) {
-		if (!isa_skipped(cpus, n, &cpus[i]))
+		if (!isa_skipped(&cpus[i], have_xcr0))
 			continue;
 		printf("%s%u", sep, cpus[i].number);
 		sep = ", ";
@@ -171,7 +171,7 @@ static void json_cpu(const struct cpudata *cpu)
 		       cpu->phys_proc_id, cpu->cpu_core_id);
 	if (opts.show_isa_level) {
 		printf(",\n      \"isa_level\": ");
-		json_isa_level(cpu, NULL, 0);
+		json_isa_level(cpu, NULL, 0, false);
 	}
 	printf(",\n      \"features\": [");
 	for (i = 0; i < flags.count; i++) {
@@ -194,8 +194,11 @@ void print_json(const struct cpudata *cpus, unsigned int n, bool partial)
 	json_string(__stringify(VERSION));
 	printf(",\n  \"partial\": %s,\n  \"threads\": %u", partial ? "true" : "false", n);
 	if (opts.show_isa_level) {
+		bool have_xcr0 = isa_have_xcr0(cpus, n);
+
 		printf(",\n  \"isa_level\": ");
-		json_isa_level(isa_limiting_cpu(cpus, n), cpus, n);
+		json_isa_level(isa_limiting_cpu(cpus, n, have_xcr0), cpus, n,
+			       have_xcr0);
 	}
 	if (have_topology(cpus, n)) {
 		unsigned int sockets, cores;
