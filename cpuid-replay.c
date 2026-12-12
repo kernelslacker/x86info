@@ -222,6 +222,38 @@ static bool parse_cpuid_entry(const char *p, struct replay_entry *e)
 	return at_end(p);
 }
 
+/* True if the CPU's section, or the shared records, give leaf 0. */
+static bool has_leaf0(int cpu)
+{
+	size_t i = entry_lower_bound(0, 0, cpu);
+
+	if (i < nr_entries && !entries[i].leaf && !entries[i].sub &&
+	    entries[i].cpu == cpu)
+		return true;
+	/* Shared entries sort first. */
+	return nr_entries && !entries[0].leaf && !entries[0].sub &&
+	       entries[0].cpu == ALL_CPUS;
+}
+
+/* A CPU without leaf 0 would be reported as one with no vendor or features. */
+static void replay_check(const char *path)
+{
+	unsigned int i;
+
+	if (!nr_entries) {
+		fprintf(stderr, "%s: no CPUID records\n", path);
+		exit(EXIT_FAILURE);
+	}
+	for (i = 0; i < (nr_cpu_ids ? nr_cpu_ids : 1); i++) {
+		int cpu = nr_cpu_ids ? (int)cpu_ids[i] : 0;
+
+		if (!has_leaf0(cpu)) {
+			fprintf(stderr, "%s: CPU #%d has no CPUID leaf 0\n", path, cpu);
+			exit(EXIT_FAILURE);
+		}
+	}
+}
+
 static void replay_load(void)
 {
 	static int loaded;
@@ -342,6 +374,7 @@ static void replay_load(void)
 	if (nr_entries)
 		qsort(entries, nr_entries, sizeof(*entries), entry_cmp);
 	sort_msrs();
+	replay_check(path);
 }
 
 int bind_cpu(unsigned int cpunr)

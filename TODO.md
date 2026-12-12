@@ -2,11 +2,6 @@
 
 ## 🔴 Correctness
 
-- A50. `cpuid-replay.c:383` — An empty file, including /dev/null, succeeds
-  as one CPU with an empty vendor and JSON partial=false. Reject dumps
-  without CPUID records and CPU sections that lack both a local and a
-  shared leaf 0. Preserve sectionless dumps with shared data. (Sonnet)
-
 - A51. `tests/run-tests.sh:30` — UPDATE=0 still rewrites goldens, and a
   failed write can be masked by the final exit status. Both text and JSON
   updates write directly over the reference. Require UPDATE=1, stage each

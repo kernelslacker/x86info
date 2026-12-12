@@ -18,6 +18,17 @@ expect_reject() {
 	grep -q "$2" "$tmp/err"
 }
 
+# A dump must describe at least leaf 0 of every CPU it names.
+expect_reject /dev/null 'no CPUID records'
+printf 'root\nCPU #0:\nMHz: 2000\n' > "$tmp/none.dump"
+expect_reject "$tmp/none.dump" 'no CPUID records'
+{ sed '/^CPU #/!b;s/.*/CPU #0:/' "$fixture"; printf 'CPU #1:\nMHz: 2000\n'; } > "$tmp/bare.dump"
+expect_reject "$tmp/bare.dump" 'CPU #1 has no CPUID leaf 0'
+printf 'eax in: 0x00000001, eax = 6f6 ebx = 0 ecx = 0 edx = 0\n' > "$tmp/no-leaf0.dump"
+expect_reject "$tmp/no-leaf0.dump" 'CPU #0 has no CPUID leaf 0'
+{ sed '/^CPU #/d' "$fixture"; printf 'CPU #0:\nCPU #1:\n'; } > "$tmp/shared.dump"
+X86INFO_CPUID_DUMP=$tmp/shared.dump "$bin" > /dev/null
+
 # Blank and whitespace-only lines are fine.
 { printf '\n   \n'; cat "$fixture"; } > "$tmp/blank.dump"
 X86INFO_CPUID_DUMP=$tmp/blank.dump "$bin" > /dev/null
