@@ -91,6 +91,20 @@ for case in '00000f29 1' '00300f10 0'; do
 	test "$(grep -c '^Number of extended MC registers' "$tmp/out")" -eq "${case#* }"
 done
 
+# Nothing may come from leaf 1 when the basic maximum is zero.
+{
+	printf '%s\n' 'eax in: 0x00000000, eax = 0 ebx = 756e6547 ecx = 6c65746e edx = 49656e69'
+	printf '%s\n' 'eax in: 0x00000001, eax = 000016f6 ebx = 05040803 ecx = 7fffffff edx = ffffffff'
+} > "$tmp/noleaf1.dump"
+X86INFO_CPUID_DUMP=$tmp/noleaf1.dump "$bin" -f > "$tmp/out"
+if grep -Eqw 'fpu|sse3|Type:|This system has' "$tmp/out"; then
+	echo 'Reported data from leaf 1 above the basic maximum' >&2
+	exit 1
+fi
+X86INFO_CPUID_DUMP=$tmp/noleaf1.dump "$bin" --json > "$tmp/out"
+grep -q '"features": \[\]' "$tmp/out"
+test "$(grep -c '"topology"' "$tmp/out")" -eq 0
+
 # Decoding and capture stop at the same leaf 0x18 subleaf.
 {
 	printf '%s\n' 'eax in: 0x00000000, eax = 18 ebx = 756e6547 ecx = 6c65746e edx = 49656e69'

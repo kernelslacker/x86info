@@ -45,10 +45,11 @@ void identify_intel(struct cpudata *cpu)
 {
 	unsigned int eax, ebx;
 
-	cpuid(cpu->number, 0x00000001, &eax, &ebx, NULL, NULL);
-	cpu->type = (eax >> 12) & 0x3;
-
-	cpu->brand = ebx & 0xff;
+	if (cpu->cpuid_level >= 1) {
+		cpuid(cpu->number, 0x00000001, &eax, &ebx, NULL, NULL);
+		cpu->type = (eax >> 12) & 0x3;
+		cpu->brand = ebx & 0xff;
+	}
 
 	cpu->intel_cpuid4_cores = intel_num_cpu_cores(cpu);
 

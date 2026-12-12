@@ -2,12 +2,6 @@
 
 ## 🔴 Correctness
 
-- A48. `features.c:132` — A zero basic maximum stops identification in
-  `identify.c`, but feature collection still reads leaf 1. Intel identity
-  and legacy topology do too. Unsupported leaf responses can become
-  fabricated features, brand IDs and APIC IDs. Gate these consumers on a
-  valid leaf 1 and test a zero maximum with nonzero leaf 1 data. (Sonnet)
-
 - A49. `vendors/amd/powernow.c:49` — K7 and K8 dump FID/VID status then
   read it again to decode it. A state change can make the raw value,
   decoded clock and replay disagree because capture keeps the first read.

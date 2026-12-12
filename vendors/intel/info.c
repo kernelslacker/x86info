@@ -95,7 +95,8 @@ static void decode_brand(struct cpudata *cpu)
 
 void display_basic_intel_info(struct cpudata *cpu)
 {
-	if (cpu->type != 3) {
+	/* The type field comes from leaf 1. */
+	if (cpu->cpuid_level >= 1 && cpu->type != 3) {
 		printf("Type: %u (", cpu->type);
 		switch (cpu->type) {
 		case 0:	printf("Original OEM");

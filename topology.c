@@ -235,6 +235,9 @@ static int get_amd_topology(struct cpudata *cpu)
 
 void get_topology(struct cpudata *cpu)
 {
+	if (cpu->cpuid_level < 1)
+		return;
+
 	if (get_x2apic_topology(cpu))
 		return;
 
