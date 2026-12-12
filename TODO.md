@@ -6,12 +6,6 @@
 
 ## 🟡 Performance
 
-- C41. `cache.c:157`, `json.c:68` — The sharing map and individual reports
-  independently enumerate the same deterministic caches, duplicating
-  device reads and risking inconsistent results after a read failure.
-  Collect geometry and APIC ID once per CPU when needed, then reuse the
-  snapshot in text, JSON and grouping. Keep legacy fallbacks. (Sonnet)
-
 ## 🟡 Maintainability
 
 - D14. `identify.c:88`, `features.c:132` — Leaf 1 is read repeatedly for

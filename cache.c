@@ -6,6 +6,7 @@
 
 #include <stdio.h>
 #include <stdlib.h>
+#include <string.h>
 #include <x86info.h>
 #include <amd.h>
 #include <intel.h>
@@ -34,7 +35,7 @@ static unsigned int cache_leaf(const struct cpudata *cpu)
 }
 
 /* Fill c[] from leaf 4 / 0x8000001D; returns the number of caches. */
-unsigned int enum_caches(const struct cpudata *cpu, struct cache_info *c,
+static unsigned int enum_caches(const struct cpudata *cpu, struct cache_info *c,
 			 unsigned int max)
 {
 	unsigned int leaf = cache_leaf(cpu), n = 0, sub;
@@ -81,6 +82,20 @@ static bool cache_apic_id(const struct cpudata *cpu, unsigned int *id)
 		return false;
 	*id = ebx >> 24;
 	return true;
+}
+
+/* Call once the topology is known, as it selects the APIC ID. */
+void collect_caches(struct cpudata *cpu)
+{
+	struct cache_info caches[MAX_DETERMINISTIC_CACHES];
+	unsigned int n = enum_caches(cpu, caches, ARRAY_SIZE(caches));
+
+	if (!n)
+		return;
+	cpu->caches = xrealloc(NULL, n, sizeof(*caches));
+	memcpy(cpu->caches, caches, n * sizeof(*caches));
+	cpu->nr_caches = n;
+	cpu->have_cache_apic_id = cache_apic_id(cpu, &cpu->cache_apic_id);
 }
 
 static unsigned int cache_share_shift(const struct cpudata *cpu,
@@ -153,14 +168,11 @@ void for_each_cache_group(const struct cpudata *cpus, unsigned int n,
 
 	for (i = 0; i < n; i++) {
 		const struct cpudata *cpu = &cpus[i];
-		struct cache_info caches[MAX_DETERMINISTIC_CACHES];
-		unsigned int ncache = enum_caches(cpu, caches, ARRAY_SIZE(caches));
-		unsigned int apic_id;
 
-		if (!ncache || !cache_apic_id(cpu, &apic_id))
+		if (!cpu->have_cache_apic_id)
 			continue;
-		for (j = 0; j < ncache; j++) {
-			const struct cache_info *cache = &caches[j];
+		for (j = 0; j < cpu->nr_caches; j++) {
+			const struct cache_info *cache = &cpu->caches[j];
 			unsigned int shift;
 
 			if (!cache->level || cache->type > 3)
@@ -172,7 +184,7 @@ void for_each_cache_group(const struct cpudata *cpus, unsigned int n,
 			}
 			members[count++] = (struct cache_member){
 				.cache = *cache,
-				.base = (apic_id >> shift) << shift,
+				.base = (cpu->cache_apic_id >> shift) << shift,
 				.shift = shift,
 				.cpu = cpu->number,
 			};

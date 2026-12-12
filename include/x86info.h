@@ -128,6 +128,12 @@ struct cpudata {
 	unsigned int x86_max_cores;
 	unsigned int cpu_core_id;
 	unsigned int num_siblings;
+
+	/* Deterministic caches, read once by collect_caches(). */
+	struct cache_info *caches;
+	unsigned int nr_caches;
+	unsigned int cache_apic_id;
+	bool have_cache_apic_id;
 };
 
 enum cpuid_status {
@@ -240,8 +246,7 @@ struct cache_info {
 	unsigned int sharing;		/* logical CPUs that can share it */
 	unsigned long long kb;
 };
-unsigned int enum_caches(const struct cpudata *cpu, struct cache_info *c,
-			 unsigned int max);
+void collect_caches(struct cpudata *cpu);
 unsigned int enum_legacy_caches(const struct cpudata *cpu, struct cache_info *c,
 				unsigned int max);
 void print_json(const struct cpudata *cpus, unsigned int n, bool partial);

@@ -67,11 +67,14 @@ static void json_cache_value(unsigned int value)
 
 static void json_caches(const struct cpudata *cpu)
 {
-	struct cache_info c[MAX_DETERMINISTIC_CACHES];
-	unsigned int n = enum_caches(cpu, c, ARRAY_SIZE(c)), i;
+	struct cache_info legacy[MAX_DETERMINISTIC_CACHES];
+	const struct cache_info *c = cpu->caches;
+	unsigned int n = cpu->nr_caches, i;
 
-	if (!n)
-		n = enum_legacy_caches(cpu, c, ARRAY_SIZE(c));
+	if (!n) {
+		n = enum_legacy_caches(cpu, legacy, ARRAY_SIZE(legacy));
+		c = legacy;
+	}
 	printf("      \"caches\": [");
 	for (i = 0; i < n; i++) {
 		printf("%s\n        { \"level\": %u, \"type\": \"%s\", "

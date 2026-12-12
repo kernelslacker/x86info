@@ -137,14 +137,13 @@ unsigned int enum_legacy_extended_caches(const struct cpudata *cpu, struct cache
 static void show_deterministic_caches(FILE *out, const struct cpudata *cpu)
 {
 	static const char * const types[] = { "", "data", "instruction", "unified" };
-	struct cache_info caches[MAX_DETERMINISTIC_CACHES];
-	unsigned int n = enum_caches(cpu, caches, ARRAY_SIZE(caches)), i;
+	unsigned int i;
 
-	if (n == 0)
+	if (!cpu->nr_caches)
 		return;
 	fprintf(out, "Caches (CPUID 0x8000001D):\n");
-	for (i = 0; i < n; i++) {
-		const struct cache_info *c = &caches[i];
+	for (i = 0; i < cpu->nr_caches; i++) {
+		const struct cache_info *c = &cpu->caches[i];
 		const char *type = c->type < ARRAY_SIZE(types) ? types[c->type] : "unknown";
 		char size[24];
 

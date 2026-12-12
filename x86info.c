@@ -240,6 +240,8 @@ static int fill_in_cpu_info(struct cpudata *cpu)
 	if (opts.show_microcode)
 		get_microcode(cpu);
 	get_topology(cpu);
+	if (opts.show_cacheinfo || opts.json)
+		collect_caches(cpu);
 	return 0;
 }
 
@@ -530,7 +532,7 @@ static void raise_nofile_limit(void)
 int main(int argc, char **argv)
 {
 	struct cpudata *cpus;
-	unsigned int nr_cpus;
+	unsigned int i, nr_cpus;
 	bool partial;
 	int status = EXIT_SUCCESS;
 
@@ -563,6 +565,8 @@ int main(int argc, char **argv)
 		print_json(cpus, nr_cpus, partial);
 	else if (display_cpus(cpus, nr_cpus, partial))
 		status = EXIT_FAILURE;
+	for (i = 0; i < nr_cpus; i++)
+		free(cpus[i].caches);
 	free(cpus);
 	free(opts.cpu_list);
 
