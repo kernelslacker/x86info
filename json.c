@@ -113,7 +113,7 @@ static void json_cache_group(const struct cache_info *cache, const unsigned int 
 static void json_isa_level(const struct cpudata *cpu, const struct cpudata *cpus,
 			   unsigned int n, bool have_xcr0)
 {
-	const char *sep = ", \"skipped_cpus\": [";
+	bool opened = false;
 	unsigned int i;
 	const char *level = isa_level_name(cpu->isa.level);
 
@@ -133,10 +133,11 @@ static void json_isa_level(const struct cpudata *cpu, const struct cpudata *cpus
 	for (i = 0; i < n; i++) {
 		if (!isa_skipped(&cpus[i], have_xcr0))
 			continue;
-		printf("%s%u", sep, cpus[i].number);
-		sep = ", ";
+		printf("%s%u", opened ? ", " : ", \"skipped_cpus\": [",
+		       cpus[i].number);
+		opened = true;
 	}
-	if (sep[2] == '\0')
+	if (opened)
 		putchar(']');
 	printf(" }");
 }

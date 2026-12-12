@@ -10,10 +10,6 @@
 
 ## 🟡 Clean-ups / Style
 
-- E8. `json.c:136` — ISA array termination depends on the third byte of a
-  separator string. Use an explicit boolean for whether the array opened,
-  as the cache group writer already does. (Haiku)
-
 ## 🟡 Tests & docs
 
 - F8. `tests/test-grouping.sh:63` — The early Zen test changes APIC ID 4
