@@ -443,12 +443,11 @@ static void identify_legacy_amd(struct cpudata *cpu)
 
 void identify_amd(struct cpudata *cpu)
 {
-	unsigned int eax, ebx, ecx, edx;
+	unsigned int eax = cpu->leaf1_eax;
 
 	if (cpu->cpuid_level < 1)
 		return;
 
-	cpuid(cpu->number, 0x00000001, &eax, &ebx, &ecx, &edx);
 	if (family(cpu) >= 0xf) {
 		switch (family(cpu)) {
 		case 0xf:

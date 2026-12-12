@@ -80,8 +80,7 @@ static int model_number(char letter, int nn)
 void fix_amd_model_name(struct cpudata *cpu, char *cp, size_t len)
 {
 	unsigned int bid, ebid;
-	cpuid(cpu->number, 0x00000001, NULL, &bid, NULL, NULL);
-	bid &= 0xff;
+	bid = cpu->leaf1_ebx & 0xff;
 	cpuid(cpu->number, 0x80000001, NULL, &ebid, NULL, NULL);
 
 	/* 8BitBrandId == 0, BrandId == non-zero */

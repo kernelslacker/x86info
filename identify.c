@@ -64,7 +64,6 @@ int get_cpu_info_basics(struct cpudata *cpu)
 
 	unsigned int maxi, maxei, vendor, vendor_ecx, vendor_edx, address_bits;
 	struct cpu_signature sig;
-	unsigned int eax, ecx;
 	int status;
 
 	status = cpuid(cpu->number, 0, &maxi, &vendor, &vendor_ecx, &vendor_edx);
@@ -89,17 +88,18 @@ int get_cpu_info_basics(struct cpudata *cpu)
 		return 0;
 
 	/* Everything that supports cpuid supports these. */
-	status = cpuid(cpu->number, 1, &eax, NULL, &ecx, NULL);
+	status = cpuid(cpu->number, 1, &cpu->leaf1_eax, &cpu->leaf1_ebx,
+		       &cpu->leaf1_ecx, &cpu->leaf1_edx);
 	if (status)
 		return status;
-	decode_cpu_signature(eax, cpu->vendor == VENDOR_AMD, &sig);
+	decode_cpu_signature(cpu->leaf1_eax, cpu->vendor == VENDOR_AMD, &sig);
 	cpu->stepping = sig.stepping;
 	cpu->model = sig.model;
 	cpu->family = sig.family;
 	cpu->efamily = sig.efamily;
 	cpu->emodel = sig.emodel;
 	/* A failed probe would silently drop the whole range. */
-	status = get_hypervisor_info(cpu, ecx);
+	status = get_hypervisor_info(cpu, cpu->leaf1_ecx);
 	if (status)
 		return status;
 

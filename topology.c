@@ -210,7 +210,7 @@ int amd_thread_info(const struct cpudata *cpu, struct amd_threads *t)
 static int get_amd_topology(struct cpudata *cpu)
 {
 	struct amd_threads t;
-	unsigned int ebx, bits, apicid;
+	unsigned int bits, apicid;
 
 	if (!amd_thread_info(cpu, &t))
 		return 0;
@@ -219,8 +219,7 @@ static int get_amd_topology(struct cpudata *cpu)
 	if (!bits)
 		bits = get_count_order(t.threads);
 
-	cpuid(cpu->number, 1, NULL, &ebx, NULL, NULL);
-	apicid = ebx >> 24;
+	apicid = cpu->leaf1_ebx >> 24;
 	if (t.topoext)
 		apicid = t.ext_apic_id;
 	cpu->cpu_core_id = t.topoext && family(cpu) >= 0x17 ?

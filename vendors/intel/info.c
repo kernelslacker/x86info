@@ -22,11 +22,10 @@ void decode_serial_number(struct cpudata *cpu)
 	if (cpu->cpuid_level < 3)
 		return;
 
-	cpuid(cpu->number, 1, &eax, NULL, NULL, &edx);
-	signature = eax;
+	signature = cpu->leaf1_eax;
 
 	/* PSN feature bit; clear when the BIOS disables the serial number */
-	if (!(edx & X86_FEATURE_PSN))
+	if (!(cpu->leaf1_edx & X86_FEATURE_PSN))
 		return;
 
 	cpuid(cpu->number, 3, &eax, &ebx, &ecx, &edx);

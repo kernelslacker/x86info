@@ -99,6 +99,8 @@ struct cpudata {
 	char name[CPU_NAME_LEN];
 	char brand_string[49];
 	enum connector connector;
+	/* CPUID leaf 1, all zero if the CPU does not report it. */
+	unsigned int leaf1_eax, leaf1_ebx, leaf1_ecx, leaf1_edx;
 	unsigned int flags_ecx;
 	unsigned int flags_edx;
 	unsigned int eflags_ecx;

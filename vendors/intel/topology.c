@@ -26,15 +26,13 @@ int intel_num_cpu_cores(struct cpudata *cpu)
 
 void get_intel_topology(struct cpudata *cpu)
 {
-	unsigned int eax, ebx, ecx, edx;
 	unsigned int logical, index_msb, core_bits, initial_apicid;
 
-	cpuid(cpu->number, 1, &eax, &ebx, &ecx, &edx);
-	initial_apicid = (ebx >> 24) & 0xFF;
+	initial_apicid = (cpu->leaf1_ebx >> 24) & 0xFF;
 
 	logical = 1;
 	if (cpu->flags_edx & X86_FEATURE_HT)
-		logical = (ebx & 0xff0000) >> 16;
+		logical = (cpu->leaf1_ebx & 0xff0000) >> 16;
 
 	cpu->x86_max_cores = cpu->intel_cpuid4_cores;
 	if (logical < cpu->x86_max_cores)

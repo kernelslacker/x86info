@@ -129,11 +129,8 @@ void get_feature_flags(struct cpudata *cpu)
 {
 	unsigned int eax, ebx, ecx, edx;
 
-	if (cpu->cpuid_level >= 1) {
-		cpuid(cpu->number, 0x00000001, &eax, &ebx, &ecx, &edx);
-		cpu->flags_ecx = ecx;
-		cpu->flags_edx = edx;
-	}
+	cpu->flags_ecx = cpu->leaf1_ecx;
+	cpu->flags_edx = cpu->leaf1_edx;
 	if (cpu->maxei >= 0x80000001) {
 		cpuid(cpu->number, 0x80000001, &eax, &ebx, &ecx, &edx);
 		cpu->eflags_ecx = ecx;

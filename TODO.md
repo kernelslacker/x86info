@@ -8,12 +8,6 @@
 
 ## 🟡 Maintainability
 
-- D14. `identify.c:88`, `features.c:132` — Leaf 1 is read repeatedly for
-  signature, flags, brand and topology. Only the initial read is checked.
-  Retain its four registers in the CPU record and use them in the vendor
-  decoders. Keep the fresh local OSXSAVE check before XGETBV and avoid
-  applying this optimization to stateful leaf 2 reads. (Sonnet)
-
 - D15. `lsmsr/createheader.py:113` — Unrecognized lines outside a register
   silently disappear. A stray field or an empty input can generate a
   successful but incomplete header. Reject unexpected non-comment text

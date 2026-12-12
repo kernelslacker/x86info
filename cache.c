@@ -70,17 +70,15 @@ struct cache_member {
 
 static bool cache_apic_id(const struct cpudata *cpu, unsigned int *id)
 {
-	unsigned int ebx;
-
 	if (cpu->topology == TOPOLOGY_X2APIC)
 		return !cpuid_count(cpu->number, cpu->x2apic_leaf, 0,
 				    NULL, NULL, NULL, id);
 	if (cpu->vendor == VENDOR_AMD && cpu->maxei >= 0x8000001e &&
 	    (cpu->eflags_ecx & AMD_ECX_TOPOEXT))
 		return !cpuid(cpu->number, 0x8000001e, id, NULL, NULL, NULL);
-	if (cpuid(cpu->number, 1, NULL, &ebx, NULL, NULL))
+	if (cpu->cpuid_level < 1)
 		return false;
-	*id = ebx >> 24;
+	*id = cpu->leaf1_ebx >> 24;
 	return true;
 }
 
