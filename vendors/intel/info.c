@@ -117,7 +117,8 @@ void display_basic_intel_info(struct cpudata *cpu)
 void display_extended_intel_info(struct cpudata *cpu)
 {
 	if (opts.show_msr) {
-		if (cpu->family == 0xf)
+		/* Extended families also have base family 0xf. */
+		if (family(cpu) == 0xf)
 			dump_p4_msrs(cpu);
 
 		dump_performance_msrs(cpu);
@@ -126,7 +127,7 @@ void display_extended_intel_info(struct cpudata *cpu)
 	}
 
 	if (opts.show_machine_check)
-		decode_intel_machine_check(cpu->number, cpu->family);
+		decode_intel_machine_check(cpu->number, family(cpu));
 
 	display_microcode(cpu);
 }

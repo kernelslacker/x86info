@@ -2,12 +2,6 @@
 
 ## 🔴 Correctness
 
-- A42. `vendors/intel/info.c:120` — Base family 0xf includes extended
-  families. Signature 0x00300f10 identifies as Nova Lake yet prints
-  "Pentium 4 specific msrs" and the P4 MCG_EXT diagnostic. Use
-  `family(cpu)` for both the P4 gate and the machine-check call at line
-  129. Cover extended families and retain a real family 15 case. (Haiku)
-
 - A43. `cpuid.c:193` — Only Intel retains repeated leaf 2 responses.
   Capturing the Cyrix fixture at `tests/test-replay.sh:104` then decoding
   it prints the TLB twice and loses the 16KB L1 cache. Include Cyrix in

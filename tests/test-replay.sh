@@ -79,6 +79,18 @@ X86INFO_CPUID_DUMP=$tmp/banks.dump "$bin" --show-machine-check > "$tmp/banks.out
 grep -qx 'CPU reports 33 banks; displaying the first 32\.' "$tmp/banks.out"
 test "$(grep -c '^Bank:' "$tmp/banks.out")" -eq 32
 
+# Family 15 diagnostics exclude extended families that share base family 0xf.
+for case in '00000f29 1' '00300f10 0'; do
+	{
+		printf 'root\nMSR 0x179: 0x180204\n'
+		printf '%s\n' 'eax in: 0x00000000, eax = 1 ebx = 756e6547 ecx = 6c65746e edx = 49656e69'
+		printf '%s\n' "eax in: 0x00000001, eax = ${case% *} ebx = 0 ecx = 0 edx = 4080"
+	} > "$tmp/family.dump"
+	X86INFO_CPUID_DUMP=$tmp/family.dump "$bin" -m --show-machine-check > "$tmp/out"
+	test "$(grep -c '^Pentium 4 specific msrs:' "$tmp/out")" -eq "${case#* }"
+	test "$(grep -c '^Number of extended MC registers' "$tmp/out")" -eq "${case#* }"
+done
+
 # Transmeta's private range survives capture and retains its LongRun flag.
 {
 	cat "$dir/dumps/transmeta/transmeta-crusoe.dump"
