@@ -6,12 +6,6 @@
 
 ## 🟡 Performance
 
-- C38. `MHz.c:348`, `x86info.c:458` — Capture spins for six seconds per
-  counter-capable worker to compute a core clock it never serializes.
-  Capture needs only the TSC rate. Skip counter probes and warm-up there,
-  retaining parallel timed measurements when CPUID gives no rate. Verify
-  that normal `--mhz` still measures the core clock. (Sonnet)
-
 - C39. `MHz.c:419` — One thread per CPU can exhaust the process or cgroup
   task limit. Failed starts lose even CPUID or replay rates, and capture
   can still succeed. Resolve rates that need no measurement inline, then

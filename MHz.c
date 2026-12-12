@@ -198,7 +198,7 @@ static void probe_msr_access(const struct cpudata *cpu)
 {
 	unsigned long long val;
 
-	if (is_root() && has_perf_counters(cpu))
+	if (!opts.capture && is_root() && has_perf_counters(cpu))
 		read_msr(cpu->number, perf_msr_base(cpu) + MSR_APERF, &val);
 }
 
@@ -342,7 +342,8 @@ static void measure_MHz(struct cpudata *cpu)
 		return;
 	}
 
-	source = select_perf_source(cpu);
+	/* Capture records only the TSC rate, so needs no core clock. */
+	source = opts.capture ? PERF_NONE : select_perf_source(cpu);
 
 	/* Nothing left to measure if CPUID gives the TSC rate */
 	known_MHz = cpuid_tsc_MHz(cpu);

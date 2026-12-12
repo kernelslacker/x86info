@@ -58,7 +58,7 @@ SAN_FLAGS = -fsanitize=address,undefined -fno-sanitize-recover=undefined \
 	    -fno-omit-frame-pointer
 
 # Unit tests, each built from its test source plus the code it covers.
-UNIT_TESTS = psb opts mptable cpulist lsmsr cpudev vendor
+UNIT_TESTS = psb opts mptable cpulist lsmsr cpudev vendor mhz
 UNIT_SRC_psb = tests/test-psb.c vendors/amd/dumppsb.c
 UNIT_SRC_opts = tests/test-opts.c cpulist.c
 UNIT_SRC_mptable = tests/test-mptable.c mptable.c signature.c
@@ -66,6 +66,7 @@ UNIT_SRC_cpulist = tests/test-cpulist.c cpulist.c
 UNIT_SRC_lsmsr = tests/test-lsmsr.c lsmsr/lsmsr-opts.c
 UNIT_SRC_cpudev = tests/test-cpudev.c cpudev-linux.c
 UNIT_SRC_vendor = tests/test-vendor.c vendor.c
+UNIT_SRC_mhz = tests/test-mhz.c
 
 # unit_test(name, build directory, extra flags)
 define unit_test
@@ -94,6 +95,8 @@ $(eval $(call lsmsr_fake,tests/build-asan,$(SAN_FLAGS)))
 
 # test-opts includes commandline.c, so rebuild it when that changes.
 tests/build/test-opts tests/build-asan/test-opts: commandline.c
+# test-mhz includes MHz.c.
+tests/build/test-mhz tests/build-asan/test-mhz: MHz.c
 
 # Build x86info against the CPUID replay backend and diff its output with
 # the goldens in tests/dumps.
