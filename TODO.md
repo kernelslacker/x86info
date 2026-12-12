@@ -8,12 +8,6 @@
 
 ## 🟡 Maintainability
 
-- D15. `lsmsr/createheader.py:113` — Unrecognized lines outside a register
-  silently disappear. A stray field or an empty input can generate a
-  successful but incomplete header. Reject unexpected non-comment text
-  and empty tables with a source location. Add generator tests for these
-  cases and for invalid widths. (Haiku)
-
 ## 🟡 Clean-ups / Style
 
 - E8. `json.c:136` — ISA array termination depends on the third byte of a

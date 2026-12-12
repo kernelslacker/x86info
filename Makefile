@@ -105,6 +105,7 @@ check: $(CHECK_BIN) $(UNIT_TESTS:%=tests/build/test-%) tests/build/lsmsr-fake ls
 	@sh tests/test-runner.sh
 	@sh tests/test-lsmsr-cpuid.sh lsmsr/lsmsr
 	@sh tests/test-lsmsr-msr.sh tests/build/lsmsr-fake
+	@sh tests/test-createheader.sh
 	@sh tests/test-grouping.sh $(CHECK_BIN)
 	@sh tests/test-hypervisor.sh $(CHECK_BIN)
 	@sh tests/test-cpu-selection.sh $(CHECK_BIN)

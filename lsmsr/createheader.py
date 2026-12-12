@@ -112,10 +112,14 @@ def parse_registers(path: Path) -> list[Register]:
                     reg = None
                 elif reg is not None:
                     reg.add_field(line)
+                else:
+                    raise ValueError("unexpected text outside a register")
             except ValueError as err:
                 raise ValueError(f"line {lineno}: {err}") from err
     if reg is not None:
         raise ValueError(f"unclosed register {reg.name}")
+    if not regs:
+        raise ValueError("no registers defined")
     return regs
 
 
