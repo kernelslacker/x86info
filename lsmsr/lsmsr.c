@@ -157,10 +157,7 @@ static int show_matching(const char *name)
 	g.show_all = 1;
 	for (i = 0; g.msr_table[i].name; i++) {
 		if (strncmp(g.msr_table[i].name, name, n) == 0)
-			if (_show_msr(&(g.msr_table[i]))) {
-				ret = 1;
-				break;
-			}
+			ret |= _show_msr(&(g.msr_table[i]));
 	}
 	g.show_all = 0;
 	return ret;

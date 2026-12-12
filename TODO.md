@@ -2,11 +2,6 @@
 
 ## 🔴 Correctness
 
-- A52. `lsmsr/lsmsr.c:160` — Prefix mode stops at the first unreadable
-  register, hiding later matches. The all-register loop already continues
-  and accumulates failures. Do likewise for prefixes and test a failed
-  first read followed by a valid match. (Haiku)
-
 ## 🟡 Features
 
 ## 🟡 Performance

@@ -77,15 +77,31 @@ endef
 $(foreach t,$(UNIT_TESTS),$(eval $(call unit_test,$(t),tests/build,)))
 $(foreach t,$(UNIT_TESTS),$(eval $(call unit_test,$(t),tests/build-asan,$(SAN_FLAGS))))
 
+# lsmsr against a fake CPU and MSR device. The sub-make generates the
+# register table headers.
+LSMSR_FAKE_SRC = tests/lsmsr-fake.c lsmsr/lsmsr-opts.c signature.c vendor.c
+
+# lsmsr_fake(build directory, extra flags)
+define lsmsr_fake
+$(1)/lsmsr-fake: $$(LSMSR_FAKE_SRC) lsmsr/lsmsr.c $$(wildcard lsmsr/*.regs) \
+		$$(wildcard lsmsr/*.h) $$(X86INFO_HEADERS) $$(BUILD_FLAGS) | lsmsr
+	@mkdir -p $(1)
+	$$(QUIET_CC)$$(CC) $$(CFLAGS) $(2) -o $$@ $$(LSMSR_FAKE_SRC)
+endef
+
+$(eval $(call lsmsr_fake,tests/build,))
+$(eval $(call lsmsr_fake,tests/build-asan,$(SAN_FLAGS)))
+
 # test-opts includes commandline.c, so rebuild it when that changes.
 tests/build/test-opts tests/build-asan/test-opts: commandline.c
 
 # Build x86info against the CPUID replay backend and diff its output with
 # the goldens in tests/dumps.
-check: $(CHECK_BIN) $(UNIT_TESTS:%=tests/build/test-%) lsmsr
+check: $(CHECK_BIN) $(UNIT_TESTS:%=tests/build/test-%) tests/build/lsmsr-fake lsmsr
 	@for t in $(UNIT_TESTS); do tests/build/test-$$t > /dev/null || exit 1; done
 	@sh tests/test-runner.sh
 	@sh tests/test-lsmsr-cpuid.sh lsmsr/lsmsr
+	@sh tests/test-lsmsr-msr.sh tests/build/lsmsr-fake
 	@sh tests/test-grouping.sh $(CHECK_BIN)
 	@sh tests/test-hypervisor.sh $(CHECK_BIN)
 	@sh tests/test-cpu-selection.sh $(CHECK_BIN)
@@ -147,8 +163,10 @@ tests/build/qemu-rom.elf: tests/qemu/boot.S tests/qemu/collect.c tests/qemu/rom.
 tests/build/qemu-rom.bin: tests/build/qemu-rom.elf
 	objcopy -O binary $< $@
 
-check-asan: $(ASAN_BIN) $(UNIT_TESTS:%=tests/build-asan/test-%)
+check-asan: $(ASAN_BIN) $(UNIT_TESTS:%=tests/build-asan/test-%) \
+		tests/build-asan/lsmsr-fake
 	@for t in $(UNIT_TESTS); do tests/build-asan/test-$$t > /dev/null || exit 1; done
+	@sh tests/test-lsmsr-msr.sh tests/build-asan/lsmsr-fake
 	@sh tests/test-grouping.sh $(ASAN_BIN)
 	@sh tests/test-hypervisor.sh $(ASAN_BIN)
 	@sh tests/test-cpu-selection.sh $(ASAN_BIN)
