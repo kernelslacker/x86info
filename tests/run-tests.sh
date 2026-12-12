@@ -3,7 +3,7 @@
 # the matching .out (default options), .v.out (-v), .json (--json) and
 # .msr.out (root) files, check that --capture output replays to the same,
 # and check that the raw CPUID dump replays to the same dump. Regenerate
-# the goldens with UPDATE=1.
+# the goldens with UPDATE=1; no other value rewrites them.
 #
 # usage: run-tests.sh <x86info-replay-binary>
 
@@ -12,6 +12,15 @@ dir=$(dirname "$0")/dumps
 fail=0
 tmp=$(mktemp -d) || exit 1
 trap 'rm -rf "$tmp"' EXIT
+
+# update <golden>: replace it with $actual, leaving it whole if that fails
+update() {
+	if ! printf '%s\n' "$actual" > "$1.tmp" || ! mv -fT -- "$1.tmp" "$1"; then
+		echo "FAIL $name: cannot update $1"
+		rm -f -- "$1.tmp"
+		fail=1
+	fi
+}
 
 # golden <dump> <suffix> <options...>: compare the output against <dump>.<suffix>
 golden() {
@@ -27,8 +36,8 @@ golden() {
 		return
 	fi
 	actual=$(printf '%s\n' "$raw" | tail -n +2)
-	if [ -n "$UPDATE" ]; then
-		printf '%s\n' "$actual" > "$golden"
+	if [ "$UPDATE" = 1 ]; then
+		update "$golden"
 	elif printf '%s\n' "$actual" | diff -u "$golden" - > /dev/null; then
 		echo "PASS $name"
 	else
@@ -97,8 +106,8 @@ json() {
 		return
 	fi
 	actual=$(printf '%s\n' "$raw" | grep -v '"x86info_version"')
-	if [ -n "$UPDATE" ]; then
-		printf '%s\n' "$actual" > "$golden"
+	if [ "$UPDATE" = 1 ]; then
+		update "$golden"
 	elif printf '%s\n' "$actual" | diff -u "$golden" - > /dev/null; then
 		echo "PASS $name"
 	else

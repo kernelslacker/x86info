@@ -2,13 +2,6 @@
 
 ## 🔴 Correctness
 
-- A51. `tests/run-tests.sh:30` — UPDATE=0 still rewrites goldens, and a
-  failed write can be masked by the final exit status. Both text and JSON
-  updates write directly over the reference. Require UPDATE=1, stage each
-  file beside its destination and propagate write or rename failures.
-  Test UPDATE=0 and a failed replacement in the runner's temporary tree.
-  (Sonnet)
-
 - A52. `lsmsr/lsmsr.c:160` — Prefix mode stops at the first unreadable
   register, hiding later matches. The all-register loop already continues
   and accumulates failures. Do likewise for prefixes and test a failed
