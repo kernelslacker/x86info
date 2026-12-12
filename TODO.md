@@ -12,11 +12,6 @@
 
 ## 🟡 Tests & docs
 
-- F11. `tests/test-lsmsr-cpuid.sh:9` — The test assumes CPU 4000 cannot
-  exist even though the project supports 8192 CPU IDs. Inject a failed
-  affinity call and missing device using a test backend so the test also
-  works on large machines and hosts with accessible CPUID nodes. (Sonnet)
-
 ## 🟢 Minor
 
 - G7. `lsmsr/lsmsr.c:109` — A short nonnegative pread leaves errno stale,

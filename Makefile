@@ -105,7 +105,7 @@ tests/build/test-mhz tests/build-asan/test-mhz: MHz.c
 check: $(CHECK_BIN) $(UNIT_TESTS:%=tests/build/test-%) tests/build/lsmsr-fake lsmsr
 	@for t in $(UNIT_TESTS); do tests/build/test-$$t > /dev/null || exit 1; done
 	@sh tests/test-runner.sh
-	@sh tests/test-lsmsr-cpuid.sh lsmsr/lsmsr
+	@sh tests/test-lsmsr-cpuid.sh tests/build/lsmsr-fake
 	@sh tests/test-lsmsr-msr.sh tests/build/lsmsr-fake
 	@sh tests/test-createheader.sh
 	@sh tests/test-grouping.sh $(CHECK_BIN)
@@ -172,6 +172,7 @@ tests/build/qemu-rom.bin: tests/build/qemu-rom.elf
 check-asan: $(ASAN_BIN) $(UNIT_TESTS:%=tests/build-asan/test-%) \
 		tests/build-asan/lsmsr-fake
 	@for t in $(UNIT_TESTS); do tests/build-asan/test-$$t > /dev/null || exit 1; done
+	@sh tests/test-lsmsr-cpuid.sh tests/build-asan/lsmsr-fake
 	@sh tests/test-lsmsr-msr.sh tests/build-asan/lsmsr-fake
 	@sh tests/test-grouping.sh $(ASAN_BIN)
 	@sh tests/test-hypervisor.sh $(ASAN_BIN)

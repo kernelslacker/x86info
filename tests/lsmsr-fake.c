@@ -4,6 +4,8 @@
  * read as zero, except as directed by the environment:
  *
  *   FAKE_BAD_MSR=<address>  reading that register fails
+ *   FAKE_NO_AFFINITY=1      the CPU cannot be bound for CPUID
+ *   FAKE_NO_DEVICE=1        there is no MSR device
  */
 #define _GNU_SOURCE
 
@@ -36,6 +38,10 @@ static ssize_t fake_pread(int fd, void *buf, size_t len, off_t offset)
 static int fake_open(const char *path, int flags)
 {
 	(void)path;
+	if (getenv("FAKE_NO_DEVICE")) {
+		errno = ENOENT;
+		return -1;
+	}
 	return open("/dev/null", flags);
 }
 
@@ -50,6 +56,10 @@ int cpuid(unsigned int cpu, unsigned long long idx, unsigned int *eax,
 	unsigned int regs[4] = { 0, 0, 0, 0 };
 
 	(void)cpu;
+	if (getenv("FAKE_NO_AFFINITY")) {
+		errno = EINVAL;
+		return CPUID_AFFINITY_ERROR;
+	}
 	if (idx == 0) {
 		memcpy(&regs[1], "Auth", 4);
 		memcpy(&regs[3], "enti", 4);
