@@ -2,6 +2,9 @@
  * Only CPUID is executed; no advertised SIMD or other optional instructions
  * are needed. The serial stream uses the existing replay dump format.
  */
+
+#include "../../include/cpuid_limits.h"
+
 static void out(unsigned short port, unsigned char value)
 {
 	__asm__ volatile("outb %0, %1" : : "a" (value), "d" (port));
@@ -61,7 +64,7 @@ static void range(unsigned int base)
 			/* Include terminating and zero subleaves too. The replay
 			 * backend and raw dumper decide which ones to display.
 			 */
-			for (sub = 1; sub < 64; sub++)
+			for (sub = 1; sub < CPUID_SUBLEAF_LIMIT; sub++)
 				dump(leaf, sub);
 			break;
 		default:

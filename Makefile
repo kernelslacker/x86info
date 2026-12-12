@@ -136,7 +136,8 @@ QEMU ?= qemu-system-x86_64
 check-qemu: $(CHECK_BIN) $(ASAN_BIN) tests/build/qemu-rom.bin
 	@python3 tests/qemu/run.py --qemu $(QEMU)
 
-tests/build/qemu-rom.elf: tests/qemu/boot.S tests/qemu/collect.c tests/qemu/rom.ld
+tests/build/qemu-rom.elf: tests/qemu/boot.S tests/qemu/collect.c tests/qemu/rom.ld \
+		include/cpuid_limits.h
 	@mkdir -p tests/build
 	$(QUIET_CC)$(CC) -m32 -march=i486 -Os -Wall -Wextra -ffreestanding \
 	    -fno-pie -fno-stack-protector -nostdlib -no-pie \

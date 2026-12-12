@@ -93,12 +93,11 @@ static enum subleaf_state subleaf_state(unsigned int leaf, unsigned int sub,
 	case 7:
 	case 0x14:
 	case 0x17:
+	case 0x18:
 	case 0x1d:
 	case 0x20:
 	case 0x24:
 		return sub <= r0[0] ? SUBLEAF_SHOW : SUBLEAF_END;
-	case 0x18:
-		return sub <= r0[0] && sub < 64 ? SUBLEAF_SHOW : SUBLEAF_END;
 	case 0xb:
 	case 0x1f:
 	case 0x80000026:
@@ -145,7 +144,7 @@ static int dump_subleaves(unsigned int cpunum, unsigned int leaf,
 	unsigned int sub;
 	unsigned int r[4];
 
-	for (sub = 1; sub < 64; sub++) {
+	for (sub = 1; sub < CPUID_SUBLEAF_LIMIT; sub++) {
 		enum subleaf_state state = subleaf_state(leaf, sub, NULL, r0);
 
 		if (state == SUBLEAF_END)

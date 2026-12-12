@@ -234,8 +234,8 @@ static void decode_general_tlb(FILE *out, struct cpudata *cpu)
 
 		if (i++ == 0) {
 			max = a;
-			if (max > 64)
-				max = 64;
+			if (max >= CPUID_SUBLEAF_LIMIT)
+				max = CPUID_SUBLEAF_LIMIT - 1;
 		}
 		type = d & 0x1f;
 		/* Unused descriptor slots; skip before formatting. */

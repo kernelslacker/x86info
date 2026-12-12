@@ -2,11 +2,6 @@
 
 ## 🔴 Correctness
 
-- A46. `vendors/intel/cachesize.c:235` — The TLB decoder includes subleaf
-  64 while `cpuid.c:148` stops at 63. A descriptor at index 64 appears in
-  `-c` and disappears after capture. Use one shared bound for decoding,
-  dumping and the QEMU collector. Test both sides of the boundary. (Haiku)
-
 - A47. `vendors/intel/cachesize.c:482` — Without a leaf 2 redirect byte,
   text can omit valid leaf 4 data. In `intel-legacy-logical-below-cores`
   the cache heading is empty even though the sharing map and JSON report

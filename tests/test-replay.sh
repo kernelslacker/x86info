@@ -91,6 +91,22 @@ for case in '00000f29 1' '00300f10 0'; do
 	test "$(grep -c '^Number of extended MC registers' "$tmp/out")" -eq "${case#* }"
 done
 
+# Decoding and capture stop at the same leaf 0x18 subleaf.
+{
+	printf '%s\n' 'eax in: 0x00000000, eax = 18 ebx = 756e6547 ecx = 6c65746e edx = 49656e69'
+	printf '%s\n' 'eax in: 0x00000001, eax = 000806c1 ebx = 0 ecx = 0 edx = 0'
+	printf '%s\n' 'eax in: 0x00000002, eax = 0000fe01 ebx = 0 ecx = 0 edx = 0'
+	printf '%s\n' 'eax in: 0x00000018, eax = 40 ebx = 0 ecx = 0 edx = 0'
+	printf '%s\n' 'eax in: 0x00000018, ecx in: 0x3f, eax = 0 ebx = 00040001 ecx = 10 edx = 21'
+	printf '%s\n' 'eax in: 0x00000018, ecx in: 0x40, eax = 0 ebx = 00040001 ecx = 20 edx = 21'
+} > "$tmp/tlb.dump"
+X86INFO_CPUID_DUMP=$tmp/tlb.dump "$bin" --capture > "$tmp/cap.dump"
+for dump in tlb cap; do
+	X86INFO_CPUID_DUMP=$tmp/$dump.dump "$bin" -c > "$tmp/out"
+	grep -q 'TLB: .* 64 entries$' "$tmp/out"
+	test "$(grep -c 'TLB: .* 128 entries$' "$tmp/out")" -eq 0
+done
+
 # Topology totals need every CPU, whichever is found first.
 known=$dir/dumps/intel/intel-qemu-nehalem-v1.dump
 for order in '0 1' '1 0'; do

@@ -1,6 +1,7 @@
 #pragma once
 
 #include <stdbool.h>
+#include "cpuid_limits.h"
 #include <stdint.h>
 #include <stdio.h>
 #include <sys/types.h>
