@@ -4,6 +4,7 @@
  * read as zero, except as directed by the environment:
  *
  *   FAKE_BAD_MSR=<address>  reading that register fails
+ *   FAKE_SHORT_MSR=<address>  reading that register returns too little
  *   FAKE_NO_AFFINITY=1      the CPU cannot be bound for CPUID
  *   FAKE_NO_DEVICE=1        there is no MSR device
  */
@@ -30,6 +31,10 @@ static ssize_t fake_pread(int fd, void *buf, size_t len, off_t offset)
 	if (selected("FAKE_BAD_MSR", offset)) {
 		errno = EIO;
 		return -1;
+	}
+	if (selected("FAKE_SHORT_MSR", offset)) {
+		errno = 0;
+		return len / 2;
 	}
 	memset(buf, 0, len);
 	return len;

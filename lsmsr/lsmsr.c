@@ -107,7 +107,8 @@ static int get_msr_val(unsigned int msr, unsigned long long *val)
 
 	*val = 0;
 	ret = pread(g.fd, val, 8, (off_t) msr);
-	err = errno;
+	/* A short read leaves errno stale. */
+	err = ret < 0 ? errno : EIO;
 	if (ret != 8) {
 		name = get_reg_name(msr, g.msr_table);
 		fflush(stdout);
