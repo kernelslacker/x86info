@@ -11,16 +11,19 @@
 #include <cyrix.h>
 
 /* CPUID.1:ECX[31] says the hypervisor range is available. */
-static void get_hypervisor_info(struct cpudata *cpu, unsigned int ecx)
+static int get_hypervisor_info(struct cpudata *cpu, unsigned int ecx)
 {
 	unsigned int max, regs[3];
 	char vendor[sizeof(cpu->hypervisor_vendor)] = { 0 };
 	size_t i, len;
+	int status;
 
 	if (!(ecx & (1u << 31)))
-		return;
-	if (cpuid(cpu->number, CPUID_HYPERVISOR_BASE, &max, &regs[0], &regs[1], &regs[2]))
-		return;
+		return 0;
+	status = cpuid(cpu->number, CPUID_HYPERVISOR_BASE, &max, &regs[0],
+		       &regs[1], &regs[2]);
+	if (status)
+		return status;
 
 	memcpy(vendor, regs, sizeof(regs));
 	/* Older KVM reports zero here but still implements the feature leaf. */
@@ -28,19 +31,20 @@ static void get_hypervisor_info(struct cpudata *cpu, unsigned int ecx)
 		max = CPUID_HYPERVISOR_BASE + 1;
 	max = sane_max_leaf(max, CPUID_HYPERVISOR_BASE);
 	if (!max)
-		return;
+		return 0;
 	cpu->hypervisor_max_leaf = max;
 
 	len = strlen(vendor);
 	while (len && vendor[len - 1] == ' ')
 		vendor[--len] = '\0';
 	if (!len)
-		return;
+		return 0;
 	for (i = 0; i < len; i++)
 		if (vendor[i] < ' ' || vendor[i] > '~')
-			return;
+			return 0;
 
 	memcpy(cpu->hypervisor_vendor, vendor, len + 1);
+	return 0;
 }
 
 /* CPUID vendor identifiers are printable ASCII. */
@@ -94,20 +98,34 @@ int get_cpu_info_basics(struct cpudata *cpu)
 	cpu->family = sig.family;
 	cpu->efamily = sig.efamily;
 	cpu->emodel = sig.emodel;
-	get_hypervisor_info(cpu, ecx);
+	/* A failed probe would silently drop the whole range. */
+	status = get_hypervisor_info(cpu, ecx);
+	if (status)
+		return status;
 
-	cpuid(cpu->number, 0x80000000, &maxei, NULL, NULL, NULL);
+	status = cpuid(cpu->number, 0x80000000, &maxei, NULL, NULL, NULL);
+	if (status)
+		return status;
 	cpu->maxei = sane_max_leaf(maxei, 0x80000000);
 
-	cpuid(cpu->number, 0xC0000000, &maxei, NULL, NULL, NULL);
+	status = cpuid(cpu->number, 0xC0000000, &maxei, NULL, NULL, NULL);
+	if (status)
+		return status;
 	cpu->maxei2 = sane_max_leaf(maxei, 0xC0000000);
 
-	if (cpu->vendor == VENDOR_TRANSMETA &&
-	    !cpuid(cpu->number, CPUID_TRANSMETA_BASE, &maxei, NULL, NULL, NULL))
+	if (cpu->vendor == VENDOR_TRANSMETA) {
+		status = cpuid(cpu->number, CPUID_TRANSMETA_BASE, &maxei,
+			       NULL, NULL, NULL);
+		if (status)
+			return status;
 		cpu->transmeta_max_leaf = sane_max_leaf(maxei, CPUID_TRANSMETA_BASE);
+	}
 
 	if (cpu->maxei >= 0x80000008) {
-		cpuid(cpu->number, 0x80000008, &address_bits, NULL, NULL, NULL);
+		status = cpuid(cpu->number, 0x80000008, &address_bits,
+			       NULL, NULL, NULL);
+		if (status)
+			return status;
 		cpu->phyaddr_bits = address_bits & 0xFF;
 		cpu->viraddr_bits = (address_bits >> 8) & 0xFF;
 	}

@@ -91,6 +91,27 @@ for case in '00000f29 1' '00300f10 0'; do
 	test "$(grep -c '^Number of extended MC registers' "$tmp/out")" -eq "${case#* }"
 done
 
+# A range that cannot be probed must not be mistaken for an unsupported one.
+for probe in 'intel/intel-qemu-nehalem-v1 0x80000000' \
+	'intel/intel-qemu-nehalem-v1 0xc0000000' \
+	'intel/intel-qemu-nehalem-v1 0x40000000' \
+	'transmeta/transmeta-crusoe 0x80860000'; do
+	source=$dir/dumps/${probe% *}.dump
+	{
+		printf 'CPU #0:\n'
+		sed '/^CPU #/d' "$source"
+		printf 'CPU #1:\neax in: %s, error\n' "${probe#* }"
+		sed '/^CPU #/d' "$source" | grep -v "^eax in: ${probe#* },"
+	} > "$tmp/probe.dump"
+	X86INFO_CPUID_DUMP=$tmp/probe.dump "$bin" --json > "$tmp/out" 2> "$tmp/err"
+	grep -q '"partial": true' "$tmp/out"
+	grep -q '^CPU #1: CPUID device read failed: ' "$tmp/err"
+	if X86INFO_CPUID_DUMP=$tmp/probe.dump "$bin" --capture > "$tmp/out" 2> "$tmp/err"; then
+		echo "Captured despite a failed probe of ${probe#* }" >&2
+		exit 1
+	fi
+done
+
 # Transmeta's private range survives capture and retains its LongRun flag.
 {
 	cat "$dir/dumps/transmeta/transmeta-crusoe.dump"

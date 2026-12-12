@@ -2,13 +2,6 @@
 
 ## 🔴 Correctness
 
-- A44. `identify.c:99` — Failed extended-range probes become zero maxima.
-  A transient device failure can therefore omit a whole CPUID range and
-  still produce a successful capture. The hypervisor and Transmeta probes
-  have the same issue. Propagate read errors separately from successfully
-  read unsupported ranges. Inject a failure after leaf 1 and check that
-  capture fails and normal reports indicate incomplete coverage. (Sonnet)
-
 - A45. `topology.c:372`, `json.c:200` — Only the first CPU decides whether
   to publish topology totals. Later CPUs without topology count as package
   0, core 0. A mixed two-CPU replay reported two threads on one core

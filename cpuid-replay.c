@@ -11,6 +11,7 @@
  *  "XCR0: 0xVALUE" records the enabled XSTATE components in the same scope.
  *  "MSR 0xADDR: 0xVALUE" records a register and follows the same CPU scope.
  *  A "root" line enables root-only output for the entire dump.
+ *  "eax in: 0xLEAF, error" makes reading that leaf fail.
  */
 
 #ifdef CPUID_REPLAY
@@ -29,6 +30,7 @@ struct replay_entry {
 	int cpu;
 	unsigned int leaf, sub;
 	size_t seq;
+	bool error;
 	unsigned int regs[4];
 };
 
@@ -205,6 +207,10 @@ static bool parse_cpuid_entry(const char *p, struct replay_entry *e)
 		return false;
 	if (!consume(&p, ","))
 		return false;
+	if (consume(&p, " error")) {
+		e->error = true;
+		return at_end(p);
+	}
 
 	for (i = 0; i < ARRAY_SIZE(labels); i++) {
 		if (*p != ' ' && *p != '\t')
@@ -397,6 +403,7 @@ int cpuid(unsigned int CPU_number, unsigned long long idx,
 	unsigned int leaf = (unsigned int)idx;
 	unsigned int sub = (unsigned int)(idx >> 32);
 	unsigned int regs[4] = { 0, 0, 0, 0 };
+	bool error = false;
 	size_t i;
 
 	replay_load();
@@ -409,17 +416,23 @@ int cpuid(unsigned int CPU_number, unsigned long long idx,
 	if (i < nr_entries && entries[i].leaf == leaf && entries[i].sub == sub &&
 	    entries[i].cpu == (int)CPU_number) {
 		memcpy(regs, entries[i].regs, sizeof(regs));
+		error = entries[i].error;
 	} else {
 		/* Shared entries (cpu -1) sort just before CPU 0's. */
 		i = entry_lower_bound(leaf, sub, 0);
 		if (i > 0 && entries[i - 1].leaf == leaf &&
-		    entries[i - 1].sub == sub && entries[i - 1].cpu == ALL_CPUS)
+		    entries[i - 1].sub == sub && entries[i - 1].cpu == ALL_CPUS) {
 			memcpy(regs, entries[i - 1].regs, sizeof(regs));
-		else if (leaf == 2 && sub)
+			error = entries[i - 1].error;
+		} else if (leaf == 2 && sub)
 			return cpuid(CPU_number, leaf, eax, ebx, ecx, edx);
 	}
 
 	cpuid_store(eax, ebx, ecx, edx, regs);
+	if (error) {
+		errno = EIO;
+		return CPUID_DEVICE_ERROR;
+	}
 	return 0;
 }
 
