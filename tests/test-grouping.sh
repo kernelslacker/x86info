@@ -126,6 +126,40 @@ run -m
 grep -qx '  MSR_IA32_PERF_STATUS: 0x1111' "$tmp/out"
 grep -qx '  MSR_IA32_PERF_STATUS: 0x2222' "$tmp/out"
 
+# Grouped CPUs still report their own P-state and CLK_CTL registers.
+{
+	printf 'root\nMSR 0xc0010061: 0x10\n'
+	printf 'MSR 0xc0010064: 0x8000000000000358\nMSR 0xc0010065: 0x8000000000000104\n'
+	sed -e '/^CPU #0:/a MSR 0xc0010063: 0x0' \
+	    -e '/^CPU #2:/a MSR 0xc0010063: 0x1' \
+	    "$dir/dumps/amd/zen5-identical-pair.dump"
+} > "$tmp/pair.dump"
+for opt in --pm --bios; do
+	run "$opt"
+	grep -qx 'Found 2 identical CPUs' "$tmp/out"
+	test "$(grep -c '^PowerNOW! Technology information' "$tmp/out")" -eq 1
+	awk '/^CPU #[0-9]+:$/ { cpu = $2 } /\(current\)/ { print cpu, $1 }' \
+		"$tmp/out" > "$tmp/current"
+	printf '#0: Pstate-P0:\n#2: Pstate-P1:\n' | diff - "$tmp/current"
+done
+
+# Copy the K7 of the P-state fixture, with its CLK_CTL value, to a second CPU.
+{
+	sed '/^CPU #/,$d' "$dir/dumps/amd/amd-replay-pstates.dump"
+	for cpu in 0 1; do
+		printf 'CPU #%s:\n' "$cpu"
+		awk '/^CPU #/ { if (k7) exit; body = ""; next }
+		     { body = body $0 "\n" }
+		     /eax = 00000681/ { k7 = 1 }
+		     END { printf "%s", body }' \
+			"$dir/dumps/amd/amd-replay-pstates.dump"
+	done
+} > "$tmp/pair.dump"
+run --bugs
+grep -qx 'Found 2 identical CPUs' "$tmp/out"
+grep -q '^CPU #0: CLK_CTL is programmed to ' "$tmp/out"
+grep -q '^CPU #1: CLK_CTL is programmed to ' "$tmp/out"
+
 # Per-CPU MSR reports also measure each CPU's clock without --all-cpus.
 {
 	printf 'root\n'

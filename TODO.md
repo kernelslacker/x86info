@@ -2,15 +2,6 @@
 
 ## 🔴 Correctness
 
-- A41. `x86info.c:348` — Grouping hides per-CPU AMD diagnostics. With two
-  otherwise identical Zen CPUs and different MSR 0xc0010063 values, root
-  `--pm` showed only P0 as current. `--all-cpus` also showed P1 on CPU 2.
-  The K7 `--bugs` check can similarly lose a CLK_CTL warning. (Sonnet)
-  - Run the relevant AMD MSR diagnostics per CPU, including the PowerNow
-    path enabled by `--bios`. Preserve grouping for static output.
-  - Extend the identical-pair tests with two enabled states and different
-    status registers. Check that both current states have CPU labels.
-
 - A42. `vendors/intel/info.c:120` — Base family 0xf includes extended
   families. Signature 0x00300f10 identifies as Nova Lake yet prints
   "Pentium 4 specific msrs" and the P4 MCG_EXT diagnostic. Use

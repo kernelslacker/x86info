@@ -408,12 +408,32 @@ static void decode_pstates(struct cpudata *cpu, int has_cpb)
 	printf("\n");
 }
 
+bool has_powernow_msrs(const struct cpudata *cpu)
+{
+	/* FID or VID scaling, or hardware P-states. */
+	return cpu->maxei >= 0x80000007 &&
+	       (cpu->apm_edx & ((1 << 1) | (1 << 2) | (1 << 7))) &&
+	       (family(cpu) == 6 || family(cpu) >= 0xf) && is_root();
+}
+
+/* The current state, which differs between otherwise identical CPUs. */
+void decode_powernow_msrs(struct cpudata *cpu)
+{
+	if (!has_powernow_msrs(cpu))
+		return;
+
+	if (family(cpu) == 6)
+		decode_fidvid(cpu);
+	else if (family(cpu) == 0xf)
+		k8_decode_fidvid(cpu);
+	else
+		decode_pstates(cpu, !!(cpu->apm_edx & (1 << 9)));
+}
+
 void decode_powernow(struct cpudata *cpu)
 {
 	unsigned int edx = cpu->apm_edx;
 	unsigned int eax, ebx, ecx;
-	int can_scale_vid, can_scale_fid;
-	int has_cpb;
 	unsigned int i;
 	bool listed = false;
 
@@ -432,9 +452,6 @@ void decode_powernow(struct cpudata *cpu)
 		}
 	}
 
-	can_scale_fid = !!(edx & ((1 << 1) | (1 << 7)));
-	can_scale_vid = !!(edx & ((1 << 2) | (1 << 7)));
-	has_cpb = !!(edx & (1 << 9));
 	if (!listed)
 		printf(" None");
 
@@ -445,17 +462,4 @@ void decode_powernow(struct cpudata *cpu)
 	}
 
 	printf("\n\n");
-
-	if (can_scale_fid==0 && can_scale_vid==0)
-		return;
-
-	if (!is_root())
-		return;
-
-	if (family(cpu) == 6)
-		decode_fidvid(cpu);
-	else if (family(cpu) == 0xf)
-		k8_decode_fidvid(cpu);
-	else if (family(cpu) >= 0x10)
-		decode_pstates(cpu, has_cpb);
 }

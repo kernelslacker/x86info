@@ -107,6 +107,7 @@ struct cpudata {
 	unsigned int core_MHz;		/* from APERF/MPERF, 0 if unknown */
 	unsigned long long microcode;	/* 0 if unavailable */
 	struct isa_level isa;
+	bool defer_msr_diags;		/* grouped report: print them per CPU later */
 	/* Intel specific bits */
 	unsigned int brand;
 	unsigned int intel_cpuid4_cores; /* CPUID 4 package core count */

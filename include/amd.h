@@ -12,7 +12,9 @@ void decode_athlon_machine_check(const struct cpudata *cpu);
 void dump_athlon_MSR(struct cpudata *cpu);
 void dump_k6_MSR (struct cpudata *cpu);
 void decode_powernow (struct cpudata *cpu);
-void show_amd_bugs(struct cpudata *cpu);
+bool has_powernow_msrs(const struct cpudata *cpu);
+void decode_powernow_msrs(struct cpudata *cpu);
+void show_amd_msr_diagnostics(struct cpudata *cpu, bool labelled);
 void dump_PSB(unsigned int signature, unsigned int maxfid, unsigned int startvid);
 int decode_psb(unsigned int signature, unsigned int maxfid, unsigned int startvid,
 	       const char *rom, size_t len, unsigned long base);

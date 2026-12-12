@@ -574,8 +574,8 @@ void display_amd_info(struct cpudata *cpu)
 	if (want_powernow())
 		decode_powernow(cpu);
 
-	if (opts.show_bugs)
-		show_amd_bugs(cpu);
+	if (!cpu->defer_msr_diags)
+		show_amd_msr_diagnostics(cpu, false);
 }
 
 /* How much of the package is implemented; the same for every core type. */

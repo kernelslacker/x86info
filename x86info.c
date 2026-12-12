@@ -371,6 +371,9 @@ static int display_cpus(struct cpudata *cpus, unsigned int n, bool partial)
 		nr_groups = n;
 	} else {
 		nr_groups = find_groups(cpus, n, leader, group_size, report);
+		/* Only a CPU without its own report needs them printed later. */
+		for (i = 0; i < n; i++)
+			cpus[i].defer_msr_diags = nr_groups < n;
 	}
 	if (opts.show_MHz)
 		estimate_MHz_cpus(cpus, n, per_cpu ? NULL : leader);
@@ -425,6 +428,10 @@ static int display_cpus(struct cpudata *cpus, unsigned int n, bool partial)
 				separator();
 		}
 	}
+
+	for (i = 0; i < n; i++)
+		if (cpus[i].defer_msr_diags && cpus[i].vendor == VENDOR_AMD)
+			show_amd_msr_diagnostics(&cpus[i], true);
 
 	if (opts.show_cacheinfo)
 		show_cache_sharing(cpus, n, partial);
