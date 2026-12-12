@@ -54,21 +54,30 @@ sed '/8000001d, ecx in: 0x3/a eax in: 0x8000001d, ecx in: 0x4, eax = 00004143 eb
 run --cache
 test "$(grep -c 'L2 unified 1MB private to each of CPUs 0,2$' "$tmp/out")" -eq 2
 
+# early_zen <APIC ID of CPU #2> <L3 EAX>: the pair as a first generation Zen,
+# which has TopoExt but neither extended topology leaf.
+early_zen() {
+	sed -e 's/eax = 00b20f40/eax = 00800f12/' \
+	    -e '/^eax in: 0x80000000,/s/eax = 80000028/eax = 8000001f/' \
+	    -e '/^eax in: 0x0000000b,/d' -e '/^eax in: 0x80000026,/d' \
+	    -e "/0x8000001d, ecx in: 0x3/s/eax = 0001c163/eax = $2/" \
+	    -e "/^CPU #2:\$/,\$s/ebx = 04180800/ebx = 0${1}180800/" \
+	    -e "/^CPU #2:\$/,\$ { /0x8000001e,/s/eax = 00000004/eax = 0000000$1/; }" \
+	    "$fixture" > "$tmp/pair.dump"
+	run --cache
+}
+
 # Early Zen keeps the L3's core complex boundary at APIC bit 3 even when
 # the cache reports fewer than eight threads sharing it.
-sed -e 's/eax = 00b20f40/eax = 00800f12/' \
-    -e '/0x8000001d, ecx in: 0x3/s/eax = 0001c163/eax = 0000c163/' \
-    "$fixture" > "$tmp/pair.dump"
-run --cache
+early_zen 4 0000c163
 grep -q 'L3 unified 16MB shared by CPUs 0,2$' "$tmp/out"
 
-# More than eight sharers overrides the core complex boundary: APIC IDs 0
-# and 8 then share one L3.
-sed -e 's/eax = 00b20f40/eax = 00800f12/' \
-    -e '/0x8000001d, ecx in: 0x3/s/eax = 0001c163/eax = 0003c163/' \
-    -e '/^CPU #2:$/,${/eax in: 0x0000000b/s/edx = 00000004/edx = 00000008/}' \
-    "$fixture" > "$tmp/pair.dump"
-run --cache
+# APIC IDs 0 and 8 are in different complexes with eight sharers.
+early_zen 8 0001c163
+grep -q 'L3 unified 16MB private to each of CPUs 0,2$' "$tmp/out"
+
+# More than eight sharers overrides the core complex boundary.
+early_zen 8 0003c163
 grep -q 'L3 unified 16MB shared by CPUs 0,2$' "$tmp/out"
 
 # Change only the CPUID brand string on CPU #2.

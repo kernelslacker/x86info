@@ -12,12 +12,6 @@
 
 ## 🟡 Tests & docs
 
-- F8. `tests/test-grouping.sh:63` — The early Zen test changes APIC ID 4
-  to 8 only in leaf 0xb. The fixture still advertises 0x80000026, which
-  takes precedence and returns 4. The test passes even with a fixed
-  three-bit shift. Set up a consistent early Zen topology and verify that
-  IDs 0 and 8 split at eight sharers and merge at sixteen. (Sonnet)
-
 - F9. `tests/run-tests.sh:51` — Comparing two successive raw dumps cannot
   detect data lost on the first pass. The capture check also compares
   just one output mode per fixture. Compare original and recaptured JSON
