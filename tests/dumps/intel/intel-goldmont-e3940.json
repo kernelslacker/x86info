@@ -1,0 +1,97 @@
+{
+  "schema_version": 1,
+  "partial": false,
+  "threads": 4,
+  "sockets": 1,
+  "cores": 4,
+  "cache_groups": [
+    { "level": 1, "type": "data", "size_kb": 24, "cpus": [0] },
+    { "level": 1, "type": "data", "size_kb": 24, "cpus": [1] },
+    { "level": 1, "type": "data", "size_kb": 24, "cpus": [2] },
+    { "level": 1, "type": "data", "size_kb": 24, "cpus": [3] },
+    { "level": 1, "type": "instruction", "size_kb": 32, "cpus": [0] },
+    { "level": 1, "type": "instruction", "size_kb": 32, "cpus": [1] },
+    { "level": 1, "type": "instruction", "size_kb": 32, "cpus": [2] },
+    { "level": 1, "type": "instruction", "size_kb": 32, "cpus": [3] },
+    { "level": 2, "type": "unified", "size_kb": 1024, "cpus": [0, 1] },
+    { "level": 2, "type": "unified", "size_kb": 1024, "cpus": [2, 3] }
+  ],
+  "cpus": [
+    {
+      "cpu": 0,
+      "vendor_id": "GenuineIntel",
+      "family": 6,
+      "model": 92,
+      "stepping": 10,
+      "name": "Atom [Goldmont/Apollo Lake]",
+      "brand": "Intel(R) Atom(TM) Processor E3940 @ 1.60GHz",
+      "phys_addr_bits": 39,
+      "virt_addr_bits": 48,
+      "microcode": "0xc",
+      "topology": { "package": 0, "core": 0 },
+      "features": ["fpu", "vme", "de", "pse", "tsc", "msr", "pae", "mce", "cx8", "apic", "sep", "mtrr", "pge", "mca", "cmov", "pat", "pse36", "clflsh", "ds", "acpi", "mmx", "fxsr", "sse", "sse2", "ss", "ht", "tm", "pbe", "sse3", "pclmulqdq", "dtes64", "ds-cpl", "vmx", "est", "tm2", "ssse3", "sdbg", "cx16", "xTPR", "pdcm", "sse4_1", "sse4_2", "x2apic", "movbe", "popcnt", "tsc-deadline", "aes", "xsave", "osxsave", "rdrnd", "syscall", "nx", "page1gb", "rdtscp", "lm", "lahf_lm", "3dnowprefetch", "dts", "ida", "arat", "pln", "ptm", "fsgsbase", "tsc_adj", "smep", "erms", "nofpucs", "mpx", "pqe", "rdseed", "smap", "clflushopt", "ipt", "sha", "ibrs_ibpb", "stibp", "arch_capabilities", "ssbd", "xsaveopt", "xsavec", "xgetbv1", "xsaves", "nonstop_tsc"],
+      "caches": [
+        { "level": 1, "type": "data", "size_kb": 24, "ways": 6, "line_size": 64, "shared_by_threads": 1 },
+        { "level": 1, "type": "instruction", "size_kb": 32, "ways": 8, "line_size": 64, "shared_by_threads": 1 },
+        { "level": 2, "type": "unified", "size_kb": 1024, "ways": 16, "line_size": 64, "shared_by_threads": 4 }
+      ]
+    },
+    {
+      "cpu": 1,
+      "vendor_id": "GenuineIntel",
+      "family": 6,
+      "model": 92,
+      "stepping": 10,
+      "name": "Atom [Goldmont/Apollo Lake]",
+      "brand": "Intel(R) Atom(TM) Processor E3940 @ 1.60GHz",
+      "phys_addr_bits": 39,
+      "virt_addr_bits": 48,
+      "microcode": "0xc",
+      "topology": { "package": 0, "core": 1 },
+      "features": ["fpu", "vme", "de", "pse", "tsc", "msr", "pae", "mce", "cx8", "apic", "sep", "mtrr", "pge", "mca", "cmov", "pat", "pse36", "clflsh", "ds", "acpi", "mmx", "fxsr", "sse", "sse2", "ss", "ht", "tm", "pbe", "sse3", "pclmulqdq", "dtes64", "ds-cpl", "vmx", "est", "tm2", "ssse3", "sdbg", "cx16", "xTPR", "pdcm", "sse4_1", "sse4_2", "x2apic", "movbe", "popcnt", "tsc-deadline", "aes", "xsave", "osxsave", "rdrnd", "syscall", "nx", "page1gb", "rdtscp", "lm", "lahf_lm", "3dnowprefetch", "dts", "ida", "arat", "pln", "ptm", "fsgsbase", "tsc_adj", "smep", "erms", "nofpucs", "mpx", "pqe", "rdseed", "smap", "clflushopt", "ipt", "sha", "ibrs_ibpb", "stibp", "arch_capabilities", "ssbd", "xsaveopt", "xsavec", "xgetbv1", "xsaves", "nonstop_tsc"],
+      "caches": [
+        { "level": 1, "type": "data", "size_kb": 24, "ways": 6, "line_size": 64, "shared_by_threads": 1 },
+        { "level": 1, "type": "instruction", "size_kb": 32, "ways": 8, "line_size": 64, "shared_by_threads": 1 },
+        { "level": 2, "type": "unified", "size_kb": 1024, "ways": 16, "line_size": 64, "shared_by_threads": 4 }
+      ]
+    },
+    {
+      "cpu": 2,
+      "vendor_id": "GenuineIntel",
+      "family": 6,
+      "model": 92,
+      "stepping": 10,
+      "name": "Atom [Goldmont/Apollo Lake]",
+      "brand": "Intel(R) Atom(TM) Processor E3940 @ 1.60GHz",
+      "phys_addr_bits": 39,
+      "virt_addr_bits": 48,
+      "microcode": "0xc",
+      "topology": { "package": 0, "core": 2 },
+      "features": ["fpu", "vme", "de", "pse", "tsc", "msr", "pae", "mce", "cx8", "apic", "sep", "mtrr", "pge", "mca", "cmov", "pat", "pse36", "clflsh", "ds", "acpi", "mmx", "fxsr", "sse", "sse2", "ss", "ht", "tm", "pbe", "sse3", "pclmulqdq", "dtes64", "ds-cpl", "vmx", "est", "tm2", "ssse3", "sdbg", "cx16", "xTPR", "pdcm", "sse4_1", "sse4_2", "x2apic", "movbe", "popcnt", "tsc-deadline", "aes", "xsave", "osxsave", "rdrnd", "syscall", "nx", "page1gb", "rdtscp", "lm", "lahf_lm", "3dnowprefetch", "dts", "ida", "arat", "pln", "ptm", "fsgsbase", "tsc_adj", "smep", "erms", "nofpucs", "mpx", "pqe", "rdseed", "smap", "clflushopt", "ipt", "sha", "ibrs_ibpb", "stibp", "arch_capabilities", "ssbd", "xsaveopt", "xsavec", "xgetbv1", "xsaves", "nonstop_tsc"],
+      "caches": [
+        { "level": 1, "type": "data", "size_kb": 24, "ways": 6, "line_size": 64, "shared_by_threads": 1 },
+        { "level": 1, "type": "instruction", "size_kb": 32, "ways": 8, "line_size": 64, "shared_by_threads": 1 },
+        { "level": 2, "type": "unified", "size_kb": 1024, "ways": 16, "line_size": 64, "shared_by_threads": 4 }
+      ]
+    },
+    {
+      "cpu": 3,
+      "vendor_id": "GenuineIntel",
+      "family": 6,
+      "model": 92,
+      "stepping": 10,
+      "name": "Atom [Goldmont/Apollo Lake]",
+      "brand": "Intel(R) Atom(TM) Processor E3940 @ 1.60GHz",
+      "phys_addr_bits": 39,
+      "virt_addr_bits": 48,
+      "microcode": "0xc",
+      "topology": { "package": 0, "core": 3 },
+      "features": ["fpu", "vme", "de", "pse", "tsc", "msr", "pae", "mce", "cx8", "apic", "sep", "mtrr", "pge", "mca", "cmov", "pat", "pse36", "clflsh", "ds", "acpi", "mmx", "fxsr", "sse", "sse2", "ss", "ht", "tm", "pbe", "sse3", "pclmulqdq", "dtes64", "ds-cpl", "vmx", "est", "tm2", "ssse3", "sdbg", "cx16", "xTPR", "pdcm", "sse4_1", "sse4_2", "x2apic", "movbe", "popcnt", "tsc-deadline", "aes", "xsave", "osxsave", "rdrnd", "syscall", "nx", "page1gb", "rdtscp", "lm", "lahf_lm", "3dnowprefetch", "dts", "ida", "arat", "pln", "ptm", "fsgsbase", "tsc_adj", "smep", "erms", "nofpucs", "mpx", "pqe", "rdseed", "smap", "clflushopt", "ipt", "sha", "ibrs_ibpb", "stibp", "arch_capabilities", "ssbd", "xsaveopt", "xsavec", "xgetbv1", "xsaves", "nonstop_tsc"],
+      "caches": [
+        { "level": 1, "type": "data", "size_kb": 24, "ways": 6, "line_size": 64, "shared_by_threads": 1 },
+        { "level": 1, "type": "instruction", "size_kb": 32, "ways": 8, "line_size": 64, "shared_by_threads": 1 },
+        { "level": 2, "type": "unified", "size_kb": 1024, "ways": 16, "line_size": 64, "shared_by_threads": 4 }
+      ]
+    }
+  ]
+}
